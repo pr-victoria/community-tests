@@ -1,0 +1,57 @@
+from selenium import webdriver
+import pytest
+
+@pytest.yield_fixture()
+def setUp():
+    print("\nRunning method level setUp")
+    yield
+    print("\nRunning method level tearDown")
+
+
+@pytest.yield_fixture(scope="class")
+def oneTimeSetUp(request, browser, baseURL):
+    print("\nRunning one time setUp")
+
+    if baseURL == 'live':
+        _baseURL = "https://community.pekama.com/"
+        print("\nRunning tests on production")
+    else:
+        _baseURL = "https://qweeco:qw33coStudi0@communitystaging.pekama.com/"
+        print("\nRunning tests on staging")
+
+    if browser == 'chrome':
+        driver = webdriver.Chrome(executable_path='.//chromedriver')
+        driver.maximize_window()
+        driver.implicitly_wait(3)
+        driver.get(_baseURL)
+        print("\nRunning tests on chrome")
+    else:
+        driver = webdriver.Firefox(executable_path='.//geckodriver')
+        driver.maximize_window()
+        driver.implicitly_wait(3)
+        driver.get(_baseURL)
+        print("\nRunning tests on FF")
+
+    if request.cls is not None:
+        request.cls.driver = driver
+
+    yield driver
+    driver.quit()
+    print("\nRunning one tearDown")
+
+def pytest_addoption(parser):
+    parser.addoption("--browser")
+    parser.addoption("--osType", help="Type of operating system")
+    parser.addoption("--baseURL")
+
+@pytest.fixture(scope="session")
+def browser(request):
+    return request.config.getoption("--browser")
+
+@pytest.fixture(scope="session")
+def osType(request):
+    return request.config.getoption("--osType")
+
+@pytest.fixture(scope="session")
+def baseURL(request):
+    return request.config.getoption("--baseURL")
