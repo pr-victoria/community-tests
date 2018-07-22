@@ -507,3 +507,549 @@ JavaScript error: jar:file:///usr/lib/firefox/browser/omni.ja!/components/nsBrow
 1532084133691	addons.productaddons	WARN	Failed downloading via XHR, status: 0, reason: error
 [Parent 19180, Gecko_IOThread] WARNING: pipe error (71): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
 *** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1532261612669	geckodriver	INFO	geckodriver 0.21.0
+1532261612680	geckodriver	INFO	Listening on 127.0.0.1:57712
+1532261615773	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.DDKv8vd6DYjA"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+[Parent 10004, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 116, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Parent 10004, Gecko_IOThread] WARNING: file z:/build/build/src/ipc/chromium/src/base/process_util_win.cc, line 188
+console.error: "Could not write session state file " (new Error("_initWorker called too early! Please read the session file from disk first.", "resource:///modules/sessionstore/SessionFile.jsm", 337)) "_initWorker/<@resource:///modules/sessionstore/SessionFile.jsm:337:15\n_initWorker@resource:///modules/sessionstore/SessionFile.jsm:330:12\n_postToWorker@resource:///modules/sessionstore/SessionFile.jsm:354:11\nwrite@resource:///modules/sessionstore/SessionFile.jsm:394:19\nwrite@resource:///modules/sessionstore/SessionFile.jsm:66:12\n_writeState@resource:///modules/sessionstore/SessionSaver.jsm:357:12\n_saveState@resource:///modules/sessionstore/SessionSaver.jsm:295:12\n_saveStateAsync@resource:///modules/sessionstore/SessionSaver.jsm:341:5\nsaveStateAsyncWhenIdle@resource:///modules/sessionstore/SessionSaver.jsm:192:9\n"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+[Child 10748, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child[Parent 10004, Gecko_IOThread] WARNING: file z:/build/build/src/ipc/chromium/src/base/process_util_win.cc, line 188
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+[Parent 10004, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Parent 10004, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 4044, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532261944441	geckodriver	INFO	geckodriver 0.21.0
+1532261944457	geckodriver	INFO	Listening on 127.0.0.1:61642
+1532261947488	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.Izg0b4oBIZWj"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+[Child 15600, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 15600, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532261966489	Marionette	INFO	Listening on port 61685
+1532261967331	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 7020, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Parent 7020, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 4524, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 17148, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 17148*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532262079267	geckodriver	INFO	geckodriver 0.21.0
+1532262079278	geckodriver	INFO	Listening on 127.0.0.1:63267
+1532262082531	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.zbwifP3Q8toR"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532262104155	Marionette	INFO	Listening on port 63300
+1532262104419	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Child 2684, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child [Parent 6648, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532262160840	geckodriver	INFO	geckodriver 0.21.0
+1532262160857	geckodriver	INFO	Listening on 127.0.0.1:64251
+1532262163899	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.wEHufEwhEGvB"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532262171529	Marionette	INFO	Listening on port 64306
+1532262171604	Marionette	WARN	TLS certificate errors will be ignored for this session
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+[Child 9904, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child *** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532262314184	geckodriver	INFO	geckodriver 0.21.0
+1532262314201	geckodriver	INFO	Listening on 127.0.0.1:49759
+1532262317219	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.iYdR4F8rgnoP"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+[Parent 1832, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 8844, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 8844, Chrome_ChildThre[Parent 1832, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 15188, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 15188, Chrome_ChildThread] WARNING: pipe error: 109:*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532264732446	geckodriver	INFO	geckodriver 0.21.0
+1532264732459	geckodriver	INFO	Listening on 127.0.0.1:61442
+1532264735874	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.APkGmlH4AZ3A"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+console.error: "Could not write session state file " (new Error("_initWorker called too early! Please read the session file from disk first.", "resource:///modules/sessionstore/SessionFile.jsm", 337)) "_initWorker/<@resource:///modules/sessionstore/SessionFile.jsm:337:15\n_initWorker@resource:///modules/sessionstore/SessionFile.jsm:330:12\n_postToWorker@resource:///modules/sessionstore/SessionFile.jsm:354:11\nwrite@resource:///modules/sessionstore/SessionFile.jsm:394:19\nwrite@resource:///modules/sessionstore/SessionFile.jsm:66:12\n_writeState@resource:///modules/sessionstore/SessionSaver.jsm:357:12\n_saveState@resource:///modules/sessionstore/SessionSaver.jsm:295:12\n_saveStateAsync@resource:///modules/sessionstore/SessionSaver.jsm:341:5\nsaveStateAsyncWhenIdle@resource:///modules/sessionstore/SessionSaver.jsm:192:9\n"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532264752605	Marionette	INFO	Listening on port 61498
+1532264753359	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Child 14528, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 680, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 680, Chrome_Child[Parent 232, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532264784584	geckodriver	INFO	geckodriver 0.21.0
+1532264784599	geckodriver	INFO	Listening on 127.0.0.1:62073
+1532264787624	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.IvSDq4HjOeq9"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532264793249	Marionette	INFO	Listening on port 62126
+1532264793297	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 11452, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532264888755	geckodriver	INFO	geckodriver 0.21.0
+1532264888765	geckodriver	INFO	Listening on 127.0.0.1:63235
+1532264891870	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.nOjttu3dScQO"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532264897284	Marionette	INFO	Listening on port 63290
+1532264898318	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Child 8752, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 8[Parent 12432, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532264945802	geckodriver	INFO	geckodriver 0.21.0
+1532264945815	geckodriver	INFO	Listening on 127.0.0.1:63938
+1532264948838	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.VrEgOkWEgxQR"
+1532265063956	geckodriver	INFO	geckodriver 0.21.0
+1532265063972	geckodriver	INFO	Listening on 127.0.0.1:65273
+1532265067017	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.2cnExuHLID3V"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532265072926	Marionette	INFO	Listening on port 65306
+1532265073004	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 15372, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 5892, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 5892, Chrome_ChildT*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532265134972	geckodriver	INFO	geckodriver 0.21.0
+1532265134990	geckodriver	INFO	Listening on 127.0.0.1:49683
+1532265138024	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.7Z7npBNXzyii"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532265143461	Marionette	INFO	Listening on port 49738
+1532265143663	Marionette	WARN	TLS certificate errors will be ignored for this session
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+[Parent 16192, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 13436, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 13436, Chrome_ChildT*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532281608194	geckodriver	INFO	geckodriver 0.21.0
+1532281608206	geckodriver	INFO	Listening on 127.0.0.1:55697
+1532281611278	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.9YvZS7Ve1xfo"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532281638794	Marionette	INFO	Listening on port 55728
+1532281639783	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Child 13992, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 13992, Chrome_ChildThread] WARNING: pipe error: 109[Parent 12324, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+[C[Parent 12324, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 2616, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child *** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1532281947016	geckodriver	INFO	geckodriver 0.21.0
+1532281947038	geckodriver	INFO	Listening on 127.0.0.1:60146
+1532281950087	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.IvImRt4W3VQE"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532281956879	Marionette	INFO	Listening on port 60193
+1532281956931	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 2824, Gecko_IOThread] WARNING: file z:/build/build/src/ipc/chromium/src/base/process_util_win.cc, line 188
+[Child 11016, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 11016, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/[Parent 2824, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532282406644	geckodriver	INFO	geckodriver 0.21.0
+1532282406656	geckodriver	INFO	Listening on 127.0.0.1:49898
+1532282409714	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.BNzEtbvizGDE"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532282418935	Marionette	INFO	Listening on port 49948
+1532282419041	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Child 9268, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child[Parent 7792, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532282542442	geckodriver	INFO	geckodriver 0.21.0
+1532282542453	geckodriver	INFO	Listening on 127.0.0.1:51754
+1532282545514	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.owwhRnwbKYg4"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532282555192	Marionette	INFO	Listening on port 51813
+1532282555379	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript error: resource:///modules/FormSubmitObserver.jsm, line 214: TypeError: this._mm is null
+[Child 8604, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 5080, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 5[Parent 8640, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 4932, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 4
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532282623526	geckodriver	INFO	geckodriver 0.21.0
+1532282623541	geckodriver	INFO	Listening on 127.0.0.1:52883
+1532282626564	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.dyanuTKxIXe9"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532282633442	Marionette	INFO	Listening on port 52930
+1532282633910	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 13416, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x2D00B0,name=PContent::Msg_ScriptError) Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x900006,name=PWebSocket::Msg_DeleteSelf) Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x2D00B0,name=PContent::Msg_ScriptError) Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x900006,name=PWebSocket::Msg_DeleteSelf) Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 14024, Chr
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532288369271	geckodriver	INFO	geckodriver 0.21.0
+1532288369282	geckodriver	INFO	Listening on 127.0.0.1:62524
+1532288372358	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.AP5cksooWZI3"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532288386029	Marionette	INFO	Listening on port 62570
+1532288386346	Marionette	WARN	TLS certificate errors will be ignored for this session
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 2156, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 1288, C1532289284535	geckodriver	INFO	geckodriver 0.21.0
+1532289284549	geckodriver	INFO	Listening on 127.0.0.1:58145
+1532289287571	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.q6ZVXoUXA6xu"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532289297137	Marionette	INFO	Listening on port 58180
+1532289298046	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Child 12932, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Chi[Parent 8528, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 4000, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 4000, Chrome_ChildThread] WA*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 8988, Ch1532289363160	geckodriver	INFO	geckodriver 0.21.0
+1532289363173	geckodriver	INFO	Listening on 127.0.0.1:59248
+1532289366199	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.WCUIKSqAzkCt"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532289373854	Marionette	INFO	Listening on port 59294
+1532289374207	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 11392, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 6508, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child *** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532289531760	geckodriver	INFO	geckodriver 0.21.0
+1532289531771	geckodriver	INFO	Listening on 127.0.0.1:61531
+1532289534794	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.2mbM2M4q7Mz8"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532289543011	Marionette	INFO	Listening on port 61577
+1532289543284	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Child 6916, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 6916, Chrome_ChildThread] WARNING: pipe error: 109: file z[Child 1824, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 1824[Parent 13404, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 7376, 1532289657627	geckodriver	INFO	geckodriver 0.21.0
+1532289657638	geckodriver	INFO	Listening on 127.0.0.1:63255
+1532289660674	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.KNZ1qOKUyzXh"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532289669053	Marionette	INFO	Listening on port 63290
+1532289669188	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Child 8560, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child *** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1532289712046	geckodriver	INFO	geckodriver 0.21.0
+1532289712057	geckodriver	INFO	Listening on 127.0.0.1:64058
+1532289715080	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.XDDnSAwc69fr"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532289724873	Marionette	INFO	Listening on port 64093
+1532289726632	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Child 10984, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 10984, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+1532289746285	addons.productaddons	WARN	Failed downloading via XHR, status: 0, reason: error
+1532289746294	addons.productaddons	WARN	Failed downloading via XHR, status: 0, reason: error
+[Parent 10496, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532289862082	geckodriver	INFO	geckodriver 0.21.0
+1532289862094	geckodriver	INFO	Listening on 127.0.0.1:49714
+1532289865166	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.0R8p4bEyYe5M"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532289875559	Marionette	INFO	Listening on port 49764
+1532289876021	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Child 10148, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 101[Parent 8884, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 11912, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child *** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 11452, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chr
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532290094005	geckodriver	INFO	geckodriver 0.21.0
+1532290094017	geckodriver	INFO	Listening on 127.0.0.1:52842
+1532290097045	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.iMQut6276EQa"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532290106494	Marionette	INFO	Listening on port 52899
+1532290106728	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Child 14032, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 14032, Chrom[Parent 13684, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 10376, 
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532290140907	geckodriver	INFO	geckodriver 0.21.0
+1532290140921	geckodriver	INFO	Listening on 127.0.0.1:53527
+1532290143940	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.pl34hoJsgk0I"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532290153669	Marionette	INFO	Listening on port 53588
+1532290154075	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 2428, Ch1532290202836	geckodriver	INFO	geckodriver 0.21.0
+1532290202854	geckodriver	INFO	Listening on 127.0.0.1:54441
+1532290205862	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.JEaqUfr1ubMQ"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532290220229	Marionette	INFO	Listening on port 54512
+1532290220340	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 12420, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 1288, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child *** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532292011220	geckodriver	INFO	geckodriver 0.21.0
+1532292011232	geckodriver	INFO	Listening on 127.0.0.1:61715
+1532292014268	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.niLCFeVslknX"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532292024384	Marionette	INFO	Listening on port 61774
+1532292025349	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 12860, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 8512, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child[Child 4236, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 42[Parent 12860, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 7592,
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532292121389	geckodriver	INFO	geckodriver 0.21.0
+1532292121400	geckodriver	INFO	Listening on 127.0.0.1:63238
+1532292124426	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.nhCX0RpuG3pt"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532292134363	Marionette	INFO	Listening on port 63285
+1532292134562	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 8676, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[C
+###!!! [Child][MessageChannel] Error: (msgtype=0x49000F,name=PHttpChannel::Msg___delete__) Channel closing: too late to send/recv, messages will be lost
+
+hild 13576, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 1[Parent 8676, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1532293493878	geckodriver	INFO	geckodriver 0.21.0
+1532293493894	geckodriver	INFO	Listening on 127.0.0.1:65100
+1532293496890	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.lsdH0lemD9h1"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532293508143	Marionette	INFO	Listening on port 65144
+1532293508645	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 12884, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 6952, Chrome_ChildThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 69*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[GPU 6888, Chr
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+
+1532293652270	geckodriver	INFO	geckodriver 0.21.0
+1532293652283	geckodriver	INFO	Listening on 127.0.0.1:50880
+1532293655298	mozrunner::runner	INFO	Running command: "C:\\Program Files\\Mozilla Firefox\\firefox.exe" "-marionette" "-foreground" "-no-remote" "-profile" "C:\\Users\\PRVICT~1\\AppData\\Local\\Temp\\rust_mozprofile.ehZON08k3aRS"
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+Unable to read VR Path Registry from C:\Users\prvictoria\AppData\Local\openvr\openvrpaths.vrpath
+1532293661870	Marionette	INFO	Listening on port 50928
+1532293662214	Marionette	WARN	TLS certificate errors will be ignored for this session
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+JavaScript warning: https://www.googletagmanager.com/gtag/js?id=AW-823979359, line 69: unreachable code after return statement
+[Parent 2816, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+[Child 9376, Chrome_Ch[Parent 2816, Gecko_IOThread] WARNING: pipe error: 109: file z:/build/build/src/ipc/chromium/src/chrome/common/ipc_channel_win.cc, line 346
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+[
+###!!! [Child][MessageChannel::SendAndWait] Error: Channel error: cannot send/recv
+

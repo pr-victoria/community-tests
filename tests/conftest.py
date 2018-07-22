@@ -9,7 +9,7 @@ def setUp():
 
 
 @pytest.yield_fixture(scope="class")
-def oneTimeSetUp(request, browser, baseURL):
+def oneTimeSetUp(request, osType, browser, baseURL):
     print("\nRunning one time setUp")
 
     if baseURL == 'live':
@@ -19,14 +19,21 @@ def oneTimeSetUp(request, browser, baseURL):
         _baseURL = "https://qweeco:qw33coStudi0@communitystaging.pekama.com/"
         print("\nRunning tests on staging")
 
+    if osType == 'win':
+        _chromedriver_path = './/chromedriver-win.exe'
+        _geckodriver_path = './/geckodriver-win.exe'
+    else:
+        _chromedriver_path = './/chromedriver'
+        _geckodriver_path = './/geckodriver'
+
     if browser == 'chrome':
-        driver = webdriver.Chrome(executable_path='.//chromedriver')
+        driver = webdriver.Chrome(executable_path=_chromedriver_path)
         driver.maximize_window()
         driver.implicitly_wait(3)
         driver.get(_baseURL)
         print("\nRunning tests on chrome")
     else:
-        driver = webdriver.Firefox(executable_path='.//geckodriver')
+        driver = webdriver.Firefox(executable_path=_geckodriver_path)
         driver.maximize_window()
         driver.implicitly_wait(3)
         driver.get(_baseURL)

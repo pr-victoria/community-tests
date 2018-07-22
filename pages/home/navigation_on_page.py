@@ -10,9 +10,7 @@ class NavigationOnPage():
         self.driver = driver
 
     # Locators
-
     _cookie_consent = ".cc_btn"
-
     # Navigation elements for not logged in user
     _pekamaIcon = ".header-nav__item-icon.icon-logo"
     _aboutIcon = ".header-nav__item-icon.icon-about"
@@ -69,6 +67,26 @@ class NavigationOnPage():
     def scrollUp(self):
         self.getBody().send_keys(Keys.HOME)
 
+    def navigateToPekama(self):
+        self.getPekamaIcon().click()
 
+    def navigateToAbout(self):
+        self.getAboutIcon().click()
 
+    def navigateToBlog(self):
+        self.getBlogIcon().click()
 
+    def navigateToExperts(self):
+        self.getExpertsIcon().click()
+
+    def navigateToProfile(self):
+        self.getProfileIcon().click()
+
+    def navigateToMe(self):
+        self.getMeIcon().click()
+
+    def clickSignOut(self):
+        self.getSignOutButton().click()
+
+    def navigateToGrow(self):
+        self.getGrowIcon().click()
