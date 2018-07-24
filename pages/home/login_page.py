@@ -20,6 +20,7 @@ class LoginPage():
     _cookie_consent = ".cc_btn"
     _loginIncorrectValueErrorMsg = 'form-errors__error ng-binding ng-scope'
     _loginFieldsValidation = '.field__error-item'
+    _loginUnderFieldValidation = "//div[@class='field__error-item'][contains(text(),'This field may not be blank.')]"
 
     def getSignLink(self):
         return self.driver.find_element(By.CSS_SELECTOR, self._sign_link)
@@ -36,8 +37,8 @@ class LoginPage():
     def getCommonValidation(self):
         return self.driver.find_element(By.CSS_SELECTOR, self._loginIncorrectValueErrorMsg)
 
-    def getFieldsValidation(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._loginFieldsValidation)
+    def getFieldValidation(self):
+        return self.driver.find_elements(By.CSS_SELECTOR, self._loginFieldsValidation)
 
     def getCookieConsent(self):
         return self.driver.find_element(By.CSS_SELECTOR, self._cookie_consent)
@@ -46,7 +47,10 @@ class LoginPage():
         return self.driver.find_element(By.TAG_NAME, 'body')
 
     def getErrorMsgText(self):
-        return self.getFieldsValidation().text
+        return self.getFieldValidation().text
+
+    def getErrorMsg(self):
+        return self.driver.find_elements(By.XPATH, self._loginUnderFieldValidation)
 
     def applyCookie(self):
         self.getCookieConsent().click()
@@ -91,8 +95,10 @@ class LoginPage():
         else:
             return False
 
-    def verifyFailedLogin(self):
-        if 'This field may not be blank.' in self.getErrorMsgText():
+    def verifyCommonValidation(self):
+        if self.getCommonValidation().is_displayed():
             return True
         else:
             return False
+    #TODO
+        #  def verifyFieldErrorMessage(self):
