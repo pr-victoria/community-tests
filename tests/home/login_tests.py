@@ -18,7 +18,6 @@ class LoginTests(unittest.TestCase):
         result = self.lp.verifySuccessfulLogin()
         assert result == True
         self.lp.logout()
-
     @pytest.mark.run(order=1)
     def test_invalidEmail(self):
         self.lp.validateLogin(password="1234")
