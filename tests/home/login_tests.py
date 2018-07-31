@@ -14,26 +14,43 @@ class LoginTests(unittest.TestCase):
 
     @pytest.mark.last
     def test_validLogin(self):
-        self.lp.validateLogin("test03@historyca.info", "1234")
-        result = self.lp.verifySuccessfulLogin()
+        self.lp.submitLogin("test03@historyca.info", "1234")
+        result = self.lp.validateLogin()
         assert result == True
         self.lp.logout()
 
     @pytest.mark.run
     def test_emptyEmail(self):
-        self.lp.validateLogin(password="1234")
-        result = self.lp.verifyFailedLogin()
+        self.lp.submitLogin(password="1234")
+        result = self.lp.validateLogin(error="empty", Qty=1)
         assert result == True
 
     @pytest.mark.run
     def test_emptyPassword(self):
-        self.lp.validateLogin(email="test03@historyca.info")
-        result = self.lp.verifyFailedLogin()
+        self.lp.submitLogin(email="test03@historyca.info")
+        result = self.lp.validateLogin(error="empty", Qty=1)
         assert result == True
 
     @pytest.mark.run
     def test_bothEmpty(self):
-        self.lp.validateLogin()
-        result = self.lp.getErrorMsg()
-        assert len(result) == 2
+        self.lp.submitLogin()
+        result = self.lp.validateLogin(error="empty", Qty=2)
+        assert result == True
 
+    @pytest.mark.run
+    def test_invalidEmail(self):
+        self.lp.submitLogin(email="1234")
+        result = self.lp.validateLogin(error="invalidEmail", Qty=1)
+        assert result == True
+
+    @pytest.mark.run
+    def test_invalidPassword(self):
+        self.lp.submitLogin(email="test03@historyca.info", password="1")
+        result = self.lp.validateLogin(error="invalidPas", Qty=1)
+        assert result == True
+
+    @pytest.mark.run
+    def test_invalidFieldSize(self):
+        self.lp.submitLogin(email="test03@historyca.info", password="1"*101)
+        result = self.lp.validateLogin(error="size", Qty=1)
+        assert result == True
