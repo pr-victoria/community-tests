@@ -1,1 +1,4 @@
-{}
+{
+  "tests/home/login_tests.py::LoginTests::test_bothEmpty": true,
+  "tests/home/login_tests.py::LoginTests::test_emptyEmail": true
+}
