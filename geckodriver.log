@@ -1452,3 +1452,187 @@ IPDL protocol error: Handler returned error code!
 
 [Parent 13773, Gecko_IOThread] WARNING: pipe error (69): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
 *** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533147330967	geckodriver	INFO	geckodriver 0.21.0
+1533147331074	geckodriver	INFO	Listening on 127.0.0.1:49497
+1533147332109	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.6j4goQBki0a2"
+1533147338973	Marionette	INFO	Listening on port 44917
+1533147339093	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Child 5648, Chrome_ChildThread] WARNING: pipe error (3): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x2D00B0,name=PContent::Msg_ScriptError) Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x900006,name=PWebSocket::Msg_DeleteSelf) Channel closing: too late to send/recv, messages will be lost
+
+[Parent 5502, Gecko_IOThread] WARNING: pipe error (63): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533147639088	geckodriver	INFO	geckodriver 0.21.0
+1533147639092	geckodriver	INFO	Listening on 127.0.0.1:52051
+1533147640098	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.oan4lWsuIwwy"
+1533147642852	Marionette	INFO	Listening on port 42207
+1533147642905	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 6410, Gecko_IOThread] WARNING: pipe error (89): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+[Parent 6410, Gecko_IOThread] WARNING: pipe error (69): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533147714854	geckodriver	INFO	geckodriver 0.21.0
+1533147714858	geckodriver	INFO	Listening on 127.0.0.1:46603
+1533147715878	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.ZLR2ZvG6CKvn"
+1533147718731	Marionette	INFO	Listening on port 44561
+1533147718787	Marionette	WARN	TLS certificate errors will be ignored for this session
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533147913725	geckodriver	INFO	geckodriver 0.21.0
+1533147913729	geckodriver	INFO	Listening on 127.0.0.1:50231
+1533147914735	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.XnWHfxeGpV3S"
+1533147917720	Marionette	INFO	Listening on port 46423
+1533147917745	Marionette	WARN	TLS certificate errors will be ignored for this session
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533148126845	geckodriver	INFO	geckodriver 0.21.0
+1533148126849	geckodriver	INFO	Listening on 127.0.0.1:49639
+1533148127855	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.9diws3ulgct5"
+1533148130863	Marionette	INFO	Listening on port 43095
+1533148130962	Marionette	WARN	TLS certificate errors will be ignored for this session
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+[Parent 8165, Gecko_IOThread] WARNING: pipe error (67): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533148179224	geckodriver	INFO	geckodriver 0.21.0
+1533148179227	geckodriver	INFO	Listening on 127.0.0.1:37227
+1533148180235	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.sRIlcH1GYQDl"
+1533148183152	Marionette	INFO	Listening on port 36995
+1533148183243	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 8471, Gecko_IOThread] WARNING: pipe error (69): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533148475496	geckodriver	INFO	geckodriver 0.21.0
+1533148475500	geckodriver	INFO	Listening on 127.0.0.1:45999
+1533148476505	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.Y4Wf4hbfI7EG"
+1533148479296	Marionette	INFO	Listening on port 36653
+1533148479316	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 9283, Gecko_IOThread] WARNING: pipe error (71): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533148526631	geckodriver	INFO	geckodriver 0.21.0
+1533148526635	geckodriver	INFO	Listening on 127.0.0.1:48825
+1533148527641	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.xg86Jxupsm2p"
+1533148530446	Marionette	INFO	Listening on port 37871
+1533148530455	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 9599, Gecko_IOThread] WARNING: pipe error (71): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533191207986	geckodriver	INFO	geckodriver 0.21.0
+1533191208059	geckodriver	INFO	Listening on 127.0.0.1:35283
+1533191208972	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.KlhNmMNa9Koc"
+1533191219872	Marionette	INFO	Listening on port 46329
+1533191219908	Marionette	WARN	TLS certificate errors will be ignored for this session
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533191862855	geckodriver	INFO	geckodriver 0.21.0
+1533191862859	geckodriver	INFO	Listening on 127.0.0.1:36931
+1533191863866	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.mZIqewq7Clic"
+1533191866739	Marionette	INFO	Listening on port 43705
+1533191866775	Marionette	WARN	TLS certificate errors will be ignored for this session
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533192230646	geckodriver	INFO	geckodriver 0.21.0
+1533192230649	geckodriver	INFO	Listening on 127.0.0.1:54439
+1533192231655	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.qcx0ZCIICirq"
+1533192234771	Marionette	INFO	Listening on port 33141
+1533192234884	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 9319, Gecko_IOThread] WARNING: pipe error (72): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533192281367	geckodriver	INFO	geckodriver 0.21.0
+1533192281372	geckodriver	INFO	Listening on 127.0.0.1:41407
+1533192281386	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.FANwr0MpmVSG"
+1533192284253	Marionette	INFO	Listening on port 40261
+1533192284403	Marionette	WARN	TLS certificate errors will be ignored for this session
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+[Parent 9634, Gecko_IOThread] WARNING: pipe error (69): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533194407753	geckodriver	INFO	geckodriver 0.21.0
+1533194407757	geckodriver	INFO	Listening on 127.0.0.1:36947
+1533194408759	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.RFQoOSisLx8e"
+1533194411633	Marionette	INFO	Listening on port 39361
+1533194411668	Marionette	WARN	TLS certificate errors will be ignored for this session
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x49000E,name=PHttpChannel::Msg_DeletingChannel) Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x49000E,name=PHttpChannel::Msg_DeletingChannel) Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][MessageChannel] Error: (msgtype=0x49000E,name=PHttpChannel::Msg_DeletingChannel) Channel closing: too late to send/recv, messages will be lost
+
+[Parent 13708, Gecko_IOThread] WARNING: pipe error (71): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533194620524	geckodriver	INFO	geckodriver 0.21.0
+1533194620528	geckodriver	INFO	Listening on 127.0.0.1:51259
+1533194621534	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.29N8c9uJVRSZ"
+1533194624369	Marionette	INFO	Listening on port 33841
+1533194624442	Marionette	WARN	TLS certificate errors will be ignored for this session
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+[Parent 14269, Gecko_IOThread] WARNING: pipe error (69): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533194711947	geckodriver	INFO	geckodriver 0.21.0
+1533194711951	geckodriver	INFO	Listening on 127.0.0.1:36059
+1533194712954	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.Jo8tw9XHCAz1"
+1533194716142	Marionette	INFO	Listening on port 41187
+1533194716167	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 14622, Gecko_IOThread] WARNING: pipe error (67): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533204034485	geckodriver	INFO	geckodriver 0.21.0
+1533204034489	geckodriver	INFO	Listening on 127.0.0.1:35173
+1533204035494	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.7F3wLMtJjrcN"
+1533204038459	Marionette	INFO	Listening on port 45929
+1533204038514	Marionette	WARN	TLS certificate errors will be ignored for this session
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+[Parent 32616, Gecko_IOThread] WARNING: pipe error (69): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533204065191	geckodriver	INFO	geckodriver 0.21.0
+1533204065194	geckodriver	INFO	Listening on 127.0.0.1:34657
+1533204066199	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.bSjFGUBxUrsJ"
+1533204069256	Marionette	INFO	Listening on port 43217
+1533204069312	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 408, Gecko_IOThread] WARNING: pipe error (69): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533204400082	geckodriver	INFO	geckodriver 0.21.0
+1533204400085	geckodriver	INFO	Listening on 127.0.0.1:35033
+1533204401092	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.CcYGNn2JjzQW"
+1533204404052	Marionette	INFO	Listening on port 44959
+1533204404108	Marionette	WARN	TLS certificate errors will be ignored for this session
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533204483943	geckodriver	INFO	geckodriver 0.21.0
+1533204483947	geckodriver	INFO	Listening on 127.0.0.1:35173
+1533204484948	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.8QJu8ZpBGv5N"
+1533204487958	Marionette	INFO	Listening on port 34615
+1533204488056	Marionette	WARN	TLS certificate errors will be ignored for this session
+
+###!!! [Child][RunMessage] Error: Channel closing: too late to send/recv, messages will be lost
+
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533205364429	geckodriver	INFO	geckodriver 0.21.0
+1533205364433	geckodriver	INFO	Listening on 127.0.0.1:39969
+1533205365439	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.bh7d2iUUBx8w"
+1533205368499	Marionette	INFO	Listening on port 38343
+1533205368552	Marionette	WARN	TLS certificate errors will be ignored for this session
+[Parent 3767, Gecko_IOThread] WARNING: pipe error (67): Connection reset by peer: file /build/firefox-mWstsA/firefox-61.0.1+build1/ipc/chromium/src/chrome/common/ipc_channel_posix.cc, line 353
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping
+1533205465914	geckodriver	INFO	geckodriver 0.21.0
+1533205465917	geckodriver	INFO	Listening on 127.0.0.1:45929
+1533205466923	mozrunner::runner	INFO	Running command: "/usr/bin/firefox" "-marionette" "-foreground" "-no-remote" "-profile" "/tmp/rust_mozprofile.vTGEUa9aG711"
+1533205469787	Marionette	INFO	Listening on port 40203
+1533205469832	Marionette	WARN	TLS certificate errors will be ignored for this session
+*** UTM:SVC TimerManager:registerTimer called after profile-before-change notification. Ignoring timer registration for id: telemetry_modules_ping

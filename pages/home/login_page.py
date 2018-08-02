@@ -18,12 +18,29 @@ class LoginPage():
     _login_password = '[ng-model="vm.password"]'
     _login_button = '[cmnt-spinner-action="vm.logIn(logInForm)"]'
     _cookie_consent = ".cc_btn"
-    _loginFieldsValidation = '.field__error-item'
-    _loginInvalidPassErrMsg = '.form-errors__error.ng-binding'
-    _loginEmptyErrMsg = "//div[@class='field__error-item'][contains(text(),'This field may not be blank.')]"
-    _loginInvalidErrMsg = "//div[@class='field__error-item'][contains(text(),'Enter a valid email address.')]"
-    _loginExistEmailErrMsg = "//div[@class='field__error-item'][contains(text(),'This email address is already in use.')]"
-    _loginSizeErrMsg = "//div[@class='field__error-item'][contains(text(),'Ensure this field has no more than 100 characters.')]"
+    _login_fieldsValidation = '.field__error-item'
+    _login_invalidPassErrMsg = '.form-errors__error.ng-binding'
+    _login_emptyErrMsg = "//div[@class='field__error-item'][contains(text(),'This field may not be blank.')]"
+    _login_invalidErrMsg = "//div[@class='field__error-item'][contains(text(),'Enter a valid email address.')]"
+    _login_existEmailErrMsg = "//div[@class='field__error-item'][contains(text(),'This email address is already in use.')]"
+    _login_sizeErrMsg = "//div[@class='field__error-item'][contains(text(),'Ensure this field has no more than 100 characters.')]"
+    _login_rememberMe = '[ng-model="vm.rememberMe"]'
+    _login_resetPasswordLink = '.form-actions__link'
+    #Restoration form
+    _reset_email = '[ng-model="vm.resetEmail"]'
+    _reset_back = '[ng-click="vm.showLoginForm()"]'
+    _reset_button = '[cmnt-spinner-action="vm.resetPassword(resetPasswordForm)"]'
+    _reset_message = "//div[@class='ng-scope'][contains(text(),'The password restoration instructions has been sent to your email address, please check your inbox.')]"
+
+    #SignUp form locators
+    _signUp_firstName = '[ng-model="vm.firstName"]'
+    _signUp_lastName = '[ng-model="vm.lastName"]'
+    _signUp_company = '[ng-model="vm.company"]'
+    _signUp_email = '[ng-model="vm.newEmail"]'
+    _signUp_password = '[ng-model="vm.newPassword"]'
+    _signUp_agreeTerms = '[ng-model="vm.agreeToYou"]'
+    _signUp_termsLink = 'Terms of'
+    _signUp_button = '[cmnt-spinner-action="vm.signUp(signUpForm)"]'
 
 
     def getSignLink(self):
@@ -53,19 +70,19 @@ class LoginPage():
 
     #Errors
     def getEmptyFieldErrs(self):
-        return self.driver.find_elements(By.XPATH, self._loginEmptyErrMsg)
+        return self.driver.find_elements(By.XPATH, self._login_emptyErrMsg)
 
     def getInvalidEmailErrs(self):
-        return self.driver.find_elements(By.XPATH, self._loginInvalidErrMsg)
+        return self.driver.find_elements(By.XPATH, self._login_invalidErrMsg)
 
     def getExistEmailErrs(self):
-        return self.driver.find_elements(By.XPATH, self._loginExistEmailErrMsg)
+        return self.driver.find_elements(By.XPATH, self._login_existEmailErrMsg)
 
     def getInvalidSizeErrs(self):
-        return self.driver.find_elements(By.XPATH, self._loginSizeErrMsg)
+        return self.driver.find_elements(By.XPATH, self._login_sizeErrMsg)
 
     def getInvalidPassErrs(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._loginInvalidPassErrMsg)
+        return self.driver.find_element(By.CSS_SELECTOR, self._login_invalidPassErrMsg)
 
     def getErrorMsg(self, error):
         if error == "empty":
@@ -87,8 +104,15 @@ class LoginPage():
     def clickSignLink(self):
         self.getSignLink().click()
 
-    def enterEmail(self, email):
-        self.getLoginEmail().send_keys(email)
+    def enterEmail(self, email, type):
+        if type == "login":
+            self.getLoginEmail().send_keys(email)
+        elif type == "signup":
+            pass
+        elif type == "reset":
+            self.getResetEmail().send_keys(email)
+        else:
+            return False
 
     def enterPassword(self, password):
         self.getLoginPassword().send_keys(password)
@@ -100,30 +124,75 @@ class LoginPage():
         self.np.navigateToMe()
         self.np.clickSignOut()
 
-    def submitLogin(self,  email="", password=""):
+    def submitLogin(self,  email = "", type = "", password = ""):
         time.sleep(3)
         # self.applyCookie()
         # time.sleep(3)
         # self.scrollUp()
         self.clickSignLink()
         self.getLoginEmail().clear()
-        self.enterEmail(email)
+        self.enterEmail(email, type)
         self.getLoginPassword().clear()
         self.enterPassword(password)
         self.clickLogin()
 
-    def validateLogin(self, error="", Qty=0):
+    def validateLogin(self, error = "", Qty = 0):
         if error == "":
-            self.getYourIpIcon().is_displayed()
+            assert self.getYourIpIcon().is_displayed(), "The element is not found"
             return True
         elif error != "":
             result = self.getErrorMsg(error)
-            if error != "invalidPas":
-                assert len(result) == Qty
+            if error == "invalidPas":
                 return True
             else:
+                assert len(result) == Qty
                 return True
         else:
             return False
+
+    #Restoration form
+    def getResetPassword(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._login_resetPasswordLink)
+
+    def getResetEmail(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._reset_email)
+
+    def getResetBack(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._reset_back)
+
+    def getResetSubmit(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._reset_button)
+
+    def getResetMessage(self):
+        return self.driver.find_element(By.XPATH, self._reset_message)
+
+    def clickReset(self):
+        self.getResetSubmit().click()
+
+    def openResetForm(self):
+        self.clickSignLink()
+        self.getResetPassword().click()
+        self.getResetEmail().is_displayed()
+
+    def closeResetForm(self):
+        self.getResetBack().click()
+
+    def submitResetForm(self, email = "", type = ""):
+        self.openResetForm()
+        self.getResetEmail().clear()
+        self.enterEmail(email,type)
+        self.clickReset()
+
+    def validateResetForm(self, error = ""):
+        if error == "":
+            assert self.getResetMessage().is_displayed(), "The element is not found"
+            return True
+        elif error != "":
+            assert self.getErrorMsg(error).is_displayed(), "The element is not found"
+            return True
+        else:
+            return False
+
+
 
     #TODO validate registration

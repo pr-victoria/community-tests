@@ -5,5 +5,6 @@
   "tests/home/login_tests.py::LoginTests::test_invalidEmail",
   "tests/home/login_tests.py::LoginTests::test_invalidFieldSize",
   "tests/home/login_tests.py::LoginTests::test_invalidPassword",
-  "tests/home/login_tests.py::LoginTests::test_validLogin"
+  "tests/home/login_tests.py::LoginTests::test_validLogin",
+  "tests/home/login_tests.py::LoginTests::test_validResetEmail"
 ]
