@@ -52,6 +52,9 @@ class NavigationOnPage():
     def getGrowIcon(self):
         return self.driver.find_element(By.CSS_SELECTOR, self._growIcon)
 
+    def getYourIpIcon(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._youripIcon)
+
     def getCookieConsent(self):
         return self.driver.find_element(By.CSS_SELECTOR, self._cookie_consent)
 

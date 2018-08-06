@@ -1,18 +1,19 @@
-from selenium import webdriver
 import time
+
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
-from pages.home.navigation_on_page import NavigationOnPage
+
+from pages.navigation_on_page import NavigationOnPage
 
 
-class LoginPage():
+class JoinPage():
 
     def __init__(self, driver):
         self.driver = driver
         self.np = NavigationOnPage(self.driver)
 
     # Locators
-    _youripIcon = ".icon-light"
+
     _sign_link = ".button.button_size_s.button_color_blue"
     _login_email = '[ng-model="vm.email"]'
     _login_password = '[ng-model="vm.password"]'
@@ -52,8 +53,6 @@ class LoginPage():
     def getBody(self):
         return self.driver.find_element(By.TAG_NAME, 'body')
 
-    def getYourIpIcon(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._youripIcon)
 
     def scrollUp(self):
         self.getBody().send_keys(Keys.HOME)
@@ -81,7 +80,7 @@ class LoginPage():
     def getInvalidSizeErrs(self):
         return self.driver.find_elements(By.XPATH, self._login_sizeErrMsg)
 
-    def getInvalidPassErrs(self):
+    def getInvalidPassErr(self):
         return self.driver.find_element(By.CSS_SELECTOR, self._login_invalidPassErrMsg)
 
     def getErrorMsg(self, error):
@@ -90,7 +89,7 @@ class LoginPage():
         if error == "invalidEmail":
             return self.getInvalidEmailErrs()
         if error == "invalidPas":
-            return self.getInvalidPassErrs()
+            return self.getInvalidPassErr()
         if error == "existEmail":
             return self.getExistEmailErrs()
         if error == "size":
@@ -99,6 +98,7 @@ class LoginPage():
             return False
 
     def applyCookie(self):
+        time.sleep(2)
         self.getCookieConsent().click()
 
     def clickSignLink(self):
@@ -124,8 +124,8 @@ class LoginPage():
         self.np.navigateToMe()
         self.np.clickSignOut()
 
-    def submitLogin(self,  email = "", type = "", password = ""):
-        time.sleep(3)
+    def submitLogin(self,  email="", type="", password=""):
+        time.sleep(1)
         # self.applyCookie()
         # time.sleep(3)
         # self.scrollUp()
@@ -135,20 +135,6 @@ class LoginPage():
         self.getLoginPassword().clear()
         self.enterPassword(password)
         self.clickLogin()
-
-    def validateLogin(self, error = "", Qty = 0):
-        if error == "":
-            assert self.getYourIpIcon().is_displayed(), "The element is not found"
-            return True
-        elif error != "":
-            result = self.getErrorMsg(error)
-            if error == "invalidPas":
-                return True
-            else:
-                assert len(result) == Qty
-                return True
-        else:
-            return False
 
     #Restoration form
     def getResetPassword(self):
@@ -172,7 +158,6 @@ class LoginPage():
     def openResetForm(self):
         self.clickSignLink()
         self.getResetPassword().click()
-        self.getResetEmail().is_displayed()
 
     def closeResetForm(self):
         self.getResetBack().click()
@@ -182,17 +167,5 @@ class LoginPage():
         self.getResetEmail().clear()
         self.enterEmail(email,type)
         self.clickReset()
-
-    def validateResetForm(self, error = ""):
-        if error == "":
-            assert self.getResetMessage().is_displayed(), "The element is not found"
-            return True
-        elif error != "":
-            assert self.getErrorMsg(error).is_displayed(), "The element is not found"
-            return True
-        else:
-            return False
-
-
 
     #TODO validate registration
