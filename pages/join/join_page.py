@@ -10,10 +10,9 @@ class JoinPage():
 
     def __init__(self, driver):
         self.driver = driver
-        self.np = NavigationOnPage(self.driver)
+        self.nav_page = NavigationOnPage(self.driver)
 
     # Locators
-
     _sign_link = ".button.button_size_s.button_color_blue"
     _login_email = '[ng-model="vm.email"]'
     _login_password = '[ng-model="vm.password"]'
@@ -24,14 +23,15 @@ class JoinPage():
     _login_emptyErrMsg = "//div[@class='field__error-item'][contains(text(),'This field may not be blank.')]"
     _login_invalidErrMsg = "//div[@class='field__error-item'][contains(text(),'Enter a valid email address.')]"
     _login_existEmailErrMsg = "//div[@class='field__error-item'][contains(text(),'This email address is already in use.')]"
-    _login_sizeErrMsg = "//div[@class='field__error-item'][contains(text(),'Ensure this field has no more than 100 characters.')]"
+    _login_sizeErrMsg = "//div[@class='field__error-item'][contains(text(),'Ensure this field has no more than') or contains(text(),'Ensure this value has at most')]"
     _login_rememberMe = '[ng-model="vm.rememberMe"]'
     _login_resetPasswordLink = '.form-actions__link'
+
     #Restoration form
     _reset_email = '[ng-model="vm.resetEmail"]'
     _reset_back = '[ng-click="vm.showLoginForm()"]'
     _reset_button = '[cmnt-spinner-action="vm.resetPassword(resetPasswordForm)"]'
-    _reset_message = "//div[@class='ng-scope'][contains(text(),'The password restoration instructions has been sent to your email address, please check your inbox.')]"
+    _reset_message = "//div[@class='ng-scope'][contains(text(),'The password restoration instructions has been sent')]"
 
     #SignUp form locators
     _signUp_firstName = '[ng-model="vm.firstName"]'
@@ -39,7 +39,7 @@ class JoinPage():
     _signUp_company = '[ng-model="vm.company"]'
     _signUp_email = '[ng-model="vm.newEmail"]'
     _signUp_password = '[ng-model="vm.newPassword"]'
-    _signUp_agreeTerms = '[ng-model="vm.agreeToYou"]'
+    _signUp_agreeTerms = '.login-checkbox .checkbox__icon'
     _signUp_termsLink = 'Terms of'
     _signUp_button = '[cmnt-spinner-action="vm.signUp(signUpForm)"]'
 
@@ -106,23 +106,34 @@ class JoinPage():
 
     def enterEmail(self, email, type):
         if type == "login":
+            self.getLoginEmail().clear()
             self.getLoginEmail().send_keys(email)
         elif type == "signup":
-            pass
+            self.getSignUpEmail().clear()
+            self.getSignUpEmail().send_keys(email)
         elif type == "reset":
+            self.getResetEmail().clear()
             self.getResetEmail().send_keys(email)
         else:
             return False
 
-    def enterPassword(self, password):
-        self.getLoginPassword().send_keys(password)
+    def enterPassword(self, password, type):
+        if type == "login":
+            self.getLoginPassword().send_keys(password)
+            self.getLoginPassword().clear()
+        elif type == "signup":
+            self.getSignUpPassword().send_keys(password)
+            self.getSignUpPassword().clear()
+        else:
+            return False
+
 
     def clickLogin(self):
         self.getLoginButton().click()
 
     def logout(self):
-        self.np.navigateToMe()
-        self.np.clickSignOut()
+        self.nav_page.navigateToMe()
+        self.nav_page.clickSignOut()
 
     def submitLogin(self,  email="", type="", password=""):
         time.sleep(1)
@@ -130,14 +141,12 @@ class JoinPage():
         # time.sleep(3)
         # self.scrollUp()
         self.clickSignLink()
-        self.getLoginEmail().clear()
         self.enterEmail(email, type)
-        self.getLoginPassword().clear()
-        self.enterPassword(password)
+        self.enterPassword(password, type)
         self.clickLogin()
 
     #Restoration form
-    def getResetPassword(self):
+    def getResetLink(self):
         return self.driver.find_element(By.CSS_SELECTOR, self._login_resetPasswordLink)
 
     def getResetEmail(self):
@@ -157,15 +166,62 @@ class JoinPage():
 
     def openResetForm(self):
         self.clickSignLink()
-        self.getResetPassword().click()
+        self.getResetLink().click()
 
     def closeResetForm(self):
         self.getResetBack().click()
 
     def submitResetForm(self, email = "", type = ""):
         self.openResetForm()
-        self.getResetEmail().clear()
         self.enterEmail(email,type)
         self.clickReset()
 
-    #TODO validate registration
+    # SignUp form
+    def getFirstName(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_firstName)
+
+    def getLastName(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_lastName)
+
+    def getCompany(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_company)
+
+    def getSignUpEmail(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_email)
+
+    def getSignUpPassword(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_password)
+
+    def getTerms(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_agreeTerms)
+
+    def getSignUpSubmitButton(self):
+        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_button)
+
+    def enterFirstName(self, firstName):
+        self.getFirstName().clear()
+        self.getFirstName().send_keys(firstName)
+
+    def enterLastName(self, lastName):
+        self.getLastName().clear()
+        self.getLastName().send_keys(lastName)
+
+    def enterCompany(self, company):
+        self.getCompany().clear()
+        self.getCompany().send_keys(company)
+
+    def clickAgree(self):
+        self.getTerms().click()
+
+    def clickSubmit(self):
+        self.getSignUpSubmitButton().click()
+
+    def submitSignUpForm(self, firstName="", lastName="", company="", email="", type="", password=""):
+        self.clickSignLink()
+        self.enterFirstName(firstName)
+        self.enterLastName(lastName)
+        self.enterCompany(company)
+        self.enterEmail(email, type)
+        self.enterPassword(password, type)
+        self.clickAgree()
+        self.clickSubmit()

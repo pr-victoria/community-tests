@@ -13,7 +13,7 @@ class LoginTests(unittest.TestCase):
     @pytest.fixture(autouse=True)
     def classSetup(self):
         self.join_page = JoinPage(self.driver)
-        self.np = NavigationOnPage(self.driver)
+        self.nav_page = NavigationOnPage(self.driver)
 
     @pytest.mark.first
     def test_hideTheCookie(self):
@@ -22,7 +22,7 @@ class LoginTests(unittest.TestCase):
     @pytest.mark.last
     def test_validLogin(self):
         self.join_page.submitLogin("test03@historyca.info", "login", "1234")
-        self.assertTrue(self.np.getYourIpIcon().is_displayed(), "Element is not found")
+        self.assertTrue(self.nav_page.getYourIpIcon().is_displayed(), "Element is not found")
 
     @pytest.mark.run
     def test_emptyEmail(self):
