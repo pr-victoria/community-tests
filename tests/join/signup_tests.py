@@ -2,7 +2,7 @@ import unittest
 import unittest
 
 import pytest
-
+from selenium import webdriver
 from pages.join.join_page import JoinPage
 from pages.navigation_on_page import NavigationOnPage
 
@@ -25,3 +25,77 @@ class SignUpTests(unittest.TestCase):
     def test_AllEmpty(self):
         self.join_page.submitSignUpForm(type="signup")
         self.assertEqual(len(self.join_page.getErrorMsg("empty")),5, "Confirm message is not shown")
+
+    @pytest.mark.run
+    def test_valid(self):
+        self.join_page.submitSignUpForm(firstName="First", lastName="Last", company="Company",
+                                        email="test0123@test.com", type="signup", password="1")
+        self.assertTrue(self.join_page.getSignUpConfirmMsg().is_displayed())
+
+    @pytest.mark.run
+    def test_firstEmpty(self):
+        self.join_page.submitSignUpForm(lastName="Last", company="Company", email="test0123@test.com",
+                                        type="signup", password="1")
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")),1,
+                         "Wrong qty or Error message is not displayed")
+
+    @pytest.mark.run
+    def test_lastEmpty(self):
+        self.join_page.submitSignUpForm(firstName="First", company="Company", email="test0123@test.com",
+                                        type="signup", password="1")
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1,
+                         "Wrong qty or Error message is not displayed")
+
+    @pytest.mark.run
+    def test_companyEmpty(self):
+        self.join_page.submitSignUpForm(firstName="First", lastName="Last", email="test0123@test.com",
+                                        type="signup", password="1")
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1,
+                         "Wrong qty or Error message is not displayed")
+
+    @pytest.mark.run
+    def test_emailEmpty(self):
+        self.join_page.submitSignUpForm(firstName="First", lastName="Last", company="Company",
+                                        type="signup", password="1")
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1,
+                         "Wrong qty or Error message is not displayed")
+
+    @pytest.mark.run
+    def test_passwordEmpty(self):
+        self.join_page.submitSignUpForm(firstName="First", lastName="Last", company="Company",
+                                        email="test0123@test.com", type="signup")
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1,
+                         "Wrong qty or Error message is not displayed")
+
+    @pytest.mark.run
+    def test_maxValueField(self):
+        self.join_page.submitSignUpForm(firstName="A"*101, lastName="B"*101, company="C"*101,
+                                        email="t"*91+"@gmail.com", type="signup", password="1"*101)
+        self.assertEqual(len(self.join_page.getErrorMsg("size")), 5,
+                         "Wrong qty or Error message is not displayed")
+
+    @pytest.mark.run
+    def test_invalidEmail(self):
+        self.join_page.submitSignUpForm(firstName="A" * 100, lastName="B" * 100, company="C" * 100,
+                                        email="testgmail.com", type="signup", password="1" * 100)
+        self.assertEqual(len(self.join_page.getErrorMsg("invalidEmail")), 1,
+                         "Wrong qty or Error message is not displayed")
+
+    @pytest.mark.run
+    def test_existingEmail(self):
+        self.join_page.submitSignUpForm(firstName="First", lastName="Last", company="Company",
+                                        email="test03@historyca.info", type="signup", password="1")
+        self.assertEqual(self.join_page.getErrorMsg("existEmail").is_displayed(),
+                         "Error message is not displayed")
+
+    @pytest.mark.run
+    def test_TOU_modal(self):
+        self.join_page.clickTermsLink()
+        self.assertTrue(self.driver.current_url == self.join_page._signUp_termsURL,
+                        'Wrong page, the current url is: %r' % self.driver.current_url)
+
+    @pytest.mark.run
+    def test_buttonDisabled(self):
+        self.join_page.clickSignLink()
+        self.assertFalse(self.join_page.validateButtonState(), "SignUp button state is wrong")
+
