@@ -14,6 +14,8 @@ class LoginTests(unittest.TestCase):
     def classSetup(self):
         self.join_page = JoinPage(self.driver)
         self.nav_page = NavigationOnPage(self.driver)
+        yield
+        self.join_page.driver.refresh()
 
     @pytest.mark.first
     def test_hideTheCookie(self):

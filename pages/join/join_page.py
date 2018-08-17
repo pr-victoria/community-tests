@@ -1,9 +1,12 @@
+import poplib
 import time
+import selenium.webdriver.support.ui as ui
 
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium import webdriver
 from pages.navigation_on_page import NavigationOnPage
+from tests.join.locators import *
 
 
 class JoinPage():
@@ -11,82 +14,44 @@ class JoinPage():
     def __init__(self, driver):
         self.driver = driver
         self.nav_page = NavigationOnPage(self.driver)
-
-    # Locators
-    _sign_link = ".button.button_size_s.button_color_blue"
-    _login_email = 'vm.email'
-    _login_password = 'vm.password'
-    _login_button = '[cmnt-spinner-action="vm.logIn(logInForm)"]'
-    _cookie_consent = ".cc_btn"
-    _login_fieldsValidation = '.field__error-item'
-    _login_invalidPassErrMsg = '.form-errors__error.ng-binding'
-    _emptyErrMsg = "//div[@class='field__error-item'][contains(text(),'This field may not be blank.') or contains(text(), 'This field is required.')]"
-    _invalidErrMsg = "//div[@class='field__error-item'][contains(text(),'Enter a valid email address.')]"
-    _existEmailErrMsg = "//div[@class='field__error-item'][contains(text(),'This email address is already in use.')]"
-    _sizeErrMsg = "//div[@class='field__error-item'][contains(text(),'Ensure this field has no more than') or contains(text(),'Ensure this value has at most')]"
-    _login_rememberMe = '[ng-model="vm.rememberMe"]'
-    _login_resetPasswordLink = '.form-actions__link'
-
-    #Restoration form
-    _reset_email = 'vm.resetEmail'
-    _reset_back = '[ng-click="vm.showLoginForm()"]'
-    _reset_button = '[cmnt-spinner-action="vm.resetPassword(resetPasswordForm)"]'
-    _reset_message = "//div[@class='ng-scope'][contains(text(),'The password restoration instructions has been sent')]"
-
-    #SignUp form locators
-    _signUp_firstName = 'vm.firstName'
-    _signUp_lastName = 'vm.lastName'
-    _signUp_company = 'vm.company'
-    _signUp_email = 'vm.newEmail'
-    _signUp_password = 'vm.newPassword'
-    _signUp_agreeTerms = '.login-checkbox .checkbox__icon'
-    _signUp_termsLink = 'Terms of'
-    _signUp_termsURL = 'https://communitystaging.pekama.com/about/terms/'
-    _signUp_button = '[cmnt-spinner-action="vm.signUp(signUpForm)"]'
-    _signUp_success_msg = '.login__result.ng-scope'
-
-
-    def getSignLink(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._sign_link)
-
-    def getCookieConsent(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._cookie_consent)
-
-    def getBody(self):
-        return self.driver.find_element(By.TAG_NAME, 'body')
-
-    def scrollUp(self):
-        self.getBody().send_keys(Keys.HOME)
+        self.sf_locator = SignUpFormLocators
+        self.lf_locator = LoginFormLocators
+        self.rf_locator = RestoreFormLocators
 
     def find_element_by_model(self, selector):
-        element = self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
-        return element
+        return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
+
+    def getSignLink(self):
+        return self.driver.find_element(*self.lf_locator.SIGN_LINK)
+
+    def getCookieConsent(self):
+        return self.driver.find_element(*self.lf_locator.COOKIE)
 
     #Login section
     def getLoginEmail(self):
-        return self.find_element_by_model(self._login_email)
+        return self.find_element_by_model(self.lf_locator.EMAIL)
 
     def getLoginPassword(self):
-        return self.find_element_by_model(self._login_password)
+        return self.find_element_by_model(self.lf_locator.PASSWORD)
 
     def getLoginButton(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._login_button)
+        return self.driver.find_element(*self.lf_locator.SUBMIT)
 
     #Errors
     def getEmptyFieldErrs(self):
-        return self.driver.find_elements(By.XPATH, self._emptyErrMsg)
+        return self.driver.find_elements(*self.lf_locator.EMPTY_ERR)
 
     def getInvalidEmailErrs(self):
-        return self.driver.find_elements(By.XPATH, self._invalidErrMsg)
+        return self.driver.find_elements(*self.lf_locator.INVALID_ERR)
 
     def getExistEmailErr(self):
-        return self.driver.find_element(By.XPATH, self._existEmailErrMsg)
+        return self.driver.find_element(*self.lf_locator.EXIST_EMAIL_ERR)
 
     def getInvalidSizeErrs(self):
-        return self.driver.find_elements(By.XPATH, self._sizeErrMsg)
+        return self.driver.find_elements(*self.lf_locator.SIZE_ERR)
 
     def getInvalidPassErr(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._login_invalidPassErrMsg)
+        return self.driver.find_element(*self.lf_locator.INVALID_PSW_ERR)
 
     def getErrorMsg(self, error):
         if error == "empty":
@@ -132,7 +97,6 @@ class JoinPage():
         else:
             return False
 
-
     def clickLogin(self):
         self.getLoginButton().click()
 
@@ -152,19 +116,19 @@ class JoinPage():
 
     #Restoration form
     def getResetLink(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._login_resetPasswordLink)
+        return self.driver.find_element(*self.lf_locator.RESET_PSW_LINK)
 
     def getResetEmail(self):
-        return self.find_element_by_model(self._reset_email)
+        return self.find_element_by_model(self.rf_locator.EMAIL)
 
     def getResetBack(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._reset_back)
+        return self.driver.find_element(*self.rf_locator.BACK_BTN)
 
     def getResetSubmit(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._reset_button)
+        return self.driver.find_element(*self.rf_locator.SUBMIT)
 
     def getResetMessage(self):
-        return self.driver.find_element(By.XPATH, self._reset_message)
+        return self.driver.find_element(*self.rf_locator.SUCCESS_MSG)
 
     def clickReset(self):
         self.getResetSubmit().click()
@@ -183,25 +147,25 @@ class JoinPage():
 
     # SignUp form
     def getFirstName(self):
-        return self.find_element_by_model(self._signUp_firstName)
+        return self.find_element_by_model(self.sf_locator.FIRST_NAME)
 
     def getLastName(self):
-        return self.find_element_by_model(self._signUp_lastName)
+        return self.find_element_by_model(self.sf_locator.LAST_NAME)
 
     def getCompany(self):
-        return self.find_element_by_model(self._signUp_company)
+        return self.find_element_by_model(self.sf_locator.COMPANY)
 
     def getSignUpEmail(self):
-        return self.find_element_by_model(self._signUp_email)
+        return self.find_element_by_model(self.sf_locator.EMAIL)
 
     def getSignUpPassword(self):
-        return self.find_element_by_model(self._signUp_password)
+        return self.find_element_by_model(self.sf_locator.PASSWORD)
 
     def getTerms(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_agreeTerms)
+        return self.driver.find_element(*self.sf_locator.TERMS_CHBOX)
 
     def getSignUpSubmitButton(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_button)
+        return self.driver.find_element(*self.sf_locator.SUBMIT_BTN)
 
     def enterFirstName(self, firstName):
         self.getFirstName().clear()
@@ -237,14 +201,20 @@ class JoinPage():
         else: return False
 
     def getSignUpConfirmMsg(self):
-        return self.driver.find_element(By.CSS_SELECTOR, self._signUp_success_msg)
+        return self.driver.find_element(*self.sf_locator.SUCCESS_MSG)
 
     def getTermsLink(self):
-        return self.driver.find_element(By.PARTIAL_LINK_TEXT, self._signUp_termsLink)
+        return self.driver.find_element(*self.sf_locator.TERMS_LINK)
+
+    def getTermsBlock(self):
+        return self.driver.find_element(*self.sf_locator.TERMS_BLOCK)
 
     def clickTermsLink(self):
-        self.clickSignLink()
-        self.first_tab = self.driver.window_handles[0]
         self.getTermsLink().click()
-        self.sec_tab = self.driver.window_handles[1]
-        self.driver.switch_to_window(self.sec_tab)
+
+    def openTOUwindow(self):
+        self.clickSignLink()
+        self.clickTermsLink()
+        time.sleep(3)
+        self.driver.windows = self.driver.window_handles
+        self.driver.switch_to_window(self.driver.windows[1])

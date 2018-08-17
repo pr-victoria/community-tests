@@ -1,0 +1,38 @@
+from selenium.webdriver.common.by import By
+
+class SignUpFormLocators(object):
+
+    FIRST_NAME = 'vm.firstName'
+    LAST_NAME = 'vm.lastName'
+    COMPANY = 'vm.company'
+    EMAIL = 'vm.newEmail'
+    PASSWORD = 'vm.newPassword'
+    TERMS_LINK = (By.PARTIAL_LINK_TEXT, 'Terms of')
+    TERMS_CHBOX = (By.CSS_SELECTOR, '.login-checkbox .checkbox__icon')
+    TERMS_URL = 'https://qweeco:qw33coStudi0@communitystaging.pekama.com/about/terms/'
+    TERMS_BLOCK = (By.CSS_SELECTOR, '.terms-panel')
+    SUBMIT_BTN = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.signUp(signUpForm)"]')
+    SUCCESS_MSG = (By.CSS_SELECTOR, '.login__result.ng-scope')
+
+class LoginFormLocators(object):
+
+    SIGN_LINK = (By.CSS_SELECTOR, '.button.button_size_s.button_color_blue')
+    EMAIL = 'vm.email'
+    PASSWORD = 'vm.password'
+    SUBMIT = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.logIn(logInForm)"]')
+    COOKIE = (By.CSS_SELECTOR, ".cc_btn")
+    FIELDS_VALIDATION = (By.CSS_SELECTOR, '.field__error-item')
+    INVALID_PSW_ERR = (By.CSS_SELECTOR, '.form-errors__error.ng-binding')
+    EMPTY_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'This field may not be blank.') or contains(text(), 'This field is required.')]")
+    INVALID_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'Enter a valid email address.')]")
+    EXIST_EMAIL_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'This email address is already in use.')]")
+    SIZE_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'Ensure this field has no more than') or contains(text(),'Ensure this value has at most')]")
+    REMEMBER_ME = 'vm.rememberMe'
+    RESET_PSW_LINK = (By.CSS_SELECTOR, '.form-actions__link')
+
+class RestoreFormLocators(object):
+
+    EMAIL = 'vm.resetEmail'
+    BACK_BTN = (By.CSS_SELECTOR, '[ng-click="vm.showLoginForm()"]')
+    SUBMIT = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.resetPassword(resetPasswordForm)"]')
+    SUCCESS_MSG = (By.XPATH, "//div[@class='ng-scope'][contains(text(),'The password restoration instructions has been sent')]")

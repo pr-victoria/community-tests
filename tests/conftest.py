@@ -1,4 +1,5 @@
 from selenium import webdriver
+import selenium.webdriver.support.ui as ui
 import pytest
 
 @pytest.yield_fixture()
@@ -29,7 +30,6 @@ def oneTimeSetUp(request, osType, browser, baseURL):
     if browser == 'chrome':
         driver = webdriver.Chrome(executable_path=_chromedriver_path)
         driver.maximize_window()
-        driver.implicitly_wait(3)
         driver.get(_baseURL)
         print("\nRunning tests on chrome")
     else:

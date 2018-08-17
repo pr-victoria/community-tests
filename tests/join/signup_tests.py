@@ -1,7 +1,9 @@
 import unittest
 import unittest
+from contextlib import contextmanager
 
 import pytest
+import time
 from selenium import webdriver
 from pages.join.join_page import JoinPage
 from pages.navigation_on_page import NavigationOnPage
@@ -15,6 +17,12 @@ class SignUpTests(unittest.TestCase):
         self.join_page = JoinPage(self.driver)
         self.nav_page = NavigationOnPage(self.driver)
         yield
+        mainHandle = self.driver.window_handles[0]
+        for handle in self.driver.window_handles:
+            if (handle !=  mainHandle):
+                self.driver.switch_to.window(handle)
+                self.driver.close()
+        self.driver.switch_to.window(mainHandle)
         self.join_page.driver.refresh()
 
     @pytest.mark.first
@@ -85,16 +93,16 @@ class SignUpTests(unittest.TestCase):
     def test_existingEmail(self):
         self.join_page.submitSignUpForm(firstName="First", lastName="Last", company="Company",
                                         email="test03@historyca.info", type="signup", password="1")
-        self.assertEqual(self.join_page.getErrorMsg("existEmail").is_displayed(),
+        self.assertTrue(self.join_page.getErrorMsg("existEmail").is_displayed(),
                          "Error message is not displayed")
 
     @pytest.mark.run
     def test_TOU_modal(self):
-        self.join_page.clickTermsLink()
-        self.assertTrue(self.driver.current_url == self.join_page._signUp_termsURL,
-                        'Wrong page, the current url is: %r' % self.driver.current_url)
+        self.join_page.openTOUwindow()
+        self.assertTrue(self.join_page.getTermsBlock().is_displayed(),
+                        'The element is not found. ')
 
-    @pytest.mark.run
+    @pytest.mark.last
     def test_buttonDisabled(self):
         self.join_page.clickSignLink()
         self.assertFalse(self.join_page.validateButtonState(), "SignUp button state is wrong")
