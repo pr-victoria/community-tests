@@ -1,12 +1,7 @@
-import poplib
 import time
-import selenium.webdriver.support.ui as ui
 
-from selenium.webdriver.common.by import By
-from selenium.webdriver.common.keys import Keys
-from selenium import webdriver
+from pages.join.locators import *
 from pages.navigation_on_page import NavigationOnPage
-from tests.join.locators import *
 
 
 class JoinPage():
