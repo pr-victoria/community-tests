@@ -42,7 +42,7 @@ class NewPasswordFormLocators(object):
     NEW_PASS = 'vm.password1'
     REPEAT_PASS = 'vm.password2'
     SUBMIT_NEW_PASS = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.reset(resetForm)"]')
-    PASSWORD_MATCH_ERR = (By.XPATH, "//p[@class='form-errors__error ng-binding ng-scope'][contains(text(), 'Passwords do not match')])")
+    PASSWORD_MATCH_ERR = (By.CSS_SELECTOR, '.form-errors__error.ng-binding.ng-scope')
 
 class RegexStrings(object):
 

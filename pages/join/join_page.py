@@ -157,14 +157,14 @@ class JoinPage():
     def getResetBtn(self):
         return self.driver.find_element(*self.npf_locator.SUBMIT_NEW_PASS)
 
-    def getLinkFromTheEmail(self):
-        self.url = self.email_check.getURLfromEmail()
+    def getLinkFromTheEmail(self, regex_url):
+        self.url = self.email_check.getURLfromEmail(regex_url)
         return self.url
 
-    def followTheLink(self):
+    def followTheLink(self, regex_url):
         time.sleep(3)
         self.driver.find_element_by_tag_name('body').send_keys(Keys.CONTROL + 't')
-        self.driver.get(self.getLinkFromTheEmail())
+        self.driver.get(self.getLinkFromTheEmail(regex_url))
 
     def fillNewPassword(self, new_password):
         self.getNewPassField().clear()

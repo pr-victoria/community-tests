@@ -3,6 +3,7 @@ import pytest
 
 from pages.join.join_page import JoinPage
 from pages.navigation_on_page import NavigationOnPage
+from pages.join.locators import *
 
 
 @pytest.mark.usefixtures('oneTimeSetUp','setUp')
@@ -12,8 +13,16 @@ class RestoreTests(unittest.TestCase):
     def classSetup(self):
         self.join_page = JoinPage(self.driver)
         self.np = NavigationOnPage(self.driver)
+        self.regex_locator = RegexStrings
         yield
         self.join_page.driver.refresh()
+        # mainHandle = self.driver.window_handles[0]
+        # for handle in self.driver.window_handles:
+        #     if (handle != mainHandle):
+        #         self.driver.switch_to.window(handle)
+        #         self.driver.close()
+        # self.driver.switch_to.window(mainHandle)
+
 
     # @pytest.mark.run
     # def test_validResetEmail(self):
@@ -41,36 +50,36 @@ class RestoreTests(unittest.TestCase):
     #     self.join_page.submitForgotPassForm(email="t"*245 + "@gmail.com", type="reset")
     #     self.assertEqual(len(self.join_page.getErrorMsg("size")), 1, "Error message is not shown")
 
-    @pytest.mark.run
-    def test_bothResetFieldsAreEmpty(self):
-        self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-        self.join_page.followTheLink()
-        self.join_page.submitResetForm()
-        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 2, "Error messages are not shown")
+    # @pytest.mark.run
+    # def test_bothResetFieldsAreEmpty(self):
+    #     self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
+    #     self.join_page.followTheLink()
+    #     self.join_page.submitResetForm()
+    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 2, "Error messages are not shown")
 
-    @pytest.mark.run
-    def test_newPasswordIsEmpty(self):
-        self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-        self.join_page.followTheLink()
-        self.join_page.submitResetForm(repeat_password="2")
-        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
+    # @pytest.mark.run
+    # def test_newPasswordIsEmpty(self):
+    #     self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
+    #     self.join_page.followTheLink()
+    #     self.join_page.submitResetForm(repeat_password="2")
+    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
 
-    @pytest.mark.run
-    def test_repeatPasswordIsEmpty(self):
-        self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-        self.join_page.followTheLink()
-        self.join_page.submitResetForm(new_password="2")
-        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
+    # @pytest.mark.run
+    # def test_repeatPasswordIsEmpty(self):
+    #     self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
+    #     self.join_page.followTheLink()
+    #     self.join_page.submitResetForm(new_password="2")
+    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
 
     @pytest.mark.run
     def test_passwordsDontMatch(self):
         self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-        self.join_page.followTheLink()
+        self.join_page.followTheLink(self.regex_locator.RESET_PASSWORD_URL)
         self.join_page.submitResetForm("1","2")
         self.assertTrue(self.join_page.getPasswordsDontMatchErr().is_displayed(), "Error message is not shown")
 
-    @pytest.mark.run
-    def test_passwordRestoration(self):
-        self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-        self.join_page.followTheLink()
-        self.join_page.submitResetForm("3","3")
+    # @pytest.mark.run
+    # def test_passwordRestoration(self):
+    #     self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
+    #     self.join_page.followTheLink()
+    #     self.join_page.submitResetForm("3","3")

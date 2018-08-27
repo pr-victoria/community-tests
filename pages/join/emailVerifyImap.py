@@ -9,7 +9,7 @@ class EmailChecking():
     password = '123456789qasw1'
     mailbox = imaplib.IMAP4_SSL(server)
 
-    def getURLfromEmail(self):
+    def getURLfromEmail(self, regex_url):
         try:
             self.mailbox.login(self.username, self.password)
             self.mailbox.select()
@@ -21,9 +21,11 @@ class EmailChecking():
                 for part in msg.walk():
                     if part.get_content_type() == 'text/plain':
                         text = part.get_payload(decode=True)
-                        urls = re.findall('https://(\w+)\.pekama\.com/accounts/password/reset/([\w/-]*)', str(text).replace("\\r\\n", ""))
+                        urls = re.findall(regex_url, str(text).replace("\\r\\n", ""))
                         url = 'https://%s.pekama.com/accounts/password/reset/%s' % urls[0]
+                        self.mailbox.store(num, '+FLAGS', '\\Deleted')
                         return url
         finally:
+            self.mailbox.expunge()
             self.mailbox.close()
             self.mailbox.logout()
