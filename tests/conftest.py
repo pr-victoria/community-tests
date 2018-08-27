@@ -1,4 +1,5 @@
 from selenium import webdriver
+from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 import selenium.webdriver.support.ui as ui
 import pytest
 
@@ -21,19 +22,21 @@ def oneTimeSetUp(request, osType, browser, baseURL):
         print("\nRunning tests on staging")
 
     if osType == 'win':
-        _chromedriver_path = './/chromedriver-win.exe'
-        _geckodriver_path = './/geckodriver-win.exe'
+        chromedriver_path = './/chromedriver-win.exe'
+        geckodriver_path = './/geckodriver-win.exe'
     else:
-        _chromedriver_path = './/chromedriver'
-        _geckodriver_path = './/geckodriver'
+        chromedriver_path = './/chromedriver'
+        geckodriver_path = './/geckodriver'
 
     if browser == 'chrome':
-        driver = webdriver.Chrome(executable_path=_chromedriver_path)
+        driver = webdriver.Chrome(executable_path=chromedriver_path)
         driver.maximize_window()
         driver.get(_baseURL)
         print("\nRunning tests on chrome")
     else:
-        driver = webdriver.Firefox(executable_path=_geckodriver_path)
+        caps = DesiredCapabilities().FIREFOX
+        caps["marionette"] = False
+        driver = webdriver.Firefox(capabilities=caps, executable_path=geckodriver_path)
         driver.maximize_window()
         driver.implicitly_wait(3)
         driver.get(_baseURL)

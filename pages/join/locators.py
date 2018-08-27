@@ -36,3 +36,15 @@ class RestoreFormLocators(object):
     BACK_BTN = (By.CSS_SELECTOR, '[ng-click="vm.showLoginForm()"]')
     SUBMIT = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.resetPassword(resetPasswordForm)"]')
     SUCCESS_MSG = (By.XPATH, "//div[@class='ng-scope'][contains(text(),'The password restoration instructions has been sent')]")
+
+class NewPasswordFormLocators(object):
+
+    NEW_PASS = 'vm.password1'
+    REPEAT_PASS = 'vm.password2'
+    SUBMIT_NEW_PASS = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.reset(resetForm)"]')
+    PASSWORD_MATCH_ERR = (By.XPATH, "//p[@class='form-errors__error ng-binding ng-scope'][contains(text(), 'Passwords do not match')])")
+
+class RegexStrings(object):
+
+    CONFIRM_EMAIL_URL = 'https://(\w+)\.pekama\.com/accounts/confirm/([\w/-]*)'
+    RESET_PASSWORD_URL = 'https://(\w+)\.pekama\.com/accounts/password/reset/([\w/-]*)'

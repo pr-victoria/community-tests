@@ -2,6 +2,8 @@ import time
 
 from pages.join.locators import *
 from pages.navigation_on_page import NavigationOnPage
+from pages.join.emailVerifyImap import EmailChecking
+from selenium.webdriver.common.keys import Keys
 
 
 class JoinPage():
@@ -9,9 +11,11 @@ class JoinPage():
     def __init__(self, driver):
         self.driver = driver
         self.nav_page = NavigationOnPage(self.driver)
+        self.email_check = EmailChecking()
         self.sf_locator = SignUpFormLocators
         self.lf_locator = LoginFormLocators
         self.rf_locator = RestoreFormLocators
+        self.npf_locator = NewPasswordFormLocators
 
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
@@ -109,36 +113,75 @@ class JoinPage():
         self.enterPassword(password, type)
         self.clickLogin()
 
-    #Restoration form
-    def getResetLink(self):
+    # Restoration form
+    def getLinkToForgotPasswordForm(self):
         return self.driver.find_element(*self.lf_locator.RESET_PSW_LINK)
 
     def getResetEmail(self):
         return self.find_element_by_model(self.rf_locator.EMAIL)
 
-    def getResetBack(self):
+    def getBackBtn(self):
         return self.driver.find_element(*self.rf_locator.BACK_BTN)
 
-    def getResetSubmit(self):
+    def getSubmitBtn(self):
         return self.driver.find_element(*self.rf_locator.SUBMIT)
 
-    def getResetMessage(self):
+    def getEmailSentSuccessMsg(self):
         return self.driver.find_element(*self.rf_locator.SUCCESS_MSG)
 
-    def clickReset(self):
-        self.getResetSubmit().click()
+    def getPasswordsDontMatchErr(self):
+        return self.driver.find_element(*self.npf_locator.PASSWORD_MATCH_ERR)
 
-    def openResetForm(self):
+    def clickSubmitBtn(self):
+        self.getSubmitBtn().click()
+
+    def openForgotPassForm(self):
         self.clickSignLink()
-        self.getResetLink().click()
+        self.getLinkToForgotPasswordForm().click()
 
-    def closeResetForm(self):
-        self.getResetBack().click()
+    def closeForgotPassForm(self):
+        self.getBackBtn().click()
 
-    def submitResetForm(self, email = "", type = ""):
-        self.openResetForm()
+    def submitForgotPassForm(self, email="", type=""):
+        self.openForgotPassForm()
         self.enterEmail(email,type)
-        self.clickReset()
+        self.clickSubmitBtn()
+
+    # New password setting form
+    def getNewPassField(self):
+        return self.find_element_by_model(self.npf_locator.NEW_PASS)
+
+    def getRepeatPassField(self):
+        return self.find_element_by_model(self.npf_locator.REPEAT_PASS)
+
+    def getResetBtn(self):
+        return self.driver.find_element(*self.npf_locator.SUBMIT_NEW_PASS)
+
+    def getLinkFromTheEmail(self):
+        self.url = self.email_check.getURLfromEmail()
+        return self.url
+
+    def followTheLink(self):
+        time.sleep(3)
+        self.driver.find_element_by_tag_name('body').send_keys(Keys.CONTROL + 't')
+        self.driver.get(self.getLinkFromTheEmail())
+
+    def fillNewPassword(self, new_password):
+        self.getNewPassField().clear()
+        self.getNewPassField().send_keys(new_password)
+
+    def fillRepeatPassword(self, repeat_password):
+        self.getRepeatPassField().clear()
+        self.getRepeatPassField().send_keys(repeat_password)
+
+    def clickResetBtn(self):
+        self.getResetBtn().click()
+
+    def submitResetForm(self, new_password="", repeat_password=""):
+        self.fillNewPassword(new_password)
+        self.fillRepeatPassword(repeat_password)
+        self.clickResetBtn()
+        time.sleep(2)
 
     # SignUp form
     def getFirstName(self):
@@ -195,7 +238,7 @@ class JoinPage():
             return self.getSignUpSubmitButton().is_enabled()
         else: return False
 
-    def getSignUpConfirmMsg(self):
+    def getSignUpSuccessMsg(self):
         return self.driver.find_element(*self.sf_locator.SUCCESS_MSG)
 
     def getTermsLink(self):
