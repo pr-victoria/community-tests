@@ -1,6 +1,4 @@
 import unittest
-import unittest
-
 import pytest
 
 from pages.join.join_page import JoinPage
