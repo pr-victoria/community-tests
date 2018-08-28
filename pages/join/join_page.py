@@ -4,6 +4,8 @@ from pages.join.locators import *
 from pages.navigation_on_page import NavigationOnPage
 from pages.join.emailVerifyImap import EmailChecking
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class JoinPage():
@@ -16,6 +18,7 @@ class JoinPage():
         self.lf_locator = LoginFormLocators
         self.rf_locator = RestoreFormLocators
         self.npf_locator = NewPasswordFormLocators
+        wait = WebDriverWait(driver, 10)
 
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
@@ -157,14 +160,18 @@ class JoinPage():
     def getResetBtn(self):
         return self.driver.find_element(*self.npf_locator.SUBMIT_NEW_PASS)
 
-    def getLinkFromTheEmail(self, regex_url):
-        self.url = self.email_check.getURLfromEmail(regex_url)
+    def getLinkFromTheEmail(self, username, regex_url):
+        self.url = self.email_check.getURLfromEmail(username, regex_url)
         return self.url
 
-    def followTheLink(self, regex_url):
+    def followTheLink(self, username, regex_url):
         time.sleep(3)
         self.driver.find_element_by_tag_name('body').send_keys(Keys.CONTROL + 't')
-        self.driver.get(self.getLinkFromTheEmail(regex_url))
+        # WebDriverWait(self.driver, 10).until('https' in self.getLinkFromTheEmail(regex_url))
+        self.driver.get(self.getLinkFromTheEmail(username, regex_url))
+        # time.sleep(3)
+        # self.driver.windows = self.driver.window_handles
+        # self.driver.switch_to_window(self.driver.windows[1])
 
     def fillNewPassword(self, new_password):
         self.getNewPassField().clear()
@@ -181,7 +188,6 @@ class JoinPage():
         self.fillNewPassword(new_password)
         self.fillRepeatPassword(repeat_password)
         self.clickResetBtn()
-        time.sleep(2)
 
     # SignUp form
     def getFirstName(self):
