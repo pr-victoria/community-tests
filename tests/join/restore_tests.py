@@ -52,37 +52,37 @@ class RestoreTests(unittest.TestCase):
     #     self.join_page.submitForgotPassForm(email="t"*245 + "@gmail.com", type="reset")
     #     self.assertEqual(len(self.join_page.getErrorMsg("size")), 1, "Error message is not shown")
 
-    # @pytest.mark.run
-    # def test_bothResetFieldsAreEmpty(self):
-    #     self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-    #     self.join_page.followTheLink(self.regex_locator.RESET_PASSWORD_URL)
-    #     self.join_page.submitResetForm()
-    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 2, "Error messages are not shown")
-    #
-    # @pytest.mark.run
-    # def test_newPasswordIsEmpty(self):
-    #     self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-    #     self.join_page.followTheLink(self.regex_locator.RESET_PASSWORD_URL)
-    #     self.join_page.submitResetForm(repeat_password="2")
-    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
-    #
-    # @pytest.mark.run
-    # def test_repeatPasswordIsEmpty(self):
-    #     self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-    #     self.join_page.followTheLink(self.regex_locator.RESET_PASSWORD_URL)
-    #     self.join_page.submitResetForm(new_password="2")
-    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
+    @pytest.mark.run
+    def test_bothResetFieldsAreEmpty(self):
+        self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
+        self.join_page.followTheLink('testqweeco001@gmail.com', self.regex_locator.RESET_PASSWORD_URL)
+        self.join_page.submitResetForm()
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 2, "Error messages are not shown")
+
+    @pytest.mark.run
+    def test_newPasswordIsEmpty(self):
+        self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
+        self.join_page.followTheLink('testqweeco001@gmail.com', self.regex_locator.RESET_PASSWORD_URL)
+        self.join_page.submitResetForm(repeat_password="2")
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
+
+    @pytest.mark.run
+    def test_repeatPasswordIsEmpty(self):
+        self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
+        self.join_page.followTheLink('testqweeco001@gmail.com', self.regex_locator.RESET_PASSWORD_URL)
+        self.join_page.submitResetForm(new_password="2")
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
 
     @pytest.mark.run
     def test_passwordsDontMatch(self):
         self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-        self.join_page.followTheLink(self.regex_locator.RESET_PASSWORD_URL)
+        self.join_page.followTheLink('testqweeco001@gmail.com', self.regex_locator.RESET_PASSWORD_URL)
         self.join_page.submitResetForm("1","2")
         self.assertTrue(self.join_page.getPasswordsDontMatchErr().is_displayed(), "Error message is not shown")
 
     @pytest.mark.run
     def test_passwordRestoration(self):
         self.join_page.submitForgotPassForm(email="testqweeco001@gmail.com", type="reset")
-        self.join_page.followTheLink(self.regex_locator.RESET_PASSWORD_URL)
+        self.join_page.followTheLink('testqweeco001@gmail.com', self.regex_locator.RESET_PASSWORD_URL)
         self.join_page.submitResetForm("3","3")
         self.assertTrue(self.join_page.getLoginEmail().is_displayed(), "Login form is not shown")

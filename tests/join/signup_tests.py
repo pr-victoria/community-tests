@@ -114,4 +114,3 @@ class SignUpTests(unittest.TestCase):
                                         email="testqweeco007@gmail.com", type="signup", password="1")
         self.join_page.followTheLink(username="testqweeco007@gmail.com", regex_url=self.regex_locator.CONFIRM_EMAIL_URL)
         self.assertTrue(self.join_page.getLoginEmail().is_displayed(), "Login form is not shown")
-

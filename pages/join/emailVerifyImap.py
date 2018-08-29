@@ -5,11 +5,14 @@ import re
 class EmailChecking():
 
     def getURLfromEmail(self, username, regex_url):
-
         server = 'imap.gmail.com'
-        # username = 'testqweeco001@gmail.com'
         password = '123456789qasw1'
         mailbox = imaplib.IMAP4_SSL(server)
+
+        if "reset" in regex_url:
+            url = 'https://%s.pekama.com/accounts/password/reset/%s'
+        elif "confirm" in regex_url:
+            url = 'https://%s.pekama.com/accounts/confirm/%s'
 
         try:
             mailbox.login(username, password)
@@ -29,15 +32,11 @@ class EmailChecking():
                     if part.get_content_type() == 'text/plain':
                         text = part.get_payload(decode=True)
                         urls = re.findall(regex_url, str(text).replace("\\r\\n", ""))
-                        # urls = re.findall("https://(\w+)\.pekama\.com/accounts/password/reset/([\w/-]*)", str(text).replace("\\r\\n", ""))
-                        reset_url = 'https://%s.pekama.com/accounts/password/reset/%s' % urls[0]
-                        signup_url = 'https://%s.pekama.com/accounts/confirm/%s' % urls[0]
+                        url = str(url) % urls[0]
                         mailbox.store(num, 'X-GM-LABELS', '\\Trash')
-                        # self.mailbox.store(num, '+FLAGS', '\\Deleted')
-                        print(signup_url)
-                        return signup_url
+                        print(url)
+                        return url
         finally:
-            # self.mailbox.expunge()
             mailbox.close()
             mailbox.logout()
 
