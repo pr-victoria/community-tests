@@ -5,22 +5,23 @@ class YourIPLocators(object):
     NEWIP_BTN = (By.ID, 'burgerStep')
     NEWIP_LIST = (By.CSS_SELECTOR, '.hamburger-menu-panel.ng-scope')
     NEWIP_ITEM = (By.TAG_NAME, 'li')
+    FETCH = (By.ID, 'fetchIpLink')
     NEW_ENQUIRY_BTN = (By.XPATH, '[ng-click="vm.newIp()"]')
     HAMB_MENU_BTN = (By.CSS_SELECTOR, '.icon.icon-menu')
-    HAMB_MENU_ITEM = (By.XPATH, '[ng-click="vm.downloadExportedFile()"]')
+    HAMB_MENU_REPORT = (By.XPATH, '[ng-click="vm.downloadExportedFile()"]')
     #Filters
     IP_TYPE_SELECT = 'vm.matterType'
     JURISDICTION_SELECT = 'vm.defining'
     STATUS_SELECT = 'vm.status'
     SEARCH_INPUT = 'vm.fulltext'
-    TIME_30 = (By.CSS_SELECTOR, '.choose-field-list__item')[0]
-    TIME_90 = (By.CSS_SELECTOR, '.choose-field-list__item')[1]
-    TIME_365 = (By.CSS_SELECTOR, '.choose-field-list__item')[2]
-    TIME_ALL = (By.CSS_SELECTOR, '.choose-field-list__item')[3]
-    TIME_RANGE = (By.CSS_SELECTOR, '.choose-field-list__item')[4]
+    # TIME_30 = (By.CSS_SELECTOR, '.choose-field-list__item')[0]
+    # TIME_90 = (By.CSS_SELECTOR, '.choose-field-list__item')[1]
+    # TIME_365 = (By.CSS_SELECTOR, '.choose-field-list__item')[2]
+    # TIME_ALL = (By.CSS_SELECTOR, '.choose-field-list__item')[3]
+    # TIME_RANGE = (By.CSS_SELECTOR, '.choose-field-list__item')[4]
     START_DATE = 'vm.startDate'
     END_DATE = 'vm.endDate'
-    SHOW_TASKS = 'vm.showTasks'
+    SHOW_TASKS_CHBOX = 'vm.showTasks'
     BUDGET_FILTER_1 = (By.CSS_SELECTOR, '.budget-filter__one')
     BUDGET_FILTER_2 = (By.CSS_SELECTOR, '.budget-filter__two')
     BASE_CURRENCY = 'vm.baseCurrency'
@@ -28,8 +29,8 @@ class YourIPLocators(object):
     ORDERING = 'vm.ordering'
     ONBOARDING_TILE = (By.CSS_SELECTOR, '.chat-lp-message')
     ONBOARDING_CROSS_ICN = (By.CSS_SELECTOR, '.chat-lp-message__cancel')
-    ONBOARDING_FIND_ALL = (By.CSS_SELECTOR, '.chat-lp-message__link')[0]
-    ONBOARDING_BOOK_CONSULT = (By.CSS_SELECTOR, '.chat-lp-message__link')[1]
+    ONBOARDING_FIND_ALL = (By.CSS_SELECTOR, '.chat-lp-message__link')
+    ONBOARDING_BOOK_CONSULT = (By.CSS_SELECTOR, '.chat-lp-message__link')
     TOUR_TOOLTIP = (By.CSS_SELECTOR, '.popover-content.tour-step-content')
     EMPTY_RESULT_PLACEHOLDER = (By.CSS_SELECTOR, '.empty-result')
     CREATE_ENQUIRY = (By.XPATH, '[ng-click="Navigation.go("community.wizard")"]')

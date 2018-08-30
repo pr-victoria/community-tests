@@ -25,32 +25,31 @@ class RestoreTests(unittest.TestCase):
         # self.driver.switch_to.window(mainHandle)
         self.join_page.driver.refresh()
 
+    @pytest.mark.run
+    def test_validResetEmail(self):
+        self.join_page.submitForgotPassForm(email="test05@historyca.info", type="reset")
+        self.assertTrue(self.join_page.getEmailSentSuccessMsg().is_displayed(), "Confirm message is not shown")
 
-    # @pytest.mark.run
-    # def test_validResetEmail(self):
-    #     self.join_page.submitForgotPassForm(email="test05@historyca.info", type="reset")
-    #     self.assertTrue(self.join_page.getEmailSentSuccessMsg().is_displayed(), "Confirm message is not shown")
-    #
-    # @pytest.mark.run
-    # def test_incorrectResetEmail(self):
-    #     self.join_page.submitForgotPassForm(email="test05", type="reset")
-    #     self.assertEqual(len(self.join_page.getErrorMsg("invalidEmail")),1, "Error message is not shown")
-    #     self.join_page.closeForgotPassForm()
-    #
-    # @pytest.mark.run
-    # def test_emptyResetEmail(self):
-    #     self.join_page.submitForgotPassForm(email="", type="reset")
-    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
-    #
-    # @pytest.mark.run
-    # def test_maxSizeResetEmail(self):
-    #     self.join_page.submitForgotPassForm(email="t"*244 + "@gmail.com", type="reset")
-    #     self.assertTrue(self.join_page.getEmailSentSuccessMsg().is_displayed(), "Confirm message is not shown")
-    #
-    # @pytest.mark.run
-    # def test_longSizeResetEmail(self):
-    #     self.join_page.submitForgotPassForm(email="t"*245 + "@gmail.com", type="reset")
-    #     self.assertEqual(len(self.join_page.getErrorMsg("size")), 1, "Error message is not shown")
+    @pytest.mark.run
+    def test_incorrectResetEmail(self):
+        self.join_page.submitForgotPassForm(email="test05", type="reset")
+        self.assertEqual(len(self.join_page.getErrorMsg("invalidEmail")),1, "Error message is not shown")
+        self.join_page.closeForgotPassForm()
+
+    @pytest.mark.run
+    def test_emptyResetEmail(self):
+        self.join_page.submitForgotPassForm(email="", type="reset")
+        self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not shown")
+
+    @pytest.mark.run
+    def test_maxSizeResetEmail(self):
+        self.join_page.submitForgotPassForm(email="t"*244 + "@gmail.com", type="reset")
+        self.assertTrue(self.join_page.getEmailSentSuccessMsg().is_displayed(), "Confirm message is not shown")
+
+    @pytest.mark.run
+    def test_longSizeResetEmail(self):
+        self.join_page.submitForgotPassForm(email="t"*245 + "@gmail.com", type="reset")
+        self.assertEqual(len(self.join_page.getErrorMsg("size")), 1, "Error message is not shown")
 
     @pytest.mark.run
     def test_bothResetFieldsAreEmpty(self):

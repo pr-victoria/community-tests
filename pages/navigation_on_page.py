@@ -22,6 +22,7 @@ class NavigationOnPage():
     PROFILE_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-build")
     ME_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-profile")
     SIGN_OUT_BTN = (By.CSS_SELECTOR, ".my-account-header_sign-out")
+    HEADER_BACK_BTN = (By.CSS_SELECTOR, ".sub-header-back")
     #Navigation element if a supplier
     GROW_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-grow")
 
@@ -53,7 +54,7 @@ class NavigationOnPage():
         return self.driver.find_element(self.GROW_TAB)
 
     def getYourIpIcon(self):
-        return self.driver.find_element(self.YOURIP_TAB)
+        return self.driver.find_element(*self.YOURIP_TAB)
 
     def getCookieConsent(self):
         return self.driver.find_element(self.COOKIE)
