@@ -29,6 +29,12 @@ class JoinPage():
     def getCookieConsent(self):
         return self.driver.find_element(*self.lf_locator.COOKIE)
 
+    def hideTheCookie(self):
+        self.applyCookie()
+
+    def getHubspot(self):
+        return self.driver.find_element(*self.sf_locator.HUBSPOT)
+
     #Login section
     def getLoginEmail(self):
         return self.find_element_by_model(self.lf_locator.EMAIL)

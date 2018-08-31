@@ -13,6 +13,7 @@ class SignUpFormLocators(object):
     TERMS_BLOCK = (By.CSS_SELECTOR, '.terms-panel')
     SUBMIT_BTN = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.signUp(signUpForm)"]')
     SUCCESS_MSG = (By.CSS_SELECTOR, '.login__result.ng-scope')
+    HUBSPOT = (By.ID, 'hubspot-messages-iframe-container')
 
 class LoginFormLocators(object):
 

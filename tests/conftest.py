@@ -35,7 +35,7 @@ def oneTimeSetUp(request, osType, browser, baseURL):
         print("\nRunning tests on chrome")
     else:
         caps = DesiredCapabilities().FIREFOX
-        caps["marionette"] = True
+        caps["marionette"] = False
         driver = webdriver.Firefox(capabilities=caps, executable_path=geckodriver_path)
         driver.maximize_window()
         driver.implicitly_wait(3)

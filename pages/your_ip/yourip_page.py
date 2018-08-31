@@ -2,6 +2,8 @@ import time
 from pages.your_ip.locators import *
 from pages.navigation_on_page import NavigationOnPage
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 from pages.search_page import SearchPage
 
 class YourIPPage():
@@ -10,6 +12,7 @@ class YourIPPage():
         self.driver = driver
         self.yourip_locator = YourIPLocators
         self.search_page = SearchPage(self.driver)
+        self.wait = WebDriverWait(driver, 10)
 
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
@@ -27,13 +30,13 @@ class YourIPPage():
         return self.driver.find_element(*self.yourip_locator.ONBOARDING_CROSS_ICN)
 
     def getNewIPBtn(self):
-        return self.driver.find_element(*self.yourip_locator.NEWIP_BTN)
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.NEWIP_BTN))
 
     def getNewIPItem(self):
         return self.driver.find_elements(*self.yourip_locator.NEWIP_ITEM)
 
     def getFetchItem(self):
-        return self.driver.find_element(*self.yourip_locator.FETCH)
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.FETCH))
 
     def getNewEnquiryBtn(self):
         return self.driver.find_element(*self.yourip_locator.NEW_ENQUIRY_BTN)
@@ -67,16 +70,13 @@ class YourIPPage():
         self.clickDownloadReport()
 
     def passTheFirstStep(self):
-        if 'Click here' in str(self.yourip_locator.TOUR_TOOLTIP):
-            self.clickNewIP()
+        self.clickNewIP()
 
     def passTheSecondStep(self):
-        if 'belong to' in str(self.yourip_locator.TOUR_TOOLTIP):
-            self.clickFetch()
+        self.clickFetch()
 
     def passTheThirdStep(self):
-        if 'Does this patent' in str(self.yourip_locator.TOUR_TOOLTIP):
-            self.search_page.clickSaveFamilyInTour()
+        self.search_page.clickSaveFamilyInTour()
 
     def passTheTour(self):
         self.passTheFirstStep()

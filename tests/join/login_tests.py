@@ -12,6 +12,7 @@ class LoginTests(unittest.TestCase):
     def classSetup(self):
         self.join_page = JoinPage(self.driver)
         self.nav_page = NavigationOnPage(self.driver)
+        self.join_page.hideTheCookie()
         yield
         self.join_page.driver.refresh()
 

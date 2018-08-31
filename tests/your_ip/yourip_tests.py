@@ -20,12 +20,16 @@ class YourIpTests(unittest.TestCase):
         self.search_page = SearchPage(self.driver)
         yield
         time.sleep(3)
-        # self.join_page.driver.refresh()
+        self.join_page.driver.refresh()
 
     @pytest.mark.first
+    def test_hideTheCookie(self):
+        self.join_page.applyCookie()
+
+    @pytest.mark.run
     def test_passTheTour(self):
         self.join_page.submitLogin(email="mujiban@bit-degree.com", type="login", password="1")
         self.yourip_page.clickFindAllLink()
         self.yourip_page.passTheTour()
         # self.assertTrue(self.search_page.SEARCH_BTN.is_displayed(), 'Search field is not displayed')
-        self.assertTrue("Saved" in self.search_page.SAVE_WITH_BORDER, 'Family is not saved')
+        self.assertTrue(self.search_page.SAVE_WITH_BORDER.is_displayed(), 'Family is not saved')

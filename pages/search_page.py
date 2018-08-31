@@ -1,9 +1,13 @@
 from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 class SearchPage():
 
     def __init__(self, driver):
         self.driver = driver
+        self.wait = WebDriverWait(driver, 10)
+
     # Locators
     SEARCH_FIELD = 'vm.query'
     VIEW_MY_IP_BTN = (By.CSS_SELECTOR, '.button_size_s.button_color_blue.sub-header__button')
@@ -18,7 +22,7 @@ class SearchPage():
         return self.driver.find_elements(self.SAVE_TO_MY_IP_BTNS)
 
     def getSaveToMyIPWithTourBorder(self):
-        return self.driver.find_element(self.SAVE_WITH_BORDER)
+        return self.wait.until(EC.presence_of_element_located(self.SAVE_WITH_BORDER))
 
     def clickSaveFamilyInTour(self):
         self.getSaveToMyIPWithTourBorder().click()
