@@ -29,8 +29,8 @@ class YourIPLocators(object):
     ORDERING = 'vm.ordering'
     ONBOARDING_TILE = (By.CSS_SELECTOR, '.chat-lp-message')
     ONBOARDING_CROSS_ICN = (By.CSS_SELECTOR, '.chat-lp-message__cancel')
-    ONBOARDING_FIND_ALL = (By.CSS_SELECTOR, '.chat-lp-message__link')
-    ONBOARDING_BOOK_CONSULT = (By.CSS_SELECTOR, '.chat-lp-message__link')
+    ONBOARDING_LINK = (By.CSS_SELECTOR, '.chat-lp-message__link')
     TOUR_TOOLTIP = (By.CSS_SELECTOR, '.popover-content.tour-step-content')
+    BORDERED_STEP = (By.CSS_SELECTOR, '.ui-tour-active-step')
     EMPTY_RESULT_PLACEHOLDER = (By.CSS_SELECTOR, '.empty-result')
     CREATE_ENQUIRY = (By.XPATH, '[ng-click="Navigation.go("community.wizard")"]')

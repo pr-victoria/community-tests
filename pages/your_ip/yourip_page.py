@@ -21,10 +21,10 @@ class YourIPPage():
         return self.driver.find_element(*self.yourip_locator.EMPTY_RESULT_PLACEHOLDER)
 
     def getOnboardFindAllLink(self):
-        return self.driver.find_elements(*self.yourip_locator.ONBOARDING_FIND_ALL)[0]
+        return self.driver.find_elements(*self.yourip_locator.ONBOARDING_LINK)[0]
 
     def getOnboardBookConsult(self):
-        return self.driver.find_elements(*self.yourip_locator.ONBOARDING_BOOK_CONSULT)[1]
+        return self.driver.find_elements(*self.yourip_locator.ONBOARDING_LINK)[1]
 
     def getCrossOnboardIcon(self):
         return self.driver.find_element(*self.yourip_locator.ONBOARDING_CROSS_ICN)
@@ -32,8 +32,11 @@ class YourIPPage():
     def getNewIPBtn(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.NEWIP_BTN))
 
+    def getNewIPList(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.NEWIP_LIST))
+
     def getNewIPItem(self):
-        return self.driver.find_elements(*self.yourip_locator.NEWIP_ITEM)
+        return self.wait.until(EC.visibility_of_all_elements_located(*self.yourip_locator.NEWIP_ITEM))
 
     def getFetchItem(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.FETCH))
@@ -47,6 +50,15 @@ class YourIPPage():
     def getReport(self):
         return self.driver.find_element(*self.yourip_locator.HAMB_MENU_REPORT)
 
+    def getActiveStep(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BORDERED_STEP))
+
+    def isActiveStepClosed(self):
+        return self.wait.until(EC.invisibility_of_element_located(self.yourip_locator.BORDERED_STEP))
+
+    def clickActiveStep(self):
+        self.getActiveStep().click()
+
     def clickFindAllLink(self):
         self.getOnboardFindAllLink().click()
 
@@ -54,7 +66,7 @@ class YourIPPage():
         self.getNewIPBtn().click()
 
     def clickNewIPItem(self):
-        pass
+        self.getNewIPList().getNewIPItem()[0].click()
 
     def clickFetch(self):
         self.getFetchItem().click()
@@ -70,15 +82,20 @@ class YourIPPage():
         self.clickDownloadReport()
 
     def passTheFirstStep(self):
-        self.clickNewIP()
+        self.clickActiveStep()
 
     def passTheSecondStep(self):
-        self.clickFetch()
+        self.clickActiveStep()
 
     def passTheThirdStep(self):
-        self.search_page.clickSaveFamilyInTour()
+        self.clickActiveStep()
 
     def passTheTour(self):
         self.passTheFirstStep()
         self.passTheSecondStep()
         self.passTheThirdStep()
+
+    def createFamily(self):
+        self.clickNewIP()
+        time.sleep(3)
+        self.clickNewIPItem()
