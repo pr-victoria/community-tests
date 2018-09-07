@@ -24,9 +24,13 @@ def oneTimeSetUp(request, osType, browser, baseURL):
     if osType == 'win':
         chromedriver_path = './/chromedriver-win.exe'
         geckodriver_path = './/geckodriver-win.exe'
+        caps = DesiredCapabilities().FIREFOX
+        caps["marionette"] = True
     else:
         chromedriver_path = './/chromedriver'
         geckodriver_path = './/geckodriver'
+        caps = DesiredCapabilities().FIREFOX
+        caps["marionette"] = False
 
     if browser == 'chrome':
         driver = webdriver.Chrome(executable_path=chromedriver_path)
@@ -34,8 +38,6 @@ def oneTimeSetUp(request, osType, browser, baseURL):
         driver.get(_baseURL)
         print("\nRunning tests on chrome")
     else:
-        caps = DesiredCapabilities().FIREFOX
-        caps["marionette"] = False
         driver = webdriver.Firefox(capabilities=caps, executable_path=geckodriver_path)
         driver.maximize_window()
         driver.implicitly_wait(3)

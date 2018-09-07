@@ -4,7 +4,7 @@ class YourIPLocators(object):
     # Buttons
     NEWIP_BTN = (By.ID, 'burgerStep')
     NEWIP_LIST = (By.CSS_SELECTOR, '.hamburger-menu-panel.ng-scope')
-    NEWIP_ITEM = (By.TAG_NAME, 'li')
+    NEWIP_ITEM = (By.XPATH, "//a[@class='ng-binding']")
     FETCH = (By.ID, 'fetchIpLink')
     NEW_ENQUIRY_BTN = (By.XPATH, '[ng-click="vm.newIp()"]')
     HAMB_MENU_BTN = (By.CSS_SELECTOR, '.icon.icon-menu')
@@ -34,3 +34,7 @@ class YourIPLocators(object):
     BORDERED_STEP = (By.CSS_SELECTOR, '.ui-tour-active-step')
     EMPTY_RESULT_PLACEHOLDER = (By.CSS_SELECTOR, '.empty-result')
     CREATE_ENQUIRY = (By.XPATH, '[ng-click="Navigation.go("community.wizard")"]')
+    # Family tile
+    EDITABLE_TITLE = (By.CSS_SELECTOR, '.editable-title__container.ng-hide')
+    ADD_JURISDICTION = (By.CSS_SELECTOR, '.enquiries__new-entity.ng-scope')
+    ADD_JURISDICTION_SELECT = (By.CSS_SELECTOR, '.family-member-new__select')

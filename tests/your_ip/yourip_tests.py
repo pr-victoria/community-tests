@@ -5,6 +5,7 @@ from selenium import webdriver
 
 from pages.join.join_page import JoinPage
 from pages.your_ip.yourip_page import YourIPPage
+from pages.your_ip.locators import *
 from pages.navigation_on_page import NavigationOnPage
 from pages.search_page import SearchPage
 from pages.join.locators import RegexStrings
@@ -15,6 +16,7 @@ class YourIpTests(unittest.TestCase):
     @pytest.fixture(autouse=True)
     def classSetup(self):
         self.yourip_page = YourIPPage(self.driver)
+        self.yourip_locator = YourIPLocators
         self.nav_page = NavigationOnPage(self.driver)
         self.join_page = JoinPage(self.driver)
         self.search_page = SearchPage(self.driver)
@@ -31,10 +33,21 @@ class YourIpTests(unittest.TestCase):
     #     self.join_page.submitLogin(email="mujiban@bit-degree.com", type="login", password="1")
     #     self.yourip_page.clickFindAllLink()
     #     self.yourip_page.passTheTour()
-    #     self.assertTrue(self.yourip_page.isActiveStepClosed(), "Element is not closed %r" % self.yourip_page.isActiveStepClosed())
-    #     self.assertTrue("Saved" in (self.search_page.getSaveToMyIP().text))
+    #     self.assertEqual(len(self.yourip_page.getActiveStep()),0, "The element is still displayed")
+    #     # self.assertTrue(self.yourip_page.isActiveStepClosed(), "Element is not closed %r" % self.yourip_page.isActiveStepClosed())
+    #     # self.assertTrue("Saved" in (self.search_page.getSaveToMyIP().text))
 
     @pytest.mark.run
-    def test_familyCreation(self):
-        self.join_page.submitLogin(email="mujiban@bit-degree.com", type="login", password="1")
+    def test_family_creation(self):
+        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
         self.yourip_page.createFamily()
+        # time.sleep(2)
+        # time.sleep(2)
+        self.assertEqual(len(self.yourip_page.getEditableTitle()), 1, "There's no editable title %r" )
+        # time.sleep(5)
+
+    # def test_member_creation(self):
+    #     self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+    #     self.yourip_page.createFamily()
+
+        # time.sleep(5)

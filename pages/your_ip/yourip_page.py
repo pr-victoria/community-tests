@@ -30,13 +30,13 @@ class YourIPPage():
         return self.driver.find_element(*self.yourip_locator.ONBOARDING_CROSS_ICN)
 
     def getNewIPBtn(self):
-        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.NEWIP_BTN))
+        return self.driver.find_element(*self.yourip_locator.NEWIP_BTN)
 
     def getNewIPList(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.NEWIP_LIST))
 
     def getNewIPItem(self):
-        return self.wait.until(EC.visibility_of_all_elements_located(*self.yourip_locator.NEWIP_ITEM))
+        return self.driver.find_elements(*self.yourip_locator.NEWIP_ITEM)
 
     def getFetchItem(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.FETCH))
@@ -53,11 +53,23 @@ class YourIPPage():
     def getActiveStep(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
+    def getEditableTitle(self):
+        return self.driver.find_elements(*self.yourip_locator.EDITABLE_TITLE)
+
+    def getNewJurisdiction(self):
+        return self.driver.find_elements(*self.yourip_locator.ADD_JURISDICTION)
+
+    def getSelectJurisdiction(self):
+        return self.driver.find_elements(*self.yourip_locator.ADD_JURISDICTION_SELECT)
+
     def isActiveStepClosed(self):
         return self.wait.until(EC.invisibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
     def clickActiveStep(self):
         self.getActiveStep().click()
+
+    def addJurisdiction(self):
+        self.getNewJurisdiction()[0].click()
 
     def clickFindAllLink(self):
         self.getOnboardFindAllLink().click()
@@ -66,7 +78,7 @@ class YourIPPage():
         self.getNewIPBtn().click()
 
     def clickNewIPItem(self):
-        self.getNewIPList().getNewIPItem()[0].click()
+        self.getNewIPItem()[0].click()
 
     def clickFetch(self):
         self.getFetchItem().click()
@@ -97,5 +109,4 @@ class YourIPPage():
 
     def createFamily(self):
         self.clickNewIP()
-        time.sleep(3)
         self.clickNewIPItem()
