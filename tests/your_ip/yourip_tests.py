@@ -2,7 +2,6 @@ import unittest
 import pytest
 import time
 from selenium import webdriver
-
 from pages.join.join_page import JoinPage
 from pages.your_ip.yourip_page import YourIPPage
 from pages.your_ip.locators import *
@@ -22,7 +21,7 @@ class YourIpTests(unittest.TestCase):
         self.search_page = SearchPage(self.driver)
         yield
         time.sleep(3)
-        self.join_page.driver.refresh()
+        # self.join_page.driver.refresh()
 
     @pytest.mark.first
     def test_hideTheCookie(self):
@@ -53,3 +52,18 @@ class YourIpTests(unittest.TestCase):
         self.yourip_page.createFamily()
         self.yourip_page.enterFamilyTitle(title="Auto family title")
         self.yourip_page.clickSaveTitleBtn()
+        # self.assertEqual(len(self.yourip_page.isSaveBtnInvisible()),0, "%r" %self.yourip_page.isSaveBtnInvisible())
+
+    def test_invalidSizeFamilyTitle(self):
+        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+        self.yourip_page.createFamily()
+        self.yourip_page.enterFamilyTitle(title="A"*1025)
+        self.yourip_page.clickSaveTitleBtn()
+        # self.assertEqual(len(self.yourip_page.isSaveBtnInvisible()),0, "%r" %self.yourip_page.isSaveBtnInvisible())
+
+    def test_emptyFamilyTitle(self):
+        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+        self.yourip_page.createFamily()
+        self.yourip_page.enterFamilyTitle(title="")
+        self.yourip_page.clickSaveTitleBtn()
+        # self.assertEqual(len(self.yourip_page.isSaveBtnInvisible()),0, "%r" %self.yourip_page.isSaveBtnInvisible())

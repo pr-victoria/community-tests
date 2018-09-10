@@ -5,6 +5,7 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from pages.search_page import SearchPage
+from selenium.webdriver.common.keys import Keys
 
 class YourIPPage():
 
@@ -53,8 +54,8 @@ class YourIPPage():
     def getActiveStep(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
-    def getEditableTitles(self):
-        return self.wait.until(EC.visibility_of_all_elements_located(*self.yourip_locator.EDITABLE_TITLE))
+    def getEditableTitle(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TITLE))
 
     def getNewJurisdiction(self):
         return self.driver.find_elements(*self.yourip_locator.ADD_JURISDICTION)
@@ -66,11 +67,14 @@ class YourIPPage():
         return self.wait.until(EC.invisibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
     def enterFamilyTitle(self, title):
-        self.getEditableTitles()[0].clear()
-        self.getEditableTitles()[0].send_keys(title)
+        self.getEditableTitle()[0].clear()
+        self.getEditableTitle()[0].send_keys(title)
 
     def getSaveTitleBtn(self):
         return self.driver.find_element(*self.yourip_locator.SAVE_TITLE_BTN)
+
+    def isSaveBtnInvisible(self):
+        return self.wait.until_not(EC.visibility_of_all_elements_located(self.yourip_locator.SAVE_TITLE_BTN))
 
     def getCancelTitleBtn(self):
         return self.driver.find_element(*self.yourip_locator.CANCEL_TITLE_BTN)
