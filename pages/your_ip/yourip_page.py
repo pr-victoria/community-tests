@@ -53,8 +53,8 @@ class YourIPPage():
     def getActiveStep(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
-    def getEditableTitle(self):
-        return self.driver.find_elements(*self.yourip_locator.EDITABLE_TITLE)
+    def getEditableTitles(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(*self.yourip_locator.EDITABLE_TITLE))
 
     def getNewJurisdiction(self):
         return self.driver.find_elements(*self.yourip_locator.ADD_JURISDICTION)
@@ -64,6 +64,22 @@ class YourIPPage():
 
     def isActiveStepClosed(self):
         return self.wait.until(EC.invisibility_of_element_located(self.yourip_locator.BORDERED_STEP))
+
+    def enterFamilyTitle(self, title):
+        self.getEditableTitles()[0].clear()
+        self.getEditableTitles()[0].send_keys(title)
+
+    def getSaveTitleBtn(self):
+        return self.driver.find_element(*self.yourip_locator.SAVE_TITLE_BTN)
+
+    def getCancelTitleBtn(self):
+        return self.driver.find_element(*self.yourip_locator.CANCEL_TITLE_BTN)
+
+    def clickSaveTitleBtn(self):
+        self.getSaveTitleBtn().click()
+
+    def clickCancelTitleBtn(self):
+        self.getCancelTitleBtn().click()
 
     def clickActiveStep(self):
         self.getActiveStep().click()

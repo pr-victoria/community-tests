@@ -1,5 +1,6 @@
 from selenium import webdriver
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
+from base.webdriverfactory import WebDriverFactory
 import selenium.webdriver.support.ui as ui
 import pytest
 
@@ -13,7 +14,8 @@ def setUp():
 @pytest.yield_fixture(scope="class")
 def oneTimeSetUp(request, osType, browser, baseURL):
     print("\nRunning one time setUp")
-
+    # wdf = WebDriverFactory(browser)
+    # driver = wdf.getWebDriverInstance()
     if baseURL == 'live':
         _baseURL = "https://community.pekama.com/"
         print("\nRunning tests on production")

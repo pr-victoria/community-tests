@@ -37,17 +37,19 @@ class YourIpTests(unittest.TestCase):
     #     # self.assertTrue(self.yourip_page.isActiveStepClosed(), "Element is not closed %r" % self.yourip_page.isActiveStepClosed())
     #     # self.assertTrue("Saved" in (self.search_page.getSaveToMyIP().text))
 
-    @pytest.mark.run
-    def test_family_creation(self):
-        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
-        self.yourip_page.createFamily()
-        # time.sleep(2)
-        # time.sleep(2)
-        self.assertEqual(len(self.yourip_page.getEditableTitle()), 1, "There's no editable title %r" )
-        # time.sleep(5)
+    # @pytest.mark.run
+    # def test_family_creation(self):
+    #     self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+    #     self.yourip_page.createFamily()
+    #     self.assertEqual(len(self.yourip_page.getEditableTitle()), 1, "There's no editable title %r" )
 
     # def test_member_creation(self):
     #     self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
     #     self.yourip_page.createFamily()
+    # time.sleep(5)
 
-        # time.sleep(5)
+    def test_validFamilyTitle(self):
+        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+        self.yourip_page.createFamily()
+        self.yourip_page.enterFamilyTitle(title="Auto family title")
+        self.yourip_page.clickSaveTitleBtn()

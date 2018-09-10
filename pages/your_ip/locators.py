@@ -38,3 +38,5 @@ class YourIPLocators(object):
     EDITABLE_TITLE = (By.CSS_SELECTOR, '.editable-title__container.ng-hide')
     ADD_JURISDICTION = (By.CSS_SELECTOR, '.enquiries__new-entity.ng-scope')
     ADD_JURISDICTION_SELECT = (By.CSS_SELECTOR, '.family-member-new__select')
+    SAVE_TITLE_BTN = (By.XPATH, "//button[contains(text(), 'Save')]")
+    CANCEL_TITLE_BTN = (By.XPATH, "//span[contains(text(), 'Cancel')]")
