@@ -5,7 +5,6 @@ from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from pages.search_page import SearchPage
-from selenium.webdriver.common.keys import Keys
 
 class YourIPPage():
 
@@ -54,14 +53,46 @@ class YourIPPage():
     def getActiveStep(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
+    def getTotalLabel(self):
+        return  self.wait.until(EC.visibility_of_element_located(self.yourip_locator.TOTAL_LABEL))
+
+    def getFamilies(self):
+        return self.driver.find_elements(*self.yourip_locator.FAMILY_TILE)
+
     def getEditableTitle(self):
         return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TITLE))
 
-    def getNewJurisdiction(self):
-        return self.driver.find_elements(*self.yourip_locator.ADD_JURISDICTION)
+    def getEditTitleBTNS(self):
+        return self.driver.find_elements(*self.yourip_locator.EDIT_TITLE_BTNS)
 
-    def getSelectJurisdiction(self):
-        return self.driver.find_elements(*self.yourip_locator.ADD_JURISDICTION_SELECT)
+    def getNewJurisdiction(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.ADD_JURISDICTION))[0]
+
+    def getJurisdictionSelect(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.ADD_JURISDICTION_SELECT))
+
+    def clickJurisdictionSelect(self):
+        self.getJurisdictionSelect().click()
+
+    def clickNewJurisdictionLabel(self):
+        self.getNewJurisdiction().click()
+
+    def getItemsFromJurisdictionList(self):
+        return self.driver.find_elements(*self.yourip_locator.JURISDICTION_ITEM)[5]
+
+    def selectJurisdictionFromList(self):
+        self.getItemsFromJurisdictionList().click()
+
+    def getSaveJurisdiction(self):
+        return self.driver.find_element(*self.yourip_locator.SAVE_JURISD_BTN)
+
+    def saveJurisdiction(self):
+        self.getSaveJurisdiction().click()
+
+    def addNewJurisdiction(self):
+        self.clickNewJurisdictionLabel()
+        self.clickJurisdictionSelect()
+        self.selectJurisdictionFromList()
 
     def isActiveStepClosed(self):
         return self.wait.until(EC.invisibility_of_element_located(self.yourip_locator.BORDERED_STEP))
@@ -87,9 +118,6 @@ class YourIPPage():
 
     def clickActiveStep(self):
         self.getActiveStep().click()
-
-    def addJurisdiction(self):
-        self.getNewJurisdiction()[0].click()
 
     def clickFindAllLink(self):
         self.getOnboardFindAllLink().click()
@@ -128,5 +156,6 @@ class YourIPPage():
         self.passTheThirdStep()
 
     def createFamily(self):
+        self.getTotalLabel()
         self.clickNewIP()
         self.clickNewIPItem()

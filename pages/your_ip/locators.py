@@ -27,6 +27,7 @@ class YourIPLocators(object):
     BASE_CURRENCY = 'vm.baseCurrency'
     CURRENCY_ITEM = (By.CSS_SELECTOR, '.ui-select-choices-row')
     ORDERING = 'vm.ordering'
+    TOTAL_LABEL = (By.CSS_SELECTOR, '.showing__title')
     ONBOARDING_TILE = (By.CSS_SELECTOR, '.chat-lp-message')
     ONBOARDING_CROSS_ICN = (By.CSS_SELECTOR, '.chat-lp-message__cancel')
     ONBOARDING_LINK = (By.CSS_SELECTOR, '.chat-lp-message__link')
@@ -35,8 +36,13 @@ class YourIPLocators(object):
     EMPTY_RESULT_PLACEHOLDER = (By.CSS_SELECTOR, '.empty-result')
     CREATE_ENQUIRY = (By.XPATH, '[ng-click="Navigation.go("community.wizard")"]')
     # Family tile
+    FAMILY_TILE = (By.CSS_SELECTOR, ".family")
     EDITABLE_TITLE = (By.XPATH, "//input[@name='title']")
     ADD_JURISDICTION = (By.CSS_SELECTOR, '.enquiries__new-entity.ng-scope')
     ADD_JURISDICTION_SELECT = (By.CSS_SELECTOR, ".family-member-new__select")
+    JURISDICTION_ITEM = (By.CSS_SELECTOR, ".option")
+    SAVE_JURISD_BTN = (By.CSS_SELECTOR, ".family-member-new__actions")
+    CANCEL_JURISD_BTN = (By.CSS_SELECTOR, ".family-member-new__cancel")
+    EDIT_TITLE_BTNS = (By.CSS_SELECTOR, '[ng-show="editing"]')
     SAVE_TITLE_BTN = (By.XPATH, "//button[contains(text(), 'Save')]")
     CANCEL_TITLE_BTN = (By.XPATH, "//span[contains(text(), 'Cancel')]")

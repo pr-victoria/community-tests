@@ -2,6 +2,8 @@ import unittest
 import pytest
 import time
 from selenium import webdriver
+from selenium.webdriver.common.keys import Keys
+
 from pages.join.join_page import JoinPage
 from pages.your_ip.yourip_page import YourIPPage
 from pages.your_ip.locators import *
@@ -14,18 +16,17 @@ class YourIpTests(unittest.TestCase):
 
     @pytest.fixture(autouse=True)
     def classSetup(self):
-        self.yourip_page = YourIPPage(self.driver)
         self.yourip_locator = YourIPLocators
         self.nav_page = NavigationOnPage(self.driver)
         self.join_page = JoinPage(self.driver)
         self.search_page = SearchPage(self.driver)
+        self.yourip_page = YourIPPage(self.driver)
         yield
-        time.sleep(3)
         # self.join_page.driver.refresh()
 
     @pytest.mark.first
     def test_hideTheCookie(self):
-        self.join_page.applyCookie()
+        self.join_page.hideTheCookie()
 
     # @pytest.mark.run
     # def test_passTheTour(self):
@@ -40,30 +41,52 @@ class YourIpTests(unittest.TestCase):
     # def test_family_creation(self):
     #     self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
     #     self.yourip_page.createFamily()
-    #     self.assertEqual(len(self.yourip_page.getEditableTitle()), 1, "There's no editable title %r" )
+    #     self.assertEqual(len(self.yourip_page.getEditableTitle()), 1, "There's no editable title" )
 
-    # def test_member_creation(self):
+    @pytest.mark.run
+    def test_member_creation(self):
+        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+        self.yourip_page.createFamily()
+        self.driver.find_element_by_tag_name('body').send_keys(Keys.SPACE)
+        self.yourip_page.addNewJurisdiction()
+        self.yourip_page.saveJurisdiction()
+        time.sleep(5)
+    # @pytest.mark.run
+    # def test_validFamilyTitle(self):
     #     self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
     #     self.yourip_page.createFamily()
-    # time.sleep(5)
+    #     self.yourip_page.enterFamilyTitle(title="Auto family title")
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     self.assertEqual(len(self.yourip_page.getEditTitleBTNS()), 0, "Buttons didn't disappear")
 
-    def test_validFamilyTitle(self):
-        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
-        self.yourip_page.createFamily()
-        self.yourip_page.enterFamilyTitle(title="Auto family title")
-        self.yourip_page.clickSaveTitleBtn()
-        # self.assertEqual(len(self.yourip_page.isSaveBtnInvisible()),0, "%r" %self.yourip_page.isSaveBtnInvisible())
+    # @pytest.mark.first
+    # def test_invalidSizeFamilyTitle(self):
+    #     self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+    #     self.yourip_page.createFamily()
+    #     self.yourip_page.enterFamilyTitle(title="A"*1025)
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     self.assertEqual(len(self.join_page.getErrorMsg("size")), 1, "Error message is not displayed")
+    #
+    # @pytest.mark.run
+    # def test_maxSizeFamilyTitle(self):
+    #     self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+    #     self.yourip_page.createFamily()
+    #     self.yourip_page.enterFamilyTitle(title="A"*1024)
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     self.assertEqual(len(self.yourip_page.getEditTitleBTNS()), 0, "Buttons didn't disappear")
 
-    def test_invalidSizeFamilyTitle(self):
-        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
-        self.yourip_page.createFamily()
-        self.yourip_page.enterFamilyTitle(title="A"*1025)
-        self.yourip_page.clickSaveTitleBtn()
-        # self.assertEqual(len(self.yourip_page.isSaveBtnInvisible()),0, "%r" %self.yourip_page.isSaveBtnInvisible())
+    # @pytest.mark.run
+    # def test_emptyFamilyTitle(self):
+    #     # self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+    #     self.yourip_page.createFamily()
+    #     self.yourip_page.enterFamilyTitle(title="")
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not displayed")
 
-    def test_emptyFamilyTitle(self):
-        self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
-        self.yourip_page.createFamily()
-        self.yourip_page.enterFamilyTitle(title="")
-        self.yourip_page.clickSaveTitleBtn()
-        # self.assertEqual(len(self.yourip_page.isSaveBtnInvisible()),0, "%r" %self.yourip_page.isSaveBtnInvisible())
+    # @pytest.mark.run
+    # def test_emptyFamilyTitle(self):
+    #     # self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+    #     self.yourip_page.createFamily()
+    #     self.yourip_page.enterFamilyTitle(title="")
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not displayed")

@@ -15,15 +15,13 @@ class BasePage:
 
     def __init__(self, driver):
         self.driver = driver
-        self.nav_page = NavigationOnPage(self.driver)
-        self.email_check = EmailChecking()
+        self.wait = WebDriverWait(driver, 10)
         self.sf_locator = SignUpFormLocators
         self.lf_locator = LoginFormLocators
         self.rf_locator = RestoreFormLocators
         self.npf_locator = NewPasswordFormLocators
         self.yourip_locator = YourIPLocators
-        self.search_page = SearchPage(self.driver)
-        self.wait = WebDriverWait(driver, 10)
+        self.email_check = EmailChecking()
 
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
@@ -31,5 +29,6 @@ class BasePage:
     def getCookieConsent(self):
         return self.driver.find_element(*self.lf_locator.COOKIE)
 
-    def applyCookie(self):
+    def hideTheCookie(self):
         time.sleep(2)
+        self.getCookieConsent().click()
