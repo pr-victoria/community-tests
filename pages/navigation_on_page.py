@@ -45,10 +45,10 @@ class NavigationOnPage():
         return self.driver.find_element(self.PROFILE_TAB)
 
     def getMeIcon(self):
-        return self.driver.find_element(self.ME_TAB)
+        return self.driver.find_element(*self.ME_TAB)
 
     def getSignOutButton(self):
-        return self.driver.find_element(self.SIGN_OUT_BTN)
+        return self.driver.find_element(*self.SIGN_OUT_BTN)
 
     def getGrowIcon(self):
         return self.driver.find_element(self.GROW_TAB)

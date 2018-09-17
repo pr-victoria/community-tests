@@ -1,5 +1,7 @@
 import time
 
+from selenium.common.exceptions import NoSuchElementException
+
 from pages.join.locators import *
 from pages.navigation_on_page import NavigationOnPage
 from pages.join.emailVerifyImap import EmailChecking
@@ -17,7 +19,6 @@ class JoinPage():
         self.lf_locator = LoginFormLocators
         self.rf_locator = RestoreFormLocators
         self.npf_locator = NewPasswordFormLocators
-        wait = WebDriverWait(driver, 10)
 
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
@@ -75,7 +76,6 @@ class JoinPage():
             return False
 
     def applyCookie(self):
-        time.sleep(2)
         self.getCookieConsent().click()
 
     def clickSignLink(self):
@@ -113,8 +113,6 @@ class JoinPage():
 
     def submitLogin(self,  email="", type="", password=""):
         time.sleep(1)
-        # self.applyCookie()
-        # time.sleep(3)
         # self.scrollUp()
         self.clickSignLink()
         self.enterEmail(email, type)
@@ -267,3 +265,17 @@ class JoinPage():
         time.sleep(3)
         self.driver.windows = self.driver.window_handles
         self.driver.switch_to_window(self.driver.windows[1])
+
+    def is_logged_in(self):
+        try:
+            if (self.nav_page.getMeIcon()).is_displayed():
+                return True
+        except NoSuchElementException:
+            return False
+
+    def is_cc_displayed(self):
+        try:
+            if (self.getCookieConsent().is_displayed()):
+                return True
+        except NoSuchElementException:
+            return False

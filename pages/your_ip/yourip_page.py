@@ -112,6 +112,7 @@ class YourIPPage():
 
     def clickSaveTitleBtn(self):
         self.getSaveTitleBtn().click()
+        time.sleep(1)
 
     def clickCancelTitleBtn(self):
         self.getCancelTitleBtn().click()
