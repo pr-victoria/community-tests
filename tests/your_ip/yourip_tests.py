@@ -45,13 +45,23 @@ class YourIpTests(unittest.TestCase):
     @pytest.mark.run
     def test_member_creation(self):
         self.yourip_page.createFamily()
-        # self.driver.find_element_by_tag_name('body').send_keys(Keys.SPACE)
-        time.sleep(3)
-        self.yourip_page.addNewJurisdiction()
-        time.sleep(5)
+        self.yourip_page.clickSaveTitleBtn()
+        members_qty = len(self.yourip_page.get_all_family_members())
+        self.yourip_page.addNewJurisdiction('Algeria')
         self.yourip_page.saveJurisdiction()
-        time.sleep(5)
-    #
+        time.sleep(2)
+        current_qty = len(self.yourip_page.get_all_family_members())
+        self.assertEqual(current_qty, members_qty + 1, "Quantity is not the same: %r" % current_qty)
+
+    @pytest.mark.run
+    def test_EP_Validate(self):
+        self.yourip_page.createFamily()
+        self.yourip_page.clickSaveTitleBtn()
+        self.yourip_page.addNewJurisdiction('European Patent Office')
+        self.yourip_page.saveJurisdiction()
+        time.sleep(2)
+        self.assertEqual()
+
     # @pytest.mark.run
     # def test_validFamilyTitle(self):
     #     self.yourip_page.createFamily()

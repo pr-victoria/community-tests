@@ -12,7 +12,7 @@ class YourIPPage():
         self.driver = driver
         self.yourip_locator = YourIPLocators
         self.search_page = SearchPage(self.driver)
-        self.wait = WebDriverWait(driver, 10)
+        self.wait = WebDriverWait(driver, 15)
 
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
@@ -69,7 +69,7 @@ class YourIPPage():
         return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.ADD_JURISDICTION))[0]
 
     def getJurisdictionSelect(self):
-        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.ADD_JURISDICTION_SELECT))
+        return self.find_element_by_model(self.yourip_locator.ADD_JURISDICTION_SELECT)
 
     def clickJurisdictionSelect(self):
         self.getJurisdictionSelect().click()
@@ -78,10 +78,15 @@ class YourIPPage():
         self.getNewJurisdiction().click()
 
     def getItemsFromJurisdictionList(self):
-        return self.driver.find_elements(*self.yourip_locator.JURISDICTION_ITEM)[5]
+        return self.driver.find_elements(*self.yourip_locator.JURISDICTION_ITEM)
 
-    def selectJurisdictionFromList(self):
-        self.getItemsFromJurisdictionList().click()
+    def selectJurisdictionFromList(self, jurisdiction):
+        items = self.getItemsFromJurisdictionList()
+        for item in items:
+            if item.text == jurisdiction:
+                item.click()
+                break
+    # self.getItemsFromJurisdictionList()[5].click()
 
     def getSaveJurisdiction(self):
         return self.driver.find_element(*self.yourip_locator.SAVE_JURISD_BTN)
@@ -89,10 +94,10 @@ class YourIPPage():
     def saveJurisdiction(self):
         self.getSaveJurisdiction().click()
 
-    def addNewJurisdiction(self):
+    def addNewJurisdiction(self,jurisdiction):
         self.clickNewJurisdictionLabel()
         self.clickJurisdictionSelect()
-        self.selectJurisdictionFromList()
+        self.selectJurisdictionFromList(jurisdiction)
 
     def isActiveStepClosed(self):
         return self.wait.until(EC.invisibility_of_element_located(self.yourip_locator.BORDERED_STEP))
@@ -102,7 +107,7 @@ class YourIPPage():
         self.getEditableTitle()[0].send_keys(title)
 
     def getSaveTitleBtn(self):
-        return self.driver.find_element(*self.yourip_locator.SAVE_TITLE_BTN)
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.SAVE_TITLE_BTN))
 
     def isSaveBtnInvisible(self):
         return self.wait.until_not(EC.visibility_of_all_elements_located(self.yourip_locator.SAVE_TITLE_BTN))
@@ -112,7 +117,6 @@ class YourIPPage():
 
     def clickSaveTitleBtn(self):
         self.getSaveTitleBtn().click()
-        time.sleep(1)
 
     def clickCancelTitleBtn(self):
         self.getCancelTitleBtn().click()
@@ -127,7 +131,7 @@ class YourIPPage():
         self.getNewIPBtn().click()
 
     def clickNewIPItem(self):
-        self.getNewIPItem()[0].click()
+        self.getNewIPItem()[1].click()
 
     def clickFetch(self):
         self.getFetchItem().click()
@@ -160,3 +164,6 @@ class YourIPPage():
         self.getTotalLabel()
         self.clickNewIP()
         self.clickNewIPItem()
+
+    def get_all_family_members(self):
+        return self.driver.find_elements(*self.yourip_locator.FAMILY_MEMBERS)

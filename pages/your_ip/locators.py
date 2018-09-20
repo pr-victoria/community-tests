@@ -39,8 +39,9 @@ class YourIPLocators(object):
     FAMILY_TILE = (By.CSS_SELECTOR, ".family")
     EDITABLE_TITLE = (By.XPATH, "//input[@name='title']")
     ADD_JURISDICTION = (By.CSS_SELECTOR, '.enquiries__new-entity.ng-scope')
-    ADD_JURISDICTION_SELECT = (By.XPATH, ".family-member-new__select")
+    ADD_JURISDICTION_SELECT = 'family.$newJurisdiction'
     JURISDICTION_ITEM = (By.CSS_SELECTOR, ".option")
+    FAMILY_MEMBERS = (By.CSS_SELECTOR, '.family-member-jurisdiction')
     SAVE_JURISD_BTN = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.addMember(family)"]')
     CANCEL_JURISD_BTN = (By.CSS_SELECTOR, ".family-member-new__cancel")
     EDIT_TITLE_BTNS = (By.CSS_SELECTOR, '[ng-show="editing"]')

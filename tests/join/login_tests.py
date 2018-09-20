@@ -13,7 +13,6 @@ class LoginTests(unittest.TestCase):
     def classSetup(self):
         # self.page = BasePage(self.driver)
         self.join_page = JoinPage(self.driver)
-        self.nav_page = NavigationOnPage(self.driver)
         if self.join_page.is_cc_displayed() == True:
             self.join_page.hideTheCookie()
         yield
