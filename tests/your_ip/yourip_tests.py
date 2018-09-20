@@ -28,30 +28,30 @@ class YourIpTests(unittest.TestCase):
         yield
         self.driver.refresh()
 
-    @pytest.mark.skip
-    def test_passTheTour(self):
-        self.join_page.submitLogin(email="mujiban@bit-degree.com", type="login", password="1")
-        self.yourip_page.clickFindAllLink()
-        self.yourip_page.passTheTour()
-        self.assertEqual(len(self.yourip_page.getActiveStep()),0, "The element is still displayed")
-        # self.assertTrue(self.yourip_page.isActiveStepClosed(), "Element is not closed %r" % self.yourip_page.isActiveStepClosed())
-        # self.assertTrue("Saved" in (self.search_page.getSaveToMyIP().text))
-
-    @pytest.mark.skip
-    def test_family_creation(self):
-        self.yourip_page.createFamily()
-        self.assertEqual(len(self.yourip_page.getEditableTitle()), 1, "There's no editable title" )
-
-    @pytest.mark.run
-    def test_member_creation(self):
-        self.yourip_page.createFamily()
-        self.yourip_page.clickSaveTitleBtn()
-        members_qty = len(self.yourip_page.get_all_family_members())
-        self.yourip_page.addNewJurisdiction('Algeria')
-        self.yourip_page.saveJurisdiction()
-        time.sleep(2)
-        current_qty = len(self.yourip_page.get_all_family_members())
-        self.assertEqual(current_qty, members_qty + 1, "Quantity is not the same: %r" % current_qty)
+    # @pytest.mark.skip
+    # def test_passTheTour(self):
+    #     self.join_page.submitLogin(email="mujiban@bit-degree.com", type="login", password="1")
+    #     self.yourip_page.clickFindAllLink()
+    #     self.yourip_page.passTheTour()
+    #     self.assertEqual(len(self.yourip_page.getActiveStep()),0, "The element is still displayed")
+    #     # self.assertTrue(self.yourip_page.isActiveStepClosed(), "Element is not closed %r" % self.yourip_page.isActiveStepClosed())
+    #     # self.assertTrue("Saved" in (self.search_page.getSaveToMyIP().text))
+    #
+    # @pytest.mark.skip
+    # def test_family_creation(self):
+    #     self.yourip_page.createFamily()
+    #     self.assertEqual(len(self.yourip_page.getEditableTitle()), 1, "There's no editable title" )
+    #
+    # @pytest.mark.run
+    # def test_member_creation(self):
+    #     self.yourip_page.createFamily()
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     members_qty = len(self.yourip_page.get_all_family_members())
+    #     self.yourip_page.addNewJurisdiction('Algeria')
+    #     self.yourip_page.saveJurisdiction()
+    #     time.sleep(2)
+    #     current_qty = len(self.yourip_page.get_all_family_members())
+    #     self.assertEqual(current_qty, members_qty + 1, "Quantity is not the same: %r" % current_qty)
 
     @pytest.mark.run
     def test_EP_Validate(self):
@@ -60,7 +60,8 @@ class YourIpTests(unittest.TestCase):
         self.yourip_page.addNewJurisdiction('European Patent Office')
         self.yourip_page.saveJurisdiction()
         time.sleep(2)
-        self.assertEqual()
+        self.yourip_page.click_validate_btn()
+        self.yourip_page.saveJurisdiction()
 
     # @pytest.mark.run
     # def test_validFamilyTitle(self):

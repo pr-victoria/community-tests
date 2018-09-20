@@ -86,7 +86,6 @@ class YourIPPage():
             if item.text == jurisdiction:
                 item.click()
                 break
-    # self.getItemsFromJurisdictionList()[5].click()
 
     def getSaveJurisdiction(self):
         return self.driver.find_element(*self.yourip_locator.SAVE_JURISD_BTN)
@@ -167,3 +166,12 @@ class YourIPPage():
 
     def get_all_family_members(self):
         return self.driver.find_elements(*self.yourip_locator.FAMILY_MEMBERS)
+
+    def get_members_from_first_family(self):
+        return self.driver.find_elements(*self.yourip_locator.FIRST_FAMILY_MEMBERS)
+
+    def get_validate_btn(self):
+        return self.driver.find_element(self.yourip_locator.VALIDATE_BTN)
+
+    def click_validate_btn(self):
+        self.get_validate_btn()[0].click()
