@@ -53,15 +53,27 @@ class YourIpTests(unittest.TestCase):
     #     current_qty = len(self.yourip_page.get_all_family_members())
     #     self.assertEqual(current_qty, members_qty + 1, "Quantity is not the same: %r" % current_qty)
 
+    # @pytest.mark.run
+    # def test_EP_Validate(self):
+    #     self.yourip_page.createFamily()
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     self.yourip_page.addNewJurisdiction('European Patent Office')
+    #     self.yourip_page.saveJurisdiction()
+    #     time.sleep(5)
+    #     self.yourip_page.click_validate_btn()
+    #     self.yourip_page.saveJurisdiction()
+    #     # self.assertEqual()
+
     @pytest.mark.run
-    def test_EP_Validate(self):
+    def test_PCT_Nationalise(self):
         self.yourip_page.createFamily()
         self.yourip_page.clickSaveTitleBtn()
-        self.yourip_page.addNewJurisdiction('European Patent Office')
+        self.yourip_page.addNewJurisdiction('Patent Cooperation Treaty')
         self.yourip_page.saveJurisdiction()
-        time.sleep(2)
-        self.yourip_page.click_validate_btn()
+        time.sleep(5)
+        self.yourip_page.click_nationalise_btn()
         self.yourip_page.saveJurisdiction()
+        # self.assertEqual()
 
     # @pytest.mark.run
     # def test_validFamilyTitle(self):

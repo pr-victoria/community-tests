@@ -171,7 +171,13 @@ class YourIPPage():
         return self.driver.find_elements(*self.yourip_locator.FIRST_FAMILY_MEMBERS)
 
     def get_validate_btn(self):
-        return self.driver.find_element(self.yourip_locator.VALIDATE_BTN)
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.VALIDATE_BTN))
+
+    def get_nationalise_btn(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.NATIONALISE_BTN))
 
     def click_validate_btn(self):
-        self.get_validate_btn()[0].click()
+        self.get_validate_btn().click()
+
+    def click_nationalise_btn(self):
+        self.get_nationalise_btn().click()

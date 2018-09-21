@@ -49,3 +49,4 @@ class YourIPLocators(object):
     FIRST_FAMILY_MEMBERS = (By.CSS_SELECTOR, '.families__family:nth-child(1) .family-member-jurisdiction')
     FAMILY_MEMBERS = (By.CSS_SELECTOR, '.family-member-jurisdiction')
     VALIDATE_BTN = (By.XPATH, "//button[contains(text(), 'Validate')]")
+    NATIONALISE_BTN = (By.XPATH, "//button[contains(text(), 'Nationalise')]")
