@@ -21,12 +21,13 @@ class YourIpTests(unittest.TestCase):
         self.join_page = JoinPage(self.driver)
         self.search_page = SearchPage(self.driver)
         self.yourip_page = YourIPPage(self.driver)
-        if self.join_page.is_cc_displayed() == True:
-            self.join_page.hideTheCookie()
         if self.join_page.is_logged_in() == False:
             self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+        if self.join_page.is_cc_displayed() == True:
+            self.join_page.click_got_it_on_cc()
         yield
         self.driver.refresh()
+
 
     # @pytest.mark.skip
     # def test_passTheTour(self):
@@ -62,18 +63,22 @@ class YourIpTests(unittest.TestCase):
     #     time.sleep(5)
     #     self.yourip_page.click_validate_btn()
     #     self.yourip_page.saveJurisdiction()
-    #     # self.assertEqual()
+    #     time.sleep(5)
+    #     self.assertTrue(self.yourip_page.is_member_in_family('European Patent Office'))
+    #     self.assertTrue(self.yourip_page.is_member_in_family('Validaion of EP'))
 
-    @pytest.mark.run
-    def test_PCT_Nationalise(self):
-        self.yourip_page.createFamily()
-        self.yourip_page.clickSaveTitleBtn()
-        self.yourip_page.addNewJurisdiction('Patent Cooperation Treaty')
-        self.yourip_page.saveJurisdiction()
-        time.sleep(5)
-        self.yourip_page.click_nationalise_btn()
-        self.yourip_page.saveJurisdiction()
-        # self.assertEqual()
+    # @pytest.mark.run
+    # def test_PCT_Nationalise(self):
+    #     self.yourip_page.createFamily()
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     self.yourip_page.addNewJurisdiction('Patent Cooperation Treaty')
+    #     self.yourip_page.saveJurisdiction()
+    #     time.sleep(5)
+    #     self.yourip_page.click_nationalise_btn()
+    #     self.yourip_page.saveJurisdiction()
+    #     time.sleep(5)
+    #     self.assertTrue(self.yourip_page.is_member_in_family('Patent Cooperation Treaty'))
+    #     self.assertTrue(self.yourip_page.is_member_in_family('National Phase'))
 
     # @pytest.mark.run
     # def test_validFamilyTitle(self):
@@ -103,10 +108,46 @@ class YourIpTests(unittest.TestCase):
     #     self.yourip_page.enterFamilyTitle(title="")
     #     self.yourip_page.clickSaveTitleBtn()
     #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not displayed")
-    #
+
     # @pytest.mark.run
-    # def test_emptyFamilyTitle(self):
+    # def test_task_creating(self):
     #     self.yourip_page.createFamily()
-    #     self.yourip_page.enterFamilyTitle(title="")
     #     self.yourip_page.clickSaveTitleBtn()
-    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not displayed")
+    #     self.yourip_page.addNewJurisdiction('All countries')
+    #     self.yourip_page.saveJurisdiction()
+    #     time.sleep(3)
+    #     self.yourip_page.click_member_checkbox()
+    #     time.sleep(3)
+    #     self.yourip_page.click_task_btn()
+    #     time.sleep(3)
+    #     self.assertEqual(len(self.yourip_page.get_editable_title()),1, "Task is not added.")
+
+    # @pytest.mark.run
+    # def test_task_creating(self):
+    #     self.yourip_page.createFamily()
+    #     self.yourip_page.clickSaveTitleBtn()
+    #     self.yourip_page.addNewJurisdiction('All countries')
+    #     self.yourip_page.saveJurisdiction()
+    #     time.sleep(3)
+    #     self.yourip_page.click_member_checkbox()
+    #     time.sleep(3)
+    #     self.yourip_page.click_task_btn()
+    #     time.sleep(3)
+    #     self.yourip_page.enter_task_title('a'*1025)
+    #     self.assertEqual(len(self.join_page.getErrorMsg('size')),1)
+
+    @pytest.mark.run
+    def test_task_creating(self):
+        self.yourip_page.createFamily()
+        self.yourip_page.clickSaveTitleBtn()
+        self.yourip_page.addNewJurisdiction('All countries')
+        self.yourip_page.saveJurisdiction()
+        time.sleep(3)
+        self.yourip_page.click_member_checkbox()
+        time.sleep(3)
+        self.yourip_page.click_task_btn()
+        time.sleep(3)
+        title = self.yourip_page.get_task_title()[0].text
+        self.yourip_page.enter_task_title('')
+        self.assertEqual(self.yourip_page.get_task_title()[0].text, title)
+

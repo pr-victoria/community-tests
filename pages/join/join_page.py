@@ -29,8 +29,8 @@ class JoinPage():
     def getCookieConsent(self):
         return self.driver.find_element(*self.lf_locator.COOKIE)
 
-    def hideTheCookie(self):
-        self.applyCookie()
+    def click_got_it_on_cc(self):
+        self.getCookieConsent().click()
 
     def getHubspot(self):
         return self.driver.find_element(*self.sf_locator.HUBSPOT)
@@ -74,9 +74,6 @@ class JoinPage():
             return self.getInvalidSizeErrs()
         else:
             return False
-
-    def applyCookie(self):
-        self.getCookieConsent().click()
 
     def clickSignLink(self):
         self.getSignLink().click()
@@ -277,5 +274,5 @@ class JoinPage():
         try:
             if (self.getCookieConsent().is_displayed()):
                 return True
-        except NoSuchElementException:
+        except Exception:
             return False

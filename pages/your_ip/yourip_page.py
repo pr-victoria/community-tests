@@ -1,13 +1,12 @@
-import time
-from pages.your_ip.locators import *
-from pages.navigation_on_page import NavigationOnPage
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
 from pages.search_page import SearchPage
+from pages.your_ip.locators import *
+
 
 class YourIPPage():
-
     def __init__(self, driver):
         self.driver = driver
         self.yourip_locator = YourIPLocators
@@ -17,19 +16,19 @@ class YourIPPage():
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
 
-    def getEmptyPlaceholder(self):
+    def get_empty_placeholder(self):
         return self.driver.find_element(*self.yourip_locator.EMPTY_RESULT_PLACEHOLDER)
 
-    def getOnboardFindAllLink(self):
+    def get_onboard_find_all_link(self):
         return self.driver.find_elements(*self.yourip_locator.ONBOARDING_LINK)[0]
 
-    def getOnboardBookConsult(self):
+    def ge_onboard_book_consult(self):
         return self.driver.find_elements(*self.yourip_locator.ONBOARDING_LINK)[1]
 
-    def getCrossOnboardIcon(self):
+    def get_onboard_cross_icon(self):
         return self.driver.find_element(*self.yourip_locator.ONBOARDING_CROSS_ICN)
 
-    def getNewIPBtn(self):
+    def get_new_ip_btn(self):
         return self.driver.find_element(*self.yourip_locator.NEWIP_BTN)
 
     def getNewIPList(self):
@@ -54,7 +53,7 @@ class YourIPPage():
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
     def getTotalLabel(self):
-        return  self.wait.until(EC.visibility_of_element_located(self.yourip_locator.TOTAL_LABEL))
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.TOTAL_LABEL))
 
     def getFamilies(self):
         return self.driver.find_elements(*self.yourip_locator.FAMILY_TILE)
@@ -87,13 +86,27 @@ class YourIPPage():
                 item.click()
                 break
 
+    def is_member_in_family(self, member_name):
+        result = None
+        members = self.get_members_from_first_family()
+        for member in members:
+            if member_name in member.text:
+                print(member_name + " = " + member.text)
+                result = True
+                break
+            else:
+                print(member_name + " != " + member.text)
+                result = False
+                continue
+        return result
+
     def getSaveJurisdiction(self):
         return self.driver.find_element(*self.yourip_locator.SAVE_JURISD_BTN)
 
     def saveJurisdiction(self):
         self.getSaveJurisdiction().click()
 
-    def addNewJurisdiction(self,jurisdiction):
+    def addNewJurisdiction(self, jurisdiction):
         self.clickNewJurisdictionLabel()
         self.clickJurisdictionSelect()
         self.selectJurisdictionFromList(jurisdiction)
@@ -124,10 +137,10 @@ class YourIPPage():
         self.getActiveStep().click()
 
     def clickFindAllLink(self):
-        self.getOnboardFindAllLink().click()
+        self.get_onboard_find_all_link().click()
 
     def clickNewIP(self):
-        self.getNewIPBtn().click()
+        self.get_new_ip_btn().click()
 
     def clickNewIPItem(self):
         self.getNewIPItem()[1].click()
@@ -181,3 +194,26 @@ class YourIPPage():
 
     def click_nationalise_btn(self):
         self.get_nationalise_btn().click()
+
+    def get_member_checkbox(self):
+        return self.driver.find_elements(*self.yourip_locator.MEMBER_CHBOX)
+
+    def click_member_checkbox(self):
+        self.get_member_checkbox()[0].click()
+
+    def get_task_btn(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.TASK_BTN))
+
+    def click_task_btn(self):
+        self.get_task_btn()[0].click()
+
+    def get_editable_title(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TASK_TITLE))
+
+    def enter_task_title(self, task_title):
+        self.get_editable_title()[0].clear()
+        self.get_editable_title()[0].send_keys(task_title)
+        self.driver.find_element_by_tag_name('body').send_keys(Keys.ENTER)
+
+    def get_task_title(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.TASK_TITLE))

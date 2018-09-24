@@ -50,3 +50,7 @@ class YourIPLocators(object):
     FAMILY_MEMBERS = (By.CSS_SELECTOR, '.family-member-jurisdiction')
     VALIDATE_BTN = (By.XPATH, "//button[contains(text(), 'Validate')]")
     NATIONALISE_BTN = (By.XPATH, "//button[contains(text(), 'Nationalise')]")
+    MEMBER_CHBOX = (By.CSS_SELECTOR, '.family-member-jurisdiction__checkbox')
+    TASK_BTN = (By.CSS_SELECTOR, '.enquiries__new-entity_enquiry')
+    TASK_TITLE = (By.CSS_SELECTOR, "[ng-if='!vm.editing']")
+    EDITABLE_TASK_TITLE = (By.CSS_SELECTOR, "[ng-if='vm.editing']")
