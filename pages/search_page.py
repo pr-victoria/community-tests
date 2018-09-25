@@ -1,7 +1,7 @@
-from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from pages.your_ip.locators import *
+
 
 class SearchPage():
 
@@ -19,14 +19,14 @@ class SearchPage():
     ORDERING_SELECT = 'vm.ordering'
     SAVE_TO_MY_IP_BTN = (By.CSS_SELECTOR, '.family-header__add')
 
-    def getSaveToMyIP(self):
+    def get_save_to_myip(self):
         return self.driver.find_element(*self.SAVE_TO_MY_IP_BTN)
 
-    def getSaveToMyIPWithTourBorder(self):
+    def get_save_to_myip_tour_border(self):
         return self.wait.until(EC.presence_of_element_located(*self.yourip_locator.BORDERED_STEP))
 
-    def getSearchBtn(self):
+    def get_search_btn(self):
         return self.driver.find_element(*self.SEARCH_BTN)
 
-    def clickSaveFamilyInTour(self):
-        self.getSaveToMyIPWithTourBorder().click()
+    def click_save_family_in_tour(self):
+        self.get_save_to_myip_tour_border().click()

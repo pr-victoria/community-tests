@@ -2,9 +2,10 @@ import imaplib
 import email
 import re
 
+
 class EmailChecking():
 
-    def getURLfromEmail(self, username, regex_url):
+    def get_url_from_email_imap(self, username, regex_url):
         server = 'imap.gmail.com'
         password = '123456789qasw1'
         mailbox = imaplib.IMAP4_SSL(server)
@@ -23,7 +24,7 @@ class EmailChecking():
             print(id_list)
             print(len(id_list))
             if len(id_list) == 0:
-                self.getURLfromEmail(username, regex_url)
+                self.get_url_from_email_imap(username, regex_url)
                 print("Called again")
             for num in data[0].split():
                 typ, data = mailbox.fetch(num, '(RFC822)')

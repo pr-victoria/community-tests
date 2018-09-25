@@ -1,5 +1,6 @@
 from selenium.webdriver.common.by import By
 
+
 class SignUpFormLocators(object):
 
     FIRST_NAME = 'vm.firstName'
@@ -15,28 +16,34 @@ class SignUpFormLocators(object):
     SUCCESS_MSG = (By.CSS_SELECTOR, '.login__result.ng-scope')
     HUBSPOT = (By.ID, 'hubspot-messages-iframe-container')
 
+
 class LoginFormLocators(object):
 
     SIGN_LINK = (By.CSS_SELECTOR, '.button.button_size_s.button_color_blue')
     EMAIL = 'vm.email'
     PASSWORD = 'vm.password'
     SUBMIT = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.logIn(logInForm)"]')
-    COOKIE = (By.CSS_SELECTOR, ".cc_btn.cc_btn_accept_all")
     FIELDS_VALIDATION = (By.CSS_SELECTOR, '.field__error-item')
     INVALID_PSW_ERR = (By.CSS_SELECTOR, '.form-errors__error.ng-binding')
-    EMPTY_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'This field may not be blank.') or contains(text(), 'This field is required.')]")
+    EMPTY_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'This field may not be blank.') "
+                           "or contains(text(), 'This field is required.')]")
     INVALID_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'Enter a valid email address.')]")
-    EXIST_EMAIL_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'This email address is already in use.')]")
-    SIZE_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'Ensure this field has no more than') or contains(text(),'Ensure this value has at most')]")
+    EXIST_EMAIL_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),"
+                                 "'This email address is already in use.')]")
+    SIZE_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'Ensure this field has no more than') "
+                          "or contains(text(),'Ensure this value has at most')]")
     REMEMBER_ME = 'vm.rememberMe'
     RESET_PSW_LINK = (By.CSS_SELECTOR, '.form-actions__link')
+
 
 class RestoreFormLocators(object):
 
     EMAIL = 'vm.resetEmail'
     BACK_BTN = (By.CSS_SELECTOR, '[ng-click="vm.showLoginForm()"]')
     SUBMIT = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.resetPassword(resetPasswordForm)"]')
-    SUCCESS_MSG = (By.XPATH, "//div[@class='ng-scope'][contains(text(),'The password restoration instructions has been sent')]")
+    SUCCESS_MSG = (By.XPATH, "//div[@class='ng-scope'][contains(text(),'The password restoration "
+                             "instructions has been sent')]")
+
 
 class NewPasswordFormLocators(object):
 
@@ -44,6 +51,7 @@ class NewPasswordFormLocators(object):
     REPEAT_PASS = 'vm.password2'
     SUBMIT_NEW_PASS = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.reset(resetForm)"]')
     PASSWORD_MATCH_ERR = (By.CSS_SELECTOR, '.form-errors__error.ng-binding.ng-scope')
+
 
 class RegexStrings(object):
 

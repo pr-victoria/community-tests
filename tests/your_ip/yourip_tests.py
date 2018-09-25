@@ -22,7 +22,7 @@ class YourIpTests(unittest.TestCase):
         self.search_page = SearchPage(self.driver)
         self.yourip_page = YourIPPage(self.driver)
         if self.join_page.is_logged_in() == False:
-            self.join_page.submitLogin(email="test03@historyca.info", type="login", password="1234")
+            self.join_page.submit_login(email="test03@historyca.info", type="login", password="1234")
         if self.join_page.is_cc_displayed() == True:
             self.join_page.click_got_it_on_cc()
         yield
@@ -138,10 +138,10 @@ class YourIpTests(unittest.TestCase):
 
     @pytest.mark.run
     def test_task_creating(self):
-        self.yourip_page.createFamily()
-        self.yourip_page.clickSaveTitleBtn()
-        self.yourip_page.addNewJurisdiction('All countries')
-        self.yourip_page.saveJurisdiction()
+        self.yourip_page.create_family()
+        self.yourip_page.click_save_title_btn()
+        self.yourip_page.add_new_jurisdiction('All countries')
+        self.yourip_page.save_jurisdiction()
         time.sleep(3)
         self.yourip_page.click_member_checkbox()
         time.sleep(3)

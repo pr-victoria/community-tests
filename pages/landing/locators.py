@@ -1,6 +1,8 @@
 from selenium.webdriver.common.by import By
 
+
 class JedBotLocators(object):
+
     IP_PEKAMA_LINK = (By.CSS_SELECTOR, '.chat-lp-search__contacts')
     CHAT_ITEM_1 = (By.XPATH, "//p[contains(text(), 'I can show you how Pekama works but first I need t')]")
     CHAT_ITEM_2 = (By.XPATH, "//p[contains(text(),'Which company would you like to use?')]")
@@ -21,8 +23,3 @@ class JedBotLocators(object):
     SHOW_ADD_LINK = (By.XPATH, "//a[@class='ng-binding']")
     BTN_OK_FIND_MY_IP = (By.XPATH, "//button[contains(text(),'Ok, let's find my IP')]")
     BTN_NO_IP = (By.XPATH, "//button[contains(text(),'I don't have any IP yet')]")
-
-
-
-
-

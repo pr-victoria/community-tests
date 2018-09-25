@@ -52,18 +52,22 @@ def oneTimeSetUp(request, osType, browser, baseURL):
     driver.quit()
     print("\nRunning one tearDown")
 
+
 def pytest_addoption(parser):
     parser.addoption("--browser")
     parser.addoption("--osType", help="Type of operating system")
     parser.addoption("--baseURL")
 
+
 @pytest.fixture(scope="session")
 def browser(request):
     return request.config.getoption("--browser")
 
+
 @pytest.fixture(scope="session")
 def osType(request):
     return request.config.getoption("--osType")
+
 
 @pytest.fixture(scope="session")
 def baseURL(request):

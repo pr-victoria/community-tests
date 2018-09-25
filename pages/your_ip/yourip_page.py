@@ -22,7 +22,7 @@ class YourIPPage():
     def get_onboard_find_all_link(self):
         return self.driver.find_elements(*self.yourip_locator.ONBOARDING_LINK)[0]
 
-    def ge_onboard_book_consult(self):
+    def get_onboard_book_consult(self):
         return self.driver.find_elements(*self.yourip_locator.ONBOARDING_LINK)[1]
 
     def get_onboard_cross_icon(self):
@@ -31,56 +31,56 @@ class YourIPPage():
     def get_new_ip_btn(self):
         return self.driver.find_element(*self.yourip_locator.NEWIP_BTN)
 
-    def getNewIPList(self):
+    def get_new_ip_list(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.NEWIP_LIST))
 
-    def getNewIPItem(self):
+    def get_new_ip_item(self):
         return self.driver.find_elements(*self.yourip_locator.NEWIP_ITEM)
 
-    def getFetchItem(self):
+    def get_fetch_item(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.FETCH))
 
-    def getNewEnquiryBtn(self):
+    def get_new_enquiry_btn(self):
         return self.driver.find_element(*self.yourip_locator.NEW_ENQUIRY_BTN)
 
-    def getBurgerMenuBtn(self):
+    def get_burger_menu_btn(self):
         return self.driver.find_element(*self.yourip_locator.HAMB_MENU_BTN)
 
-    def getReport(self):
+    def get_report(self):
         return self.driver.find_element(*self.yourip_locator.HAMB_MENU_REPORT)
 
-    def getActiveStep(self):
+    def get_active_step(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
-    def getTotalLabel(self):
+    def get_total_label(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.TOTAL_LABEL))
 
-    def getFamilies(self):
+    def get_families(self):
         return self.driver.find_elements(*self.yourip_locator.FAMILY_TILE)
 
-    def getEditableTitle(self):
+    def get_editable_title(self):
         return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TITLE))
 
-    def getEditTitleBTNS(self):
+    def get_edit_title_btns(self):
         return self.driver.find_elements(*self.yourip_locator.EDIT_TITLE_BTNS)
 
-    def getNewJurisdiction(self):
+    def get_new_jurisdiction(self):
         return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.ADD_JURISDICTION))[0]
 
-    def getJurisdictionSelect(self):
+    def get_jurisdiction_select(self):
         return self.find_element_by_model(self.yourip_locator.ADD_JURISDICTION_SELECT)
 
-    def clickJurisdictionSelect(self):
-        self.getJurisdictionSelect().click()
+    def click_jurisdiction_select(self):
+        self.get_jurisdiction_select().click()
 
-    def clickNewJurisdictionLabel(self):
-        self.getNewJurisdiction().click()
+    def click_new_jurisdiction_label(self):
+        self.get_new_jurisdiction().click()
 
-    def getItemsFromJurisdictionList(self):
+    def get_items_from_jurisdiction_list(self):
         return self.driver.find_elements(*self.yourip_locator.JURISDICTION_ITEM)
 
-    def selectJurisdictionFromList(self, jurisdiction):
-        items = self.getItemsFromJurisdictionList()
+    def select_jurisdiction_from_list(self, jurisdiction):
+        items = self.get_items_from_jurisdiction_list()
         for item in items:
             if item.text == jurisdiction:
                 item.click()
@@ -100,82 +100,82 @@ class YourIPPage():
                 continue
         return result
 
-    def getSaveJurisdiction(self):
+    def get_save_jurisdiction(self):
         return self.driver.find_element(*self.yourip_locator.SAVE_JURISD_BTN)
 
-    def saveJurisdiction(self):
-        self.getSaveJurisdiction().click()
+    def save_jurisdiction(self):
+        self.get_save_jurisdiction().click()
 
-    def addNewJurisdiction(self, jurisdiction):
-        self.clickNewJurisdictionLabel()
-        self.clickJurisdictionSelect()
-        self.selectJurisdictionFromList(jurisdiction)
+    def add_new_jurisdiction(self, jurisdiction):
+        self.click_new_jurisdiction_label()
+        self.click_jurisdiction_select()
+        self.select_jurisdiction_from_list(jurisdiction)
 
-    def isActiveStepClosed(self):
+    def is_active_step_closed(self):
         return self.wait.until(EC.invisibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
-    def enterFamilyTitle(self, title):
-        self.getEditableTitle()[0].clear()
-        self.getEditableTitle()[0].send_keys(title)
+    def enter_family_title(self, title):
+        self.get_editable_title()[0].clear()
+        self.get_editable_title()[0].send_keys(title)
 
-    def getSaveTitleBtn(self):
+    def get_save_title_btn(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.SAVE_TITLE_BTN))
 
-    def isSaveBtnInvisible(self):
+    def is_save_btn_invisible(self):
         return self.wait.until_not(EC.visibility_of_all_elements_located(self.yourip_locator.SAVE_TITLE_BTN))
 
-    def getCancelTitleBtn(self):
+    def get_cancel_title_btn(self):
         return self.driver.find_element(*self.yourip_locator.CANCEL_TITLE_BTN)
 
-    def clickSaveTitleBtn(self):
-        self.getSaveTitleBtn().click()
+    def click_save_title_btn(self):
+        self.get_save_title_btn().click()
 
-    def clickCancelTitleBtn(self):
-        self.getCancelTitleBtn().click()
+    def click_cancel_title_btn(self):
+        self.get_cancel_title_btn().click()
 
-    def clickActiveStep(self):
-        self.getActiveStep().click()
+    def click_active_step(self):
+        self.get_active_step().click()
 
-    def clickFindAllLink(self):
+    def click_find_all_link(self):
         self.get_onboard_find_all_link().click()
 
-    def clickNewIP(self):
+    def click_new_ip(self):
         self.get_new_ip_btn().click()
 
-    def clickNewIPItem(self):
-        self.getNewIPItem()[1].click()
+    def click_new_ip_item(self):
+        self.get_new_ip_item()[1].click()
 
-    def clickFetch(self):
-        self.getFetchItem().click()
+    def click_fetch(self):
+        self.get_fetch_item().click()
 
-    def clickBurgerMenu(self):
-        self.getBurgerMenuBtn().click()
+    def click_burger_menu(self):
+        self.get_burger_menu_btn().click()
 
-    def clickDownloadReport(self):
-        self.getReport().click()
+    def click_download_report(self):
+        self.get_report().click()
 
-    def downloadTheReport(self):
-        self.clickBurgerMenu()
-        self.clickDownloadReport()
+    def download_the_report(self):
+        self.click_burger_menu()
+        self.click_download_report()
 
-    def passTheFirstStep(self):
-        self.clickActiveStep()
+    def pass_the_first_step(self):
+        self.click_active_step()
 
-    def passTheSecondStep(self):
-        self.clickActiveStep()
+    def pass_the_second_step(self):
+        self.click_active_step()
 
-    def passTheThirdStep(self):
-        self.clickActiveStep()
+    def pass_the_third_step(self):
+        self.click_active_step()
 
-    def passTheTour(self):
-        self.passTheFirstStep()
-        self.passTheSecondStep()
-        self.passTheThirdStep()
+    def pass_the_tour(self):
+        self.pass_the_first_step()
+        self.pass_the_second_step()
+        self.pass_the_third_step()
 
-    def createFamily(self):
-        self.getTotalLabel()
-        self.clickNewIP()
-        self.clickNewIPItem()
+    def create_family(self):
+        self.get_total_label()
+        self.click_new_ip()
+        self.click_new_ip_item()
 
     def get_all_family_members(self):
         return self.driver.find_elements(*self.yourip_locator.FAMILY_MEMBERS)
@@ -207,12 +207,12 @@ class YourIPPage():
     def click_task_btn(self):
         self.get_task_btn()[0].click()
 
-    def get_editable_title(self):
+    def get_editable_task_title(self):
         return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TASK_TITLE))
 
     def enter_task_title(self, task_title):
-        self.get_editable_title()[0].clear()
-        self.get_editable_title()[0].send_keys(task_title)
+        self.get_editable_task_title()[0].clear()
+        self.get_editable_task_title()[0].send_keys(task_title)
         self.driver.find_element_by_tag_name('body').send_keys(Keys.ENTER)
 
     def get_task_title(self):

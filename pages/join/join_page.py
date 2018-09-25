@@ -23,256 +23,239 @@ class JoinPage():
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
 
-    def getSignLink(self):
+    def get_sign_link(self):
         return self.driver.find_element(*self.lf_locator.SIGN_LINK)
 
-    def getCookieConsent(self):
-        return self.driver.find_element(*self.lf_locator.COOKIE)
-
-    def click_got_it_on_cc(self):
-        self.getCookieConsent().click()
-
-    def getHubspot(self):
+    def get_hubspot(self):
         return self.driver.find_element(*self.sf_locator.HUBSPOT)
 
-    #Login section
-    def getLoginEmail(self):
+    # Login section
+    def get_login_email(self):
         return self.find_element_by_model(self.lf_locator.EMAIL)
 
-    def getLoginPassword(self):
+    def get_login_password(self):
         return self.find_element_by_model(self.lf_locator.PASSWORD)
 
-    def getLoginButton(self):
+    def get_login_btn(self):
         return self.driver.find_element(*self.lf_locator.SUBMIT)
 
-    #Errors
-    def getEmptyFieldErrs(self):
+    # Errors
+    def get_empty_field_errors(self):
         return self.driver.find_elements(*self.lf_locator.EMPTY_ERR)
 
-    def getInvalidEmailErrs(self):
+    def get_invalid_email_errors(self):
         return self.driver.find_elements(*self.lf_locator.INVALID_ERR)
 
-    def getExistEmailErr(self):
+    def get_exist_email_error(self):
         return self.driver.find_element(*self.lf_locator.EXIST_EMAIL_ERR)
 
-    def getInvalidSizeErrs(self):
+    def get_invalid_size_errors(self):
         return self.driver.find_elements(*self.lf_locator.SIZE_ERR)
 
-    def getInvalidPassErr(self):
+    def get_invalid_password_error(self):
         return self.driver.find_element(*self.lf_locator.INVALID_PSW_ERR)
 
-    def getErrorMsg(self, error):
+    def get_error_msg(self, error):
         if error == "empty":
-            return self.getEmptyFieldErrs()
+            return self.get_empty_field_errors()
         if error == "invalidEmail":
-            return self.getInvalidEmailErrs()
+            return self.get_invalid_email_errors()
         if error == "invalidPas":
-            return self.getInvalidPassErr()
+            return self.get_invalid_password_error()
         if error == "existEmail":
-            return self.getExistEmailErr()
+            return self.get_exist_email_error()
         if error == "size":
-            return self.getInvalidSizeErrs()
+            return self.get_invalid_size_errors()
         else:
             return False
 
-    def clickSignLink(self):
-        self.getSignLink().click()
+    def click_sign_link(self):
+        self.get_sign_link().click()
 
-    def enterEmail(self, email, type):
+    def enter_email(self, email, type):
         if type == "login":
-            self.getLoginEmail().clear()
-            self.getLoginEmail().send_keys(email)
+            self.get_login_email().clear()
+            self.get_login_email().send_keys(email)
         elif type == "signup":
-            self.getSignUpEmail().clear()
-            self.getSignUpEmail().send_keys(email)
+            self.get_signup_email().clear()
+            self.get_signup_email().send_keys(email)
         elif type == "reset":
-            self.getResetEmail().clear()
-            self.getResetEmail().send_keys(email)
+            self.get_reset_email().clear()
+            self.get_reset_email().send_keys(email)
         else:
             return False
 
-    def enterPassword(self, password, type):
+    def enter_password(self, password, type):
         if type == "login":
-            self.getLoginPassword().clear()
-            self.getLoginPassword().send_keys(password)
+            self.get_login_password().clear()
+            self.get_login_password().send_keys(password)
         elif type == "signup":
-            self.getSignUpPassword().clear()
-            self.getSignUpPassword().send_keys(password)
+            self.get_signup_password().clear()
+            self.get_signup_password().send_keys(password)
         else:
             return False
 
-    def clickLogin(self):
-        self.getLoginButton().click()
+    def click_login(self):
+        self.get_login_btn().click()
 
     def logout(self):
-        self.nav_page.navigateToMe()
-        self.nav_page.clickSignOut()
+        self.nav_page.navigate_to_me()
+        self.nav_page.click_signout()
 
-    def submitLogin(self,  email="", type="", password=""):
+    def submit_login(self, email="", type="", password=""):
         time.sleep(1)
         # self.scrollUp()
-        self.clickSignLink()
-        self.enterEmail(email, type)
-        self.enterPassword(password, type)
-        self.clickLogin()
+        self.click_sign_link()
+        self.enter_email(email, type)
+        self.enter_password(password, type)
+        self.click_login()
 
     # Restoration form
-    def getLinkToForgotPasswordForm(self):
+    def get_link_to_forgot_password_form(self):
         return self.driver.find_element(*self.lf_locator.RESET_PSW_LINK)
 
-    def getResetEmail(self):
+    def get_reset_email(self):
         return self.find_element_by_model(self.rf_locator.EMAIL)
 
-    def getBackBtn(self):
+    def get_back_btn(self):
         return self.driver.find_element(*self.rf_locator.BACK_BTN)
 
-    def getSubmitBtn(self):
+    def get_submit_btn(self):
         return self.driver.find_element(*self.rf_locator.SUBMIT)
 
-    def getEmailSentSuccessMsg(self):
+    def get_email_is_sent_success_msg(self):
         return self.driver.find_element(*self.rf_locator.SUCCESS_MSG)
 
-    def getPasswordsDontMatchErr(self):
+    def get_passwords_dont_match_error(self):
         return self.driver.find_element(*self.npf_locator.PASSWORD_MATCH_ERR)
 
-    def clickSubmitBtn(self):
-        self.getSubmitBtn().click()
+    def click_submit_btn(self):
+        self.get_submit_btn().click()
 
-    def openForgotPassForm(self):
-        self.clickSignLink()
-        self.getLinkToForgotPasswordForm().click()
+    def open_forgot_password_form(self):
+        self.click_sign_link()
+        self.get_link_to_forgot_password_form().click()
 
-    def closeForgotPassForm(self):
-        self.getBackBtn().click()
+    def close_forgot_password_form(self):
+        self.get_back_btn().click()
 
-    def submitForgotPassForm(self, email="", type=""):
-        self.openForgotPassForm()
-        self.enterEmail(email,type)
-        self.clickSubmitBtn()
+    def submit_forgot_password_form(self, email="", type=""):
+        self.open_forgot_password_form()
+        self.enter_email(email, type)
+        self.click_submit_btn()
 
     # New password setting form
-    def getNewPassField(self):
+    def get_new_password_field(self):
         return self.find_element_by_model(self.npf_locator.NEW_PASS)
 
-    def getRepeatPassField(self):
+    def get_repeat_password_field(self):
         return self.find_element_by_model(self.npf_locator.REPEAT_PASS)
 
-    def getResetBtn(self):
+    def get_reset_btn(self):
         return self.driver.find_element(*self.npf_locator.SUBMIT_NEW_PASS)
 
-    def getLinkFromTheEmail(self, username, regex_url):
-        self.url = self.email_check.getURLfromEmail(username, regex_url)
+    def get_link_from_the_email(self, username, regex_url):
+        self.url = self.email_check.get_url_from_email_imap(username, regex_url)
         return self.url
 
-    def followTheLink(self, username, regex_url):
-        time.sleep(3)
+    def follow_the_link(self, username, regex_url):
+        time.sleep(5)
         self.driver.find_element_by_tag_name('body').send_keys(Keys.CONTROL + 't')
         # WebDriverWait(self.driver, 10).until('https' in self.getLinkFromTheEmail(regex_url))
-        self.driver.get(self.getLinkFromTheEmail(username, regex_url))
+        self.driver.get(self.get_link_from_the_email(username, regex_url))
         # time.sleep(3)
         # self.driver.windows = self.driver.window_handles
         # self.driver.switch_to_window(self.driver.windows[1])
 
-    def fillNewPassword(self, new_password):
-        self.getNewPassField().clear()
-        self.getNewPassField().send_keys(new_password)
+    def fill_new_password(self, new_password):
+        self.get_new_password_field().clear()
+        self.get_new_password_field().send_keys(new_password)
 
-    def fillRepeatPassword(self, repeat_password):
-        self.getRepeatPassField().clear()
-        self.getRepeatPassField().send_keys(repeat_password)
+    def fill_repeat_password(self, repeat_password):
+        self.get_repeat_password_field().clear()
+        self.get_repeat_password_field().send_keys(repeat_password)
 
-    def clickResetBtn(self):
-        self.getResetBtn().click()
+    def click_reset_btn(self):
+        self.get_reset_btn().click()
 
-    def submitResetForm(self, new_password="", repeat_password=""):
-        self.fillNewPassword(new_password)
-        self.fillRepeatPassword(repeat_password)
-        self.clickResetBtn()
+    def submit_reset_form(self, new_password="", repeat_password=""):
+        self.fill_new_password(new_password)
+        self.fill_repeat_password(repeat_password)
+        self.click_reset_btn()
 
     # SignUp form
-    def getFirstName(self):
+    def get_firstname(self):
         return self.find_element_by_model(self.sf_locator.FIRST_NAME)
 
-    def getLastName(self):
+    def get_lastname(self):
         return self.find_element_by_model(self.sf_locator.LAST_NAME)
 
-    def getCompany(self):
+    def get_company(self):
         return self.find_element_by_model(self.sf_locator.COMPANY)
 
-    def getSignUpEmail(self):
+    def get_signup_email(self):
         return self.find_element_by_model(self.sf_locator.EMAIL)
 
-    def getSignUpPassword(self):
+    def get_signup_password(self):
         return self.find_element_by_model(self.sf_locator.PASSWORD)
 
-    def getTerms(self):
+    def get_terms_chbox(self):
         return self.driver.find_element(*self.sf_locator.TERMS_CHBOX)
 
-    def getSignUpSubmitButton(self):
+    def get_signup_submit_btn(self):
         return self.driver.find_element(*self.sf_locator.SUBMIT_BTN)
 
-    def enterFirstName(self, firstName):
-        self.getFirstName().clear()
-        self.getFirstName().send_keys(firstName)
+    def enter_firstname(self, firstname):
+        self.get_firstname().clear()
+        self.get_firstname().send_keys(firstname)
 
-    def enterLastName(self, lastName):
-        self.getLastName().clear()
-        self.getLastName().send_keys(lastName)
+    def enter_lastname(self, lastname):
+        self.get_lastname().clear()
+        self.get_lastname().send_keys(lastname)
 
-    def enterCompany(self, company):
-        self.getCompany().clear()
-        self.getCompany().send_keys(company)
+    def enter_company(self, company):
+        self.get_company().clear()
+        self.get_company().send_keys(company)
 
-    def clickAgree(self):
-        self.getTerms().click()
+    def click_agree(self):
+        self.get_terms_chbox().click()
 
-    def clickSubmit(self):
-        self.getSignUpSubmitButton().click()
+    def click_submit(self):
+        self.get_signup_submit_btn().click()
 
-    def submitSignUpForm(self, firstName="", lastName="", company="", email="", type="", password=""):
-        self.clickSignLink()
-        self.enterFirstName(firstName)
-        self.enterLastName(lastName)
-        self.enterCompany(company)
-        self.enterEmail(email, type)
-        self.enterPassword(password, type)
-        self.clickAgree()
-        self.clickSubmit()
+    def submit_signup_form(self, firstname="", lastname="", company="", email="", type="", password=""):
+        self.click_sign_link()
+        self.enter_firstname(firstname)
+        self.enter_lastname(lastname)
+        self.enter_company(company)
+        self.enter_email(email, type)
+        self.enter_password(password, type)
+        self.click_agree()
+        self.click_submit()
 
-    def validateButtonState(self):
-        if self.getTerms().is_selected() == False:
-            return self.getSignUpSubmitButton().is_enabled()
-        else: return False
+    def validate_btn_state(self):
+        if not self.get_terms_chbox().is_selected():
+            return self.get_signup_submit_btn().is_enabled()
+        else:
+            return False
 
-    def getSignUpSuccessMsg(self):
+    def get_signup_success_msg(self):
         return self.driver.find_element(*self.sf_locator.SUCCESS_MSG)
 
-    def getTermsLink(self):
+    def get_terms_link(self):
         return self.driver.find_element(*self.sf_locator.TERMS_LINK)
 
-    def getTermsBlock(self):
+    def get_terms_block(self):
         return self.driver.find_element(*self.sf_locator.TERMS_BLOCK)
 
-    def clickTermsLink(self):
-        self.getTermsLink().click()
+    def click_terms_link(self):
+        self.get_terms_link().click()
 
-    def openTOUwindow(self):
-        self.clickSignLink()
-        self.clickTermsLink()
+    def open_tou_window(self):
+        self.click_sign_link()
+        self.click_terms_link()
         time.sleep(3)
         self.driver.windows = self.driver.window_handles
         self.driver.switch_to_window(self.driver.windows[1])
 
-    def is_logged_in(self):
-        try:
-            if (self.nav_page.getMeIcon()).is_displayed():
-                return True
-        except NoSuchElementException:
-            return False
 
-    def is_cc_displayed(self):
-        try:
-            if (self.getCookieConsent().is_displayed()):
-                return True
-        except Exception:
-            return False
