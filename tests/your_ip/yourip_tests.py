@@ -104,10 +104,10 @@ class YourIpTests(unittest.TestCase):
     #
     # @pytest.mark.run
     # def test_emptyFamilyTitle(self):
-    #     self.yourip_page.createFamily()
-    #     self.yourip_page.enterFamilyTitle(title="")
-    #     self.yourip_page.clickSaveTitleBtn()
-    #     self.assertEqual(len(self.join_page.getErrorMsg("empty")), 1, "Error message is not displayed")
+    #     self.yourip_page.create_family()
+    #     self.yourip_page.enter_family_title(title="")
+    #     self.yourip_page.click_save_title_btn()
+    #     self.assertEqual(len(self.join_page.get_error_msg("empty")), 1, "Error message is not displayed")
 
     # @pytest.mark.run
     # def test_task_creating(self):
@@ -147,9 +147,9 @@ class YourIpTests(unittest.TestCase):
         time.sleep(3)
         self.yourip_page.click_task_btn()
         time.sleep(3)
-        self.nav_page.get_body().send_keys(Keys.ENTER)
+        title = self.yourip_page.get_editable_task_title()[0].text
+        # self.nav_page.get_body().send_keys(Keys.ENTER)
         # self.yourip_page.enter_task_title()
-        title = self.yourip_page.get_task_title()[0].text
-        print('taskttitle', title)
+        # title = self.yourip_page.get_task_title()[0].text
         self.yourip_page.enter_task_title(' ')
         assert title == self.yourip_page.get_task_title()[0].text

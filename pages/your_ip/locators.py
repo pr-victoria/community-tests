@@ -53,4 +53,4 @@ class YourIPLocators(object):
     MEMBER_CHBOX = (By.CSS_SELECTOR, '.family-member-jurisdiction__checkbox')
     TASK_BTN = (By.CSS_SELECTOR, '.enquiries__new-entity_enquiry')
     TASK_TITLE = 'vm.task.title'
-    EDITABLE_TASK_TITLE = (By.CSS_SELECTOR, "[ng-if='vm.editing']")
+    EDITABLE_TASK_TITLE = (By.CSS_SELECTOR, ".task-header__input")

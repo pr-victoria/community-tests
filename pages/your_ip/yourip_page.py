@@ -207,7 +207,7 @@ class YourIPPage():
         self.get_member_checkbox()[0].click()
 
     def get_task_btn(self):
-        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.TASK_BTN))
+        return self.driver.find_elements(*self.yourip_locator.TASK_BTN)
 
     def click_task_btn(self):
         self.get_task_btn()[0].click()
@@ -217,11 +217,11 @@ class YourIPPage():
 
     def enter_task_title(self, task_title):
         time.sleep(2)
-        self.get_task_title()[0].click()
+        # self.get_task_title()[0].click()
+        # time.sleep(2)
+        self.get_editable_task_title()[0].clear()
         time.sleep(2)
-        self.get_task_title()[0].send_keys(Keys.CONTROL, 'a')
-        time.sleep(5)
-        self.get_task_title()[0].send_keys(task_title)
+        self.get_editable_task_title()[0].send_keys(task_title)
         self.nav_page.get_body().send_keys(Keys.ENTER)
 
     def get_task_title(self):
