@@ -1,7 +1,10 @@
+import time
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
+from pages.join.join_page import JoinPage
+from pages.navigation_on_page import NavigationOnPage
 from pages.search_page import SearchPage
 from pages.your_ip.locators import *
 
@@ -10,7 +13,9 @@ class YourIPPage():
     def __init__(self, driver):
         self.driver = driver
         self.yourip_locator = YourIPLocators
+        self.nav_page = NavigationOnPage(self.driver)
         self.search_page = SearchPage(self.driver)
+        self.join_page = JoinPage(self.driver)
         self.wait = WebDriverWait(driver, 15)
 
     def find_element_by_model(self, selector):
@@ -211,9 +216,13 @@ class YourIPPage():
         return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TASK_TITLE))
 
     def enter_task_title(self, task_title):
-        self.get_editable_task_title()[0].clear()
-        self.get_editable_task_title()[0].send_keys(task_title)
-        self.driver.find_element_by_tag_name('body').send_keys(Keys.ENTER)
+        time.sleep(2)
+        self.get_task_title()[0].click()
+        time.sleep(2)
+        self.get_task_title()[0].send_keys(Keys.CONTROL, 'a')
+        time.sleep(5)
+        self.get_task_title()[0].send_keys(task_title)
+        self.nav_page.get_body().send_keys(Keys.ENTER)
 
     def get_task_title(self):
-        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.TASK_TITLE))
+        return self.join_page.find_elements_by_model(self.yourip_locator.TASK_TITLE)

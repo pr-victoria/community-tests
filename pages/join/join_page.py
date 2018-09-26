@@ -23,6 +23,9 @@ class JoinPage():
     def find_element_by_model(self, selector):
         return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
 
+    def find_elements_by_model(self, selector):
+        return self.driver.find_elements(*(By.CSS_SELECTOR, "[ng-model='%s']" % selector))
+
     def get_sign_link(self):
         return self.driver.find_element(*self.lf_locator.SIGN_LINK)
 

@@ -21,10 +21,10 @@ class YourIpTests(unittest.TestCase):
         self.join_page = JoinPage(self.driver)
         self.search_page = SearchPage(self.driver)
         self.yourip_page = YourIPPage(self.driver)
-        if self.join_page.is_logged_in() == False:
+        if not self.nav_page.is_logged_in():
             self.join_page.submit_login(email="test03@historyca.info", type="login", password="1234")
-        if self.join_page.is_cc_displayed() == True:
-            self.join_page.click_got_it_on_cc()
+        if self.nav_page.is_cc_displayed():
+            self.nav_page.click_got_it_on_cc()
         yield
         self.driver.refresh()
 
@@ -147,7 +147,9 @@ class YourIpTests(unittest.TestCase):
         time.sleep(3)
         self.yourip_page.click_task_btn()
         time.sleep(3)
+        self.nav_page.get_body().send_keys(Keys.ENTER)
+        # self.yourip_page.enter_task_title()
         title = self.yourip_page.get_task_title()[0].text
-        self.yourip_page.enter_task_title('')
-        self.assertEqual(self.yourip_page.get_task_title()[0].text, title)
-
+        print('taskttitle', title)
+        self.yourip_page.enter_task_title(' ')
+        assert title == self.yourip_page.get_task_title()[0].text
