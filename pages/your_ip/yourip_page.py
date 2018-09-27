@@ -1,4 +1,5 @@
 import time
+import re
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
@@ -147,8 +148,12 @@ class YourIPPage():
     def click_new_ip(self):
         self.get_new_ip_btn().click()
 
-    def click_new_ip_item(self):
-        self.get_new_ip_item()[1].click()
+    def click_new_ip_item(self, ip):
+        items = self.get_new_ip_item()
+        for item in items:
+            if item.text == ip:
+                item.click()
+                break
 
     def click_fetch(self):
         self.get_fetch_item().click()
@@ -177,10 +182,10 @@ class YourIPPage():
         self.pass_the_second_step()
         self.pass_the_third_step()
 
-    def create_family(self):
+    def create_family(self, ip):
         self.get_total_label()
         self.click_new_ip()
-        self.click_new_ip_item()
+        self.click_new_ip_item(ip)
 
     def get_all_family_members(self):
         return self.driver.find_elements(*self.yourip_locator.FAMILY_MEMBERS)
@@ -216,13 +221,63 @@ class YourIPPage():
         return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TASK_TITLE))
 
     def enter_task_title(self, task_title):
-        time.sleep(2)
-        # self.get_task_title()[0].click()
-        # time.sleep(2)
-        self.get_editable_task_title()[0].clear()
-        time.sleep(2)
+        self.get_editable_task_title()[0].send_keys(Keys.CONTROL + 'a')
         self.get_editable_task_title()[0].send_keys(task_title)
-        self.nav_page.get_body().send_keys(Keys.ENTER)
+        self.get_editable_task_title()[0].send_keys(Keys.ENTER)
 
     def get_task_title(self):
         return self.join_page.find_elements_by_model(self.yourip_locator.TASK_TITLE)
+
+    def get_existing_att_price(self):
+        return self.join_page.find_elements_by_model(self.yourip_locator.EXISTING_ATTORNEY_PRICE)
+
+    def get_existing_att_price_input(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EXISTING_ATTORNEY_PRICE_INPUT))
+
+    def get_pekama_price(self):
+        return self.join_page.find_elements_by_model(self.yourip_locator.PEKAMA_PRICE)
+
+    def get_pekama_price_input(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.PEKAMA_PRICE_INPUT))
+
+    def get_budget_filter_one(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BUDGET_FILTER_1))
+
+    def get_budget_filter_two(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BUDGET_FILTER_2))
+
+    def get_base_currency(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BASE_CURRENCY))
+
+    def get_currency_items(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.CURRENCY_ITEM))
+
+    def get_currency_item(self, currency):
+        options = self.get_currency_items()
+        for option in options:
+            if option.text == currency:
+                option.click()
+                break
+
+    def click_existing_att_price(self):
+        self.get_existing_att_price()[0].click()
+
+    def click_pekama_price(self):
+        self.get_pekama_price()[0].click()
+
+    def change_exist_att_price(self, price=''):
+        self.click_existing_att_price()
+        self.get_existing_att_price_input()[0].send_keys(Keys.CONTROL + 'a')
+        self.get_existing_att_price_input()[0].send_keys(price)
+        self.get_existing_att_price_input()[0].send_keys(Keys.ENTER)
+        time.sleep(0.5)
+
+    def change_pekama_price(self, price=''):
+        self.click_pekama_price()
+        self.get_pekama_price_input()[0].send_keys(Keys.CONTROL + 'a')
+        self.get_pekama_price_input()[0].send_keys(price)
+        self.get_pekama_price_input()[0].send_keys(Keys.ENTER)
+        time.sleep(0.5)
+
+    def convert_to_clear_int(self, amount):
+        return int(re.sub("[^\d.]", "", amount))

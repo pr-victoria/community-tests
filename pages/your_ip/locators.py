@@ -25,7 +25,7 @@ class YourIPLocators(object):
     BUDGET_FILTER_1 = (By.CSS_SELECTOR, '.budget-filter__one')
     BUDGET_FILTER_2 = (By.CSS_SELECTOR, '.budget-filter__two')
     BASE_CURRENCY = 'vm.baseCurrency'
-    CURRENCY_ITEM = (By.CSS_SELECTOR, '.ui-select-choices-row')
+    CURRENCY_ITEM = (By.CSS_SELECTOR, '.option')
     ORDERING = 'vm.ordering'
     TOTAL_LABEL = (By.CSS_SELECTOR, '.showing__title')
     ONBOARDING_TILE = (By.CSS_SELECTOR, '.chat-lp-message')
@@ -54,3 +54,7 @@ class YourIPLocators(object):
     TASK_BTN = (By.CSS_SELECTOR, '.enquiries__new-entity_enquiry')
     TASK_TITLE = 'vm.task.title'
     EDITABLE_TASK_TITLE = (By.CSS_SELECTOR, ".task-header__input")
+    EXISTING_ATTORNEY_PRICE = 'vm.supplier_budget.amount'
+    EXISTING_ATTORNEY_PRICE_INPUT = By.CSS_SELECTOR, '.extra-button-panel__input'
+    PEKAMA_PRICE = 'vm.number.amount'
+    PEKAMA_PRICE_INPUT = By.CSS_SELECTOR, '.extra-button-panel__input'
