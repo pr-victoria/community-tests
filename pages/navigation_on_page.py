@@ -13,6 +13,7 @@ class NavigationOnPage():
 
     # Locators
     COOKIE = (By.CSS_SELECTOR, ".cc_btn.cc_btn_accept_all")
+    CLOSE_HUBSPOT_BTN = By.XPATH, ".//div[@class='widget']/div//button[@type='button']"
     # Navigation elements for not logged in user
     PEKAMA_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-logo")
     ABOUT_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-about")
@@ -67,6 +68,12 @@ class NavigationOnPage():
     def click_sign_link(self):
         self.get_sign_link().click()
 
+    def get_hubspot_close_btn(self):
+        return self.driver.find_element(*self.CLOSE_HUBSPOT_BTN)
+
+    def click_close_hubspot_btn(self):
+        self.get_hubspot_close_btn().click()
+
     def get_body(self):
         return self.driver.find_element(By.TAG_NAME, 'body')
 
@@ -107,6 +114,13 @@ class NavigationOnPage():
     def is_cc_displayed(self):
         try:
             if (self.get_cookie_consent().is_displayed()):
+                return True
+        except Exception:
+            return False
+
+    def is_hubspot_displayed(self):
+        try:
+            if (self.get_hubspot_close_btn().is_displayed()):
                 return True
         except Exception:
             return False

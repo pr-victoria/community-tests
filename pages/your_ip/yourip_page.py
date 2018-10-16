@@ -43,6 +43,60 @@ class YourIPPage():
     def get_new_ip_item(self):
         return self.driver.find_elements(*self.yourip_locator.NEWIP_ITEM)
 
+    def get_family_menu_item(self):
+        return self.driver.find_elements(*self.yourip_locator.FAMILY_MENU_ITEM)
+
+    def get_family_menu_btn(self):
+        return self.driver.find_elements(*self.yourip_locator.FAMILY_HAMBURGER_MENU)
+
+    def click_family_menu_btn(self):
+        self.get_family_menu_btn()[0].click()
+
+    def get_member_menu_btn(self):
+        return self.driver.find_elements(*self.yourip_locator.MEMBER_HAMBURGER_MENU)
+
+    def click_member_menu_btn(self):
+        self.get_member_menu_btn()[0].click()
+
+    def get_member_menu_item(self):
+        return self.driver.find_elements(*self.yourip_locator.MEMBER_MENU_ITEM)
+
+    def get_yes_btn(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.CONFIRM_MODAL_YES_BTN))
+
+    def get_no_btn(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.CONFIRM_MODAL_NO_BTN))
+
+    def click_yes_btn(self):
+        self.get_yes_btn().click()
+
+    def click_no_btn(self):
+        self.get_no_btn().click()
+
+    def get_toggle_yes(self):
+        return self.driver.find_element(*self.yourip_locator.TASK_TOGGLE_YES)
+
+    def get_toggle_maybe(self):
+        return self.driver.find_element(*self.yourip_locator.TASK_TOGGLE_MAYBE)
+
+    def get_toggle_no(self):
+        return self.driver.find_element(*self.yourip_locator.TASK_TOGGLE_NO)
+
+    def click_yes_toggle(self):
+        self.get_toggle_yes().click()
+
+    def click_maybe_toggle(self):
+        self.get_toggle_maybe().click()
+
+    def click_no_toggle(self):
+        self.get_toggle_no().click()
+
+    def get_task_deadline(self):
+        return self.driver.find_element(*self.yourip_locator.TASK_DEADLINE)
+
+    def click_task_deadline(self):
+        self.get_task_deadline().click()
+
     def get_fetch_item(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.FETCH))
 
@@ -155,6 +209,20 @@ class YourIPPage():
                 item.click()
                 break
 
+    def click_family_menu_item(self, fam_item):
+        items = self.get_family_menu_item()
+        for item in items:
+            if item.text == fam_item:
+                item.click()
+                break
+
+    def click_member_menu_item(self, member_item):
+        items = self.get_member_menu_item()
+        for item in items:
+            if item.text == member_item:
+                item.click()
+                break
+
     def click_fetch(self):
         self.get_fetch_item().click()
 
@@ -189,6 +257,9 @@ class YourIPPage():
 
     def get_all_family_members(self):
         return self.driver.find_elements(*self.yourip_locator.FAMILY_MEMBERS)
+
+    def get_hidden_members(self):
+        return self.driver.find_elements(*self.yourip_locator.HIDDEN_MEMBERS)
 
     def get_members_from_first_family(self):
         return self.driver.find_elements(*self.yourip_locator.FIRST_FAMILY_MEMBERS)
@@ -258,6 +329,22 @@ class YourIPPage():
             if option.text == currency:
                 option.click()
                 break
+
+    def get_task_multiplier(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.TASK_MULTIPLIER))
+
+    def click_task_multiplier(self):
+        self.get_task_multiplier()[0].click()
+
+    def get_multiplier_input(self):
+        return self.join_page.find_elements_by_model(self.yourip_locator.MULTIPLIER_INPUT)
+
+    def enter_multiplier_input(self, value=""):
+        self.get_multiplier_input()[0].clear()
+        self.get_multiplier_input()[0].send_keys(value)
+
+    def click_change_btn(self):
+        self.driver.find_element(*self.yourip_locator.MW_MULTIPLIER_CHANGE_BTN).click()
 
     def click_existing_att_price(self):
         self.get_existing_att_price()[0].click()

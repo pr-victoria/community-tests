@@ -48,6 +48,7 @@ class YourIPLocators(object):
     CANCEL_TITLE_BTN = (By.XPATH, "//span[contains(text(), 'Cancel')]")
     FIRST_FAMILY_MEMBERS = (By.CSS_SELECTOR, '.families__family:nth-child(1) .family-member-jurisdiction')
     FAMILY_MEMBERS = (By.CSS_SELECTOR, '.family-member-jurisdiction')
+    HIDDEN_MEMBERS = (By.CSS_SELECTOR, '.family-member.ng-hide')
     VALIDATE_BTN = (By.XPATH, "//button[contains(text(), 'Validate')]")
     NATIONALISE_BTN = (By.XPATH, "//button[contains(text(), 'Nationalise')]")
     MEMBER_CHBOX = (By.CSS_SELECTOR, '.family-member-jurisdiction__checkbox')
@@ -58,3 +59,16 @@ class YourIPLocators(object):
     EXISTING_ATTORNEY_PRICE_INPUT = By.CSS_SELECTOR, '.extra-button-panel__input'
     PEKAMA_PRICE = 'vm.number.amount'
     PEKAMA_PRICE_INPUT = By.CSS_SELECTOR, '.extra-button-panel__input'
+    TASK_MULTIPLIER = By.CSS_SELECTOR, '.task-header__multiplier'
+    MULTIPLIER_INPUT = 'vm.multiplier'
+    MW_MULTIPLIER_CHANGE_BTN = By.CSS_SELECTOR, '.button_color_darkblue'
+    FAMILY_HAMBURGER_MENU = By.CSS_SELECTOR, '.family-header .hamburger-menu__button_menu'
+    FAMILY_MENU_ITEM = By.CSS_SELECTOR, '.family-header .hamburger-menu-panel__item'
+    MEMBER_HAMBURGER_MENU = By.CSS_SELECTOR, '.family-member-status .hamburger-menu__button_menu'
+    MEMBER_MENU_ITEM = By.CSS_SELECTOR, '.family-member-status .hamburger-menu-panel__item'
+    CONFIRM_MODAL_YES_BTN = By.CSS_SELECTOR, '[ng-click="save()"]'
+    CONFIRM_MODAL_NO_BTN = By.CSS_SELECTOR, '[ng-click="close()"]'
+    TASK_TOGGLE_YES = By.CSS_SELECTOR, '[tooltip="Budget for this task"]'
+    TASK_TOGGLE_MAYBE = By.CSS_SELECTOR, '[tooltip="Tentatively budget for this task"]'
+    TASK_TOGGLE_NO = By.CSS_SELECTOR, '[tooltip="Discard this task"]'
+    TASK_DEADLINE = By.CSS_SELECTOR, '.task-header-options__date'

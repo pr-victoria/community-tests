@@ -21,37 +21,42 @@ class LoginTests(unittest.TestCase):
         else:
             self.driver.refresh()
 
-    @pytest.mark.run
-    def test_valid_login(self):
-        self.join_page.submit_login("test03@historyca.info", "login", "1234")
-        self.assertTrue(self.nav_page.get_yourip_icon().is_displayed(), "Element is not found")
+    # @pytest.mark.run
+    # def test_valid_login(self):
+    #     self.join_page.submit_login("test03@historyca.info", "login", "1234")
+    #     self.assertTrue(self.nav_page.get_yourip_icon().is_displayed(), "Element is not found")
+    #
+    # @pytest.mark.run
+    # def test_empty_email(self):
+    #     self.join_page.submit_login(type="login", password="1234")
+    #     self.assertTrue(len(self.join_page.get_error_msg("empty")) == 1, "Quantity is not 1")
+    #
+    # @pytest.mark.run
+    # def test_empty_password(self):
+    #     self.join_page.submit_login(email="test03@historyca.info", type="login")
+    #     self.assertTrue(len(self.join_page.get_error_msg("empty")) == 1, "Quantity is not 1")
+    #
+    # @pytest.mark.run
+    # def test_both_empty(self):
+    #     self.join_page.submit_login(type="login")
+    #     self.assertTrue(len(self.join_page.get_error_msg("empty")) == 2, "Quantity is not 2")
+    #
+    # @pytest.mark.run
+    # def test_invalid_email(self):
+    #     self.join_page.submit_login(type="login", email="1234")
+    #     self.assertTrue(len(self.join_page.get_error_msg("invalidEmail")) == 1, "Quantity is not 1")
+    #
+    # @pytest.mark.run
+    # def test_invalid_password(self):
+    #     self.join_page.submit_login(email="test03@historyca.info", type="login", password="1")
+    #     self.assertTrue(self.join_page.get_error_msg("invalidPas"), "Element is not found")
+    #
+    # @pytest.mark.run
+    # def test_invalid_password_size(self):
+    #     self.join_page.submit_login(email="test03@historyca.info", type="login", password="1" * 101)
+    #     self.assertTrue(len(self.join_page.get_error_msg("size")) == 1, "Quantity is not 1")
 
-    @pytest.mark.run
-    def test_empty_email(self):
-        self.join_page.submit_login(type="login", password="1234")
-        self.assertTrue(len(self.join_page.get_error_msg("empty")) == 1, "Quantity is not 1")
-
-    @pytest.mark.run
-    def test_empty_password(self):
-        self.join_page.submit_login(email="test03@historyca.info", type="login")
-        self.assertTrue(len(self.join_page.get_error_msg("empty")) == 1, "Quantity is not 1")
-
-    @pytest.mark.run
-    def test_both_empty(self):
-        self.join_page.submit_login(type="login")
-        self.assertTrue(len(self.join_page.get_error_msg("empty")) == 2, "Quantity is not 2")
-
-    @pytest.mark.run
-    def test_invalid_email(self):
-        self.join_page.submit_login(type="login", email="1234")
-        self.assertTrue(len(self.join_page.get_error_msg("invalidEmail")) == 1, "Quantity is not 1")
-
-    @pytest.mark.run
-    def test_invalid_password(self):
-        self.join_page.submit_login(email="test03@historyca.info", type="login", password="1")
-        self.assertTrue(self.join_page.get_error_msg("invalidPas"), "Element is not found")
-
-    @pytest.mark.run
-    def test_invalid_field_size(self):
-        self.join_page.submit_login(email="test03@historyca.info", type="login", password="1" * 101)
+    @pytest.mark.skip
+    def test_invalid_email_size(self):
+        self.join_page.submit_login(email="t"*91+"@gmail.com", type="login", password="")
         self.assertTrue(len(self.join_page.get_error_msg("size")) == 1, "Quantity is not 1")
