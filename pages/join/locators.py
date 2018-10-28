@@ -19,14 +19,13 @@ class SignUpFormLocators(object):
 
 class LoginFormLocators(object):
 
-    SIGN_LINK = (By.CSS_SELECTOR, '.button.button_size_s.button_color_blue')
     EMAIL = 'vm.email'
     PASSWORD = 'vm.password'
     SUBMIT = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.logIn(logInForm)"]')
     FIELDS_VALIDATION = (By.CSS_SELECTOR, '.field__error-item')
     INVALID_PSW_ERR = (By.CSS_SELECTOR, '.form-errors__error.ng-binding')
     EMPTY_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'This field may not be blank.') "
-                           "or contains(text(), 'This field is required.')]")
+                           "or contains(text(), 'is required.')]")
     INVALID_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'Enter a valid email address.')]")
     EXIST_EMAIL_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),"
                                  "'This email address is already in use.')]")

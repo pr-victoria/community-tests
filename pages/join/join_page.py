@@ -26,9 +26,6 @@ class JoinPage():
     def find_elements_by_model(self, selector):
         return self.driver.find_elements(*(By.CSS_SELECTOR, "[ng-model='%s']" % selector))
 
-    def get_sign_link(self):
-        return self.driver.find_element(*self.lf_locator.SIGN_LINK)
-
     def get_hubspot(self):
         return self.driver.find_element(*self.sf_locator.HUBSPOT)
 
@@ -72,9 +69,6 @@ class JoinPage():
         else:
             return False
 
-    def click_sign_link(self):
-        self.get_sign_link().click()
-
     def enter_email(self, email, type):
         if type == "login":
             self.get_login_email().clear()
@@ -106,12 +100,19 @@ class JoinPage():
         self.nav_page.click_signout()
 
     def submit_login(self, email="", type="", password=""):
-        time.sleep(1)
-        # self.scrollUp()
-        self.click_sign_link()
+        self.nav_page.click_sign_link()
         self.enter_email(email, type)
         self.enter_password(password, type)
         self.click_login()
+
+    def ensure_logged_in(self):
+        print('login ', len(self.nav_page.get_sign_link()))
+        if len(self.nav_page.get_sign_link()) > 0:
+            self.submit_login(email="test03@historyca.info", type="login", password="1234")
+
+    def ensure_logged_out(self):
+        if len(self.nav_page.get_me_icon()) > 0:
+            self.logout()
 
     # Restoration form
     def get_link_to_forgot_password_form(self):
@@ -136,7 +137,7 @@ class JoinPage():
         self.get_submit_btn().click()
 
     def open_forgot_password_form(self):
-        self.click_sign_link()
+        self.nav_page.click_sign_link()
         self.get_link_to_forgot_password_form().click()
 
     def close_forgot_password_form(self):
@@ -227,7 +228,7 @@ class JoinPage():
         self.get_signup_submit_btn().click()
 
     def submit_signup_form(self, firstname="", lastname="", company="", email="", type="", password=""):
-        self.click_sign_link()
+        self.nav_page.click_sign_link()
         self.enter_firstname(firstname)
         self.enter_lastname(lastname)
         self.enter_company(company)
@@ -255,7 +256,7 @@ class JoinPage():
         self.get_terms_link().click()
 
     def open_tou_window(self):
-        self.click_sign_link()
+        self.nav_page.click_sign_link()
         self.click_terms_link()
         time.sleep(3)
         self.driver.windows = self.driver.window_handles

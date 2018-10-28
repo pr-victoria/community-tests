@@ -21,14 +21,9 @@ class TestYourIP:
         self.join_page = JoinPage(self.driver)
         self.search_page = SearchPage(self.driver)
         self.yourip_page = YourIPPage(self.driver)
-        if self.nav_page.is_hubspot_displayed():
-            self.nav_page.click_close_hubspot_btn()
-        if not self.nav_page.is_logged_in():
-            self.join_page.submit_login(email="test03@historyca.info", type="login", password="1234")
-        # if self.nav_page.is_hubspot_displayed():
-        #     self.nav_page.click_close_hubspot_btn()
-        if self.nav_page.is_cc_displayed():
-            self.nav_page.click_got_it_on_cc()
+        # self.nav_page.hide_hubspot()
+        self.nav_page.hide_the_cookie()
+        self.join_page.ensure_logged_in()
         yield
         self.driver.refresh()
 
@@ -37,14 +32,14 @@ class TestYourIP:
         self.join_page.submit_login(email="mujiban@bit-degree.com", type="login", password="1")
         self.yourip_page.click_find_all_link()
         self.yourip_page.pass_the_tour()
-        self.assertEqual(len(self.yourip_page.get_active_step()),0, "The element is still displayed")
+        assert len(self.yourip_page.get_active_step()) == 0, "The element is still displayed"
         # self.assertTrue(self.yourip_page.isActiveStepClosed(), "Element is not closed %r" % self.yourip_page.isActiveStepClosed())
         # self.assertTrue("Saved" in (self.search_page.getSaveToMyIP().text))
 
     @pytest.mark.skip
     def test_family_creation(self):
         self.yourip_page.create_family("New Patent")
-        self.assertEqual(len(self.yourip_page.get_editable_title()), 1, "There's no editable title" )
+        assert len(self.yourip_page.get_editable_title()) == 1, "There's no editable title"
 
     @pytest.mark.skip
     def test_valid_family_title(self):
@@ -52,28 +47,28 @@ class TestYourIP:
         self.yourip_page.enter_family_title(title="Auto family title")
         self.yourip_page.click_save_title_btn()
         time.sleep(3)
-        self.assertEqual(len(self.yourip_page.get_edit_title_btns()), 0, "Buttons didn't disappear")
+        assert len(self.yourip_page.get_edit_title_btns()) == 0, "Buttons didn't disappear"
 
     @pytest.mark.skip
     def test_invalid_size_family_title(self):
         self.yourip_page.create_family("New Patent")
         self.yourip_page.enter_family_title(title="A"*1025)
         self.yourip_page.click_save_title_btn()
-        self.assertEqual(len(self.join_page.get_error_msg("size")), 1, "Error message is not displayed")
+        assert len(self.join_page.get_error_msg("size")) == 1, "Error message is not displayed"
 
     @pytest.mark.skip
     def test_max_size_family_title(self):
         self.yourip_page.create_family("New Patent")
         self.yourip_page.enter_family_title(title="A"*1024)
         self.yourip_page.click_save_title_btn()
-        self.assertEqual(len(self.yourip_page.get_edit_title_btns()), 0, "Buttons didn't disappear")
+        assert len(self.yourip_page.get_edit_title_btns()) == 0, "Buttons didn't disappear"
 
     @pytest.mark.skip
     def test_empty_family_title(self):
         self.yourip_page.create_family("New Patent")
         self.yourip_page.enter_family_title(title="")
         self.yourip_page.click_save_title_btn()
-        self.assertEqual(len(self.join_page.get_error_msg("empty")), 1, "Error message is not displayed")
+        assert len(self.join_page.get_error_msg("empty")) == 1, "Error message is not displayed"
 
     @pytest.mark.skip
     def test_member_creation(self):
@@ -84,7 +79,7 @@ class TestYourIP:
         self.yourip_page.save_jurisdiction()
         time.sleep(2)
         current_qty = len(self.yourip_page.get_all_family_members())
-        self.assertEqual(current_qty, members_qty + 1, "Quantity is not the same: %r" % current_qty)
+        assert current_qty == members_qty + 1, "Quantity is not the same"
 
     @pytest.mark.skip
     def test_EP_Validate(self):
@@ -96,8 +91,8 @@ class TestYourIP:
         self.yourip_page.click_validate_btn()
         self.yourip_page.save_jurisdiction()
         time.sleep(5)
-        self.assertTrue(self.yourip_page.is_member_in_family('European Patent Office'))
-        self.assertTrue(self.yourip_page.is_member_in_family('Validaion of EP'))
+        assert self.yourip_page.is_member_in_family('European Patent Office')
+        assert self.yourip_page.is_member_in_family('Validaion of EP')
 
     @pytest.mark.skip
     def test_PCT_Nationalise(self):
@@ -109,8 +104,8 @@ class TestYourIP:
         self.yourip_page.click_nationalise_btn()
         self.yourip_page.save_jurisdiction()
         time.sleep(5)
-        self.assertTrue(self.yourip_page.is_member_in_family('Patent Cooperation Treaty'))
-        self.assertTrue(self.yourip_page.is_member_in_family('National Phase'))
+        assert self.yourip_page.is_member_in_family('Patent Cooperation Treaty')
+        assert self.yourip_page.is_member_in_family('National Phase')
 
     @pytest.mark.skip
     def test_valid_task_creating(self):
@@ -157,7 +152,7 @@ class TestYourIP:
         time.sleep(3)
         title = self.yourip_page.get_editable_task_title()[0].text
         self.yourip_page.enter_task_title('T' * 1025)
-        self.assertEqual(len(self.join_page.get_error_msg("size")), 1, "Error message is not displayed")
+        assert len(self.join_page.get_error_msg("size")) == 1, "Error message is not displayed"
 
     @pytest.mark.skip
     def test_task_max_size_validation(self):
@@ -171,7 +166,7 @@ class TestYourIP:
         self.yourip_page.click_task_btn()
         time.sleep(3)
         self.yourip_page.enter_task_title('T' * 1024)
-        self.assertEqual(len(self.join_page.get_error_msg('size')),1)
+        assert len(self.join_page.get_error_msg('size')) == 1
 
     @pytest.mark.skip
     def test_valid_attorney_price(self):
@@ -280,6 +275,38 @@ class TestYourIP:
         assert self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_two().text) == current_budget_two
 
     @pytest.mark.skip
+    def test_task_toggle_yes(self):
+        self.yourip_page.create_family('New Patent')
+        self.yourip_page.click_save_title_btn()
+        self.yourip_page.add_new_jurisdiction('All countries')
+        self.yourip_page.save_jurisdiction()
+        time.sleep(3)
+        self.yourip_page.click_member_checkbox()
+        time.sleep(3)
+        self.yourip_page.click_task_btn()
+        time.sleep(3)
+        current_budget_one = self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_one().text)
+        self.yourip_page.change_pekama_price(400)
+        self.yourip_page.click_yes_toggle()
+        assert self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_one().text) == current_budget_one + 400
+
+    @pytest.mark.skip
+    def test_task_toggle_no(self):
+        self.yourip_page.create_family('New Patent')
+        self.yourip_page.click_save_title_btn()
+        self.yourip_page.add_new_jurisdiction('All countries')
+        self.yourip_page.save_jurisdiction()
+        time.sleep(3)
+        self.yourip_page.click_member_checkbox()
+        time.sleep(3)
+        self.yourip_page.click_task_btn()
+        time.sleep(3)
+        self.yourip_page.change_pekama_price(400)
+        current_budget_two = self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_two().text)
+        self.yourip_page.click_no_toggle()
+        assert self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_two().text) == current_budget_two - 400
+
+    @pytest.mark.skip
     def test_valid_multiplier(self):
         self.yourip_page.create_family('New Patent')
         self.yourip_page.click_save_title_btn()
@@ -353,8 +380,9 @@ class TestYourIP:
         time.sleep(1.5)
         print('cur num= ', len(self.yourip_page.get_all_family_members()))
         assert len(self.yourip_page.get_all_family_members()) == (curr_num - 1)
+
     #TODO: delete member with an active enquiry
-    #TODO: delete member with inactive enquiry
+    #TODO: delete member with an inactive enquiry
     #TODO: delete family with an active enquiry
 
     @pytest.mark.skip
@@ -395,9 +423,9 @@ class TestYourIP:
         self.yourip_page.click_member_menu_item('Show discarded')
         assert len(self.yourip_page.get_task_title()) == tasks_qty
 
-    @pytest.mark.run
-    def test_set_deadline_next(self):
-        self.yourip_page.create_family("New IP: Patent")
+    @pytest.mark.skip
+    def test_set_deadline_today(self):
+        self.yourip_page.create_family("New Patent")
         self.yourip_page.click_save_title_btn()
         self.yourip_page.add_new_jurisdiction('All countries')
         self.yourip_page.save_jurisdiction()
@@ -408,6 +436,42 @@ class TestYourIP:
         time.sleep(2)
         self.driver.find_element_by_tag_name('body').send_keys(Keys.ENTER)
         self.yourip_page.click_task_deadline()
+        date = self.yourip_page.get_deadline_today().text
+        print(self.yourip_page.get_deadline_today())
+        self.yourip_page.click_deadline_today()
+        time.sleep(3)
+        assert date in self.yourip_page.get_task_deadline().text
+
+    @pytest.mark.skip
+    def test_set_deadline_tomorrow(self):
+        self.yourip_page.create_family("New Patent")
+        self.yourip_page.click_save_title_btn()
+        self.yourip_page.add_new_jurisdiction('All countries')
+        self.yourip_page.save_jurisdiction()
         time.sleep(2)
-        self.driver.find_element(By.XPATH, ".//td[.='16']").click()
-        time.sleep(5)
+        self.yourip_page.click_member_checkbox()
+        time.sleep(1)
+        self.yourip_page.click_task_btn()
+        time.sleep(2)
+        self.driver.find_element_by_tag_name('body').send_keys(Keys.ENTER)
+        self.yourip_page.click_task_deadline()
+        date = self.yourip_page.get_custom_date(1).text
+        self.yourip_page.click_custom_date(1)
+        assert date in self.yourip_page.get_task_deadline().text
+
+    @pytest.mark.run
+    def test_set_deadline_yesterday(self):
+        self.yourip_page.create_family("New Patent")
+        self.yourip_page.click_save_title_btn()
+        self.yourip_page.add_new_jurisdiction('All countries')
+        self.yourip_page.save_jurisdiction()
+        time.sleep(2)
+        self.yourip_page.click_member_checkbox()
+        time.sleep(1)
+        self.yourip_page.click_task_btn()
+        time.sleep(2)
+        self.driver.find_element_by_tag_name('body').send_keys(Keys.ENTER)
+        self.yourip_page.click_task_deadline()
+        current_qty = len(self.yourip_page.get_task_title())
+        self.yourip_page.click_custom_date(-1)
+        assert len(self.yourip_page.get_task_title()) == current_qty - 1

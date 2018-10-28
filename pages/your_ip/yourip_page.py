@@ -97,11 +97,40 @@ class YourIPPage():
     def click_task_deadline(self):
         self.get_task_deadline().click()
 
+    def get_deadline_today(self):
+        return self.driver.find_element(*self.yourip_locator.DEADLINE_PICKER_TODAY)
+
+    def get_custom_date(self, days_to_add):
+        today = int(self.get_deadline_today().text)
+        needed_date = today + days_to_add
+        return self.driver.find_element(By.XPATH, ".//td[.='%i']" % needed_date)
+
+    def click_custom_date(self, days_to_add):
+        self.get_custom_date(days_to_add).click()
+
+    def get_discuss_btn(self):
+        return self.driver.find_element(*self.yourip_locator.DISCUSS_BTN)
+
+    def click_discuss_btn(self):
+        self.get_discuss_btn().click()
+
+    def click_deadline_today(self):
+        self.get_deadline_today().click()
+
+    def click_deadline_tomorrow(self):
+        self.get_deadline_today().click()
+
+    def click_deadline_5days(self):
+        self.get_deadline_today().click()
+
     def get_fetch_item(self):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.FETCH))
 
     def get_new_enquiry_btn(self):
-        return self.driver.find_element(*self.yourip_locator.NEW_ENQUIRY_BTN)
+        return self.wait.until(EC.element_to_be_clickable(self.yourip_locator.NEW_ENQUIRY_BTN))
+
+    def click_new_enquiry_btn(self):
+        self.get_new_enquiry_btn().click()
 
     def get_burger_menu_btn(self):
         return self.driver.find_element(*self.yourip_locator.HAMB_MENU_BTN)
@@ -146,18 +175,19 @@ class YourIPPage():
                 item.click()
                 break
 
-    def is_member_in_family(self, member_name):
+    def is_member_in_family(self, *member_names):
         result = None
         members = self.get_members_from_first_family()
         for member in members:
-            if member_name in member.text:
-                print(member_name + " = " + member.text)
-                result = True
-                break
-            else:
-                print(member_name + " != " + member.text)
-                result = False
-                continue
+            for member_name in member_names:
+                if member_name in member.text:
+                    print(member_name + " = " + member.text)
+                    result = True
+                    break
+                else:
+                    print(member_name + " != " + member.text)
+                    result = False
+                    continue
         return result
 
     def get_save_jurisdiction(self):

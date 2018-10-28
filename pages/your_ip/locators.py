@@ -6,10 +6,10 @@ class YourIPLocators(object):
     NEWIP_LIST = (By.CSS_SELECTOR, '.hamburger-menu-panel.ng-scope')
     NEWIP_ITEM = (By.XPATH, "//a[@class='ng-binding']")
     FETCH = (By.ID, 'fetchIpLink')
-    NEW_ENQUIRY_BTN = (By.XPATH, '[ng-click="vm.newIp()"]')
+    NEW_ENQUIRY_BTN = (By.CSS_SELECTOR, "[ng-click='vm\.newIp\(\)']")
     HAMB_MENU_BTN = (By.CSS_SELECTOR, '.icon.icon-menu')
     HAMB_MENU_REPORT = (By.XPATH, '[ng-click="vm.downloadExportedFile()"]')
-    #Filters
+    # Filters
     IP_TYPE_SELECT = 'vm.matterType'
     JURISDICTION_SELECT = 'vm.defining'
     STATUS_SELECT = 'vm.status'
@@ -72,3 +72,7 @@ class YourIPLocators(object):
     TASK_TOGGLE_MAYBE = By.CSS_SELECTOR, '[tooltip="Tentatively budget for this task"]'
     TASK_TOGGLE_NO = By.CSS_SELECTOR, '[tooltip="Discard this task"]'
     TASK_DEADLINE = By.CSS_SELECTOR, '.task-header-options__date'
+    DEADLINE_PICKER_TODAY = By.XPATH, ".//td[@class='ng-binding ng-scope today']"
+    DISCUSS_BTN = By.CSS_SELECTOR, ".task-header__get-quotations"
+
+

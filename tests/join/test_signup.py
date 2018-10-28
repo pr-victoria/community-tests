@@ -6,22 +6,16 @@ from pages.join.locators import RegexStrings
 
 
 @pytest.mark.usefixtures('oneTimeSetUp', 'setUp')
-class SignUpTests(unittest.TestCase):
+class TestSignUp(unittest.TestCase):
 
     @pytest.fixture(autouse=True)
     def classSetup(self):
         self.join_page = JoinPage(self.driver)
         self.nav_page = NavigationOnPage(self.driver)
         self.regex_locator = RegexStrings
-        if self.nav_page.is_cc_displayed():
-            self.nav.click_got_it_on_cc()
+        self.nav_page.hide_the_cookie()
         yield
-        mainHandle = self.driver.window_handles[0]
-        for handle in self.driver.window_handles:
-            if (handle != mainHandle):
-                self.driver.switch_to.window(handle)
-                self.driver.close()
-        self.driver.switch_to.window(mainHandle)
+        self.nav_page.windows_handler()
         self.join_page.driver.refresh()
 
     @pytest.mark.run
@@ -98,7 +92,7 @@ class SignUpTests(unittest.TestCase):
 
     @pytest.mark.last
     def test_button_disabled(self):
-        self.join_page.click_sign_link()
+        self.nav_page.click_sign_link()
         self.assertFalse(self.join_page.validate_btn_state(), "SignUp button state is wrong")
 
     @pytest.mark.run

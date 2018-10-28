@@ -41,3 +41,4 @@ class EmailChecking():
             mailbox.close()
             mailbox.logout()
 
+    # TODO: Improve mail cleaning
