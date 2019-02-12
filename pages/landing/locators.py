@@ -1,25 +1,20 @@
 from selenium.webdriver.common.by import By
 
 
-class JedBotLocators(object):
+class LandingLocators(object):
 
-    IP_PEKAMA_LINK = (By.CSS_SELECTOR, '.chat-lp-search__contacts')
-    CHAT_ITEM_1 = (By.XPATH, "//p[contains(text(), 'I can show you how Pekama works but first I need t')]")
-    CHAT_ITEM_2 = (By.XPATH, "//p[contains(text(),'Which company would you like to use?')]")
-    CHAT_ITEM_3 = (By.XPATH, "//p[contains(text(),'Use the search box')]")
-    CHAT_ITEM_4 = (By.XPATH, "//div[@class='family ng-scope']")
-    CHAT_ITEM_5 = (By.XPATH, "//p[contains(text(), 'The first approaching national filing deadline')]")
-    CHAT_ITEM_6 = (By.XPATH, "//p[contains(text(),'I think I found an EP validation')]")
-    CHAT_ITEM_7 = (By.XPATH, "//p[contains(text(),'Here is how it is done:')]")
-    CHAT_ITEM_8 = (By.XPATH, "//p[contains(text(),'If you expect more results')]")
-    CHAT_ITEM_9 = (By.XPATH, "//p[contains(text(),'I’m just looking at public records')]")
-    CHAT_ITEM_10 = (By.XPATH, "//p[contains(text(),'If this company has IP already')]")
-    CHAT_ITEM_11 = (By.XPATH, "//p[contains(text(),'What's your full')]")
-    BTN_IPO = (By.XPATH, "//button[contains(text(),'I'm an IP Owner')]")
-    BTN_UBER = (By.XPATH, "//button[contains(text(),'I work for an IP law firm')]")
-    BTN_OWN = (By.XPATH, "//button[contains(text(),'Uber')]")
-    BTN_IPL = (By.XPATH, "//button[contains(text(),'My own company')]")
-    BTN_SHOW_UBER = (By.XPATH, "//button[contains(text(),'Ok, show me Uber's IP')]")
-    SHOW_ADD_LINK = (By.XPATH, "//a[@class='ng-binding']")
-    BTN_OK_FIND_MY_IP = (By.XPATH, "//button[contains(text(),'Ok, let's find my IP')]")
-    BTN_NO_IP = (By.XPATH, "//button[contains(text(),'I don't have any IP yet')]")
+    SEARCHBOX = By.ID, 'searchbox'
+    SEARCHBTN = By.CSS_SELECTOR, 'button[cmnt-spinner-action]'
+    AUTOCOMPLETE_ITEMS = By.CSS_SELECTOR, '#ac-applicants li'
+    AUTOCOMPLETE = By.ID, 'ac-applicants'
+    SEARCH_HEADER = By.ID, 'searchHeader'
+    NOT_FOUND_EMAIL = By.NAME, 'email'
+    NOT_FOUND_FIND_MY_IP_BTN = By.CSS_SELECTOR, '[name=emailForm] button'
+    REQUEST_FULL_IP_BTN = By.CSS_SELECTOR, '[ng-click="vm.requestFullReport()"]'
+    FIRST_NAME = By.CSS_SELECTOR, '.modal [name=first_name]'
+    LAST_NAME = By.CSS_SELECTOR, '.modal [name=last_name]'
+    COMPANY = By.CSS_SELECTOR, '.modal [name=company_name]'
+    EMAIL = By.CSS_SELECTOR, '.modal [name=email]'
+    OK_BTN = By.CSS_SELECTOR, '.modal [ng-click="vm.requestReport()"]'
+    CONFIRM_OK_BTN = By.CSS_SELECTOR, '.modal [ng-click="ok()"]'
+    CANCEL = By.CSS_SELECTOR, '.modal [ng-click="$dismiss()"]'

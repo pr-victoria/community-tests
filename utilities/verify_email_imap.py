@@ -25,7 +25,7 @@ class EmailChecking():
             print(len(id_list))
             if len(id_list) == 0:
                 self.get_url_from_email_imap(username, regex_url)
-                print("Called again")
+                print("There's no any email in your mailbox. Function recalled")
             for num in data[0].split():
                 typ, data = mailbox.fetch(num, '(RFC822)')
                 msg = email.message_from_bytes(data[0][1])

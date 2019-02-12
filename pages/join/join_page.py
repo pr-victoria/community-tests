@@ -1,18 +1,19 @@
 import time
 
-from selenium.common.exceptions import NoSuchElementException
-
-from pages.join.locators import *
-from pages.navigation_on_page import NavigationOnPage
-from pages.join.emailVerifyImap import EmailChecking
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
-class JoinPage():
+from pages.basepage import BasePage
+from pages.join.locators import *
+from pages.navigation_on_page import NavigationOnPage
+from utilities.verify_email_imap import EmailChecking
+
+
+class JoinPage(BasePage):
 
     def __init__(self, driver):
-        self.driver = driver
+        BasePage.__init__(self, driver)
         self.nav_page = NavigationOnPage(self.driver)
         self.email_check = EmailChecking()
         self.sf_locator = SignUpFormLocators
@@ -20,18 +21,9 @@ class JoinPage():
         self.rf_locator = RestoreFormLocators
         self.npf_locator = NewPasswordFormLocators
 
-    def find_element_by_model(self, selector):
-        return self.driver.find_element(By.CSS_SELECTOR, "[ng-model='%s']" % selector)
-
-    def find_elements_by_model(self, selector):
-        return self.driver.find_elements(*(By.CSS_SELECTOR, "[ng-model='%s']" % selector))
-
-    def get_hubspot(self):
-        return self.driver.find_element(*self.sf_locator.HUBSPOT)
-
     # Login section
     def get_login_email(self):
-        return self.find_element_by_model(self.lf_locator.EMAIL)
+        return self.wait_for_element_visibility_by_model(self.lf_locator.EMAIL)
 
     def get_login_password(self):
         return self.find_element_by_model(self.lf_locator.PASSWORD)
@@ -39,58 +31,25 @@ class JoinPage():
     def get_login_btn(self):
         return self.driver.find_element(*self.lf_locator.SUBMIT)
 
-    # Errors
-    def get_empty_field_errors(self):
-        return self.driver.find_elements(*self.lf_locator.EMPTY_ERR)
+    def enter_login_email(self, email):
+        self.get_login_email().clear()
+        self.get_login_email().send_keys(email)
 
-    def get_invalid_email_errors(self):
-        return self.driver.find_elements(*self.lf_locator.INVALID_ERR)
+    def enter_signup_email(self, email):
+        self.get_signup_email().clear()
+        self.get_signup_email().send_keys(email)
 
-    def get_exist_email_error(self):
-        return self.driver.find_element(*self.lf_locator.EXIST_EMAIL_ERR)
+    def enter_reset_email(self, email):
+        self.get_reset_email().clear()
+        self.get_reset_email().send_keys(email)
 
-    def get_invalid_size_errors(self):
-        return self.driver.find_elements(*self.lf_locator.SIZE_ERR)
+    def enter_login_password(self, password):
+        self.get_login_password().clear()
+        self.get_login_password().send_keys(password)
 
-    def get_invalid_password_error(self):
-        return self.driver.find_element(*self.lf_locator.INVALID_PSW_ERR)
-
-    def get_error_msg(self, error):
-        if error == "empty":
-            return self.get_empty_field_errors()
-        if error == "invalidEmail":
-            return self.get_invalid_email_errors()
-        if error == "invalidPas":
-            return self.get_invalid_password_error()
-        if error == "existEmail":
-            return self.get_exist_email_error()
-        if error == "size":
-            return self.get_invalid_size_errors()
-        else:
-            return False
-
-    def enter_email(self, email, type):
-        if type == "login":
-            self.get_login_email().clear()
-            self.get_login_email().send_keys(email)
-        elif type == "signup":
-            self.get_signup_email().clear()
-            self.get_signup_email().send_keys(email)
-        elif type == "reset":
-            self.get_reset_email().clear()
-            self.get_reset_email().send_keys(email)
-        else:
-            return False
-
-    def enter_password(self, password, type):
-        if type == "login":
-            self.get_login_password().clear()
-            self.get_login_password().send_keys(password)
-        elif type == "signup":
-            self.get_signup_password().clear()
-            self.get_signup_password().send_keys(password)
-        else:
-            return False
+    def enter_signup_password(self, password):
+        self.get_signup_password().clear()
+        self.get_signup_password().send_keys(password)
 
     def click_login(self):
         self.get_login_btn().click()
@@ -99,19 +58,19 @@ class JoinPage():
         self.nav_page.navigate_to_me()
         self.nav_page.click_signout()
 
-    def submit_login(self, email="", type="", password=""):
-        self.nav_page.click_sign_link()
-        self.enter_email(email, type)
-        self.enter_password(password, type)
+    def submit_login_form(self, email="", password=""):
+        self.nav_page.click_signin_btn()
+        self.enter_login_email(email)
+        self.enter_login_password(password)
         self.click_login()
 
     def ensure_logged_in(self):
-        print('login ', len(self.nav_page.get_sign_link()))
-        if len(self.nav_page.get_sign_link()) > 0:
-            self.submit_login(email="test03@historyca.info", type="login", password="1234")
+        print('login ', len(self.nav_page.get_signin_btn()))
+        if len(self.nav_page.get_signin_btn()) > 0:
+            self.submit_login_form(email="test03@historyca.info", password="1234")
 
     def ensure_logged_out(self):
-        if len(self.nav_page.get_me_icon()) > 0:
+        if len(self.nav_page.get_me_icon()) == 1:
             self.logout()
 
     # Restoration form
@@ -128,24 +87,27 @@ class JoinPage():
         return self.driver.find_element(*self.rf_locator.SUBMIT)
 
     def get_email_is_sent_success_msg(self):
-        return self.driver.find_element(*self.rf_locator.SUCCESS_MSG)
+        return self.wait.until(EC.visibility_of_all_elements_located(self.rf_locator.SUCCESS_MSG))
 
     def get_passwords_dont_match_error(self):
-        return self.driver.find_element(*self.npf_locator.PASSWORD_MATCH_ERR)
+        try:
+            return self.wait.until(EC.visibility_of_all_elements_located(self.npf_locator.PASSWORD_MATCH_ERR))
+        except TimeoutException:
+            return []
 
     def click_submit_btn(self):
         self.get_submit_btn().click()
 
     def open_forgot_password_form(self):
-        self.nav_page.click_sign_link()
+        self.nav_page.click_signin_btn()
         self.get_link_to_forgot_password_form().click()
 
     def close_forgot_password_form(self):
         self.get_back_btn().click()
 
-    def submit_forgot_password_form(self, email="", type=""):
+    def submit_forgot_password_form(self, email=""):
         self.open_forgot_password_form()
-        self.enter_email(email, type)
+        self.enter_reset_email(email)
         self.click_submit_btn()
 
     # New password setting form
@@ -165,6 +127,7 @@ class JoinPage():
     def follow_the_link(self, username, regex_url):
         time.sleep(5)
         self.driver.find_element_by_tag_name('body').send_keys(Keys.CONTROL + 't')
+        time.sleep(3)
         # WebDriverWait(self.driver, 10).until('https' in self.getLinkFromTheEmail(regex_url))
         self.driver.get(self.get_link_from_the_email(username, regex_url))
         # time.sleep(3)
@@ -227,24 +190,24 @@ class JoinPage():
     def click_submit(self):
         self.get_signup_submit_btn().click()
 
-    def submit_signup_form(self, firstname="", lastname="", company="", email="", type="", password=""):
-        self.nav_page.click_sign_link()
+    def submit_signup_form(self, firstname="", lastname="", company="", email="", password=""):
+        self.nav_page.click_signin_btn()
         self.enter_firstname(firstname)
         self.enter_lastname(lastname)
         self.enter_company(company)
-        self.enter_email(email, type)
-        self.enter_password(password, type)
+        self.enter_signup_email(email)
+        self.enter_signup_password(password)
         self.click_agree()
         self.click_submit()
 
-    def validate_btn_state(self):
-        if not self.get_terms_chbox().is_selected():
-            return self.get_signup_submit_btn().is_enabled()
+    def is_join_btn_disabled(self):
+        if not self.get_signup_submit_btn().is_enabled():
+            return True
         else:
             return False
 
     def get_signup_success_msg(self):
-        return self.driver.find_element(*self.sf_locator.SUCCESS_MSG)
+        return self.wait.until(EC.visibility_of_all_elements_located(self.sf_locator.SUCCESS_MSG))
 
     def get_terms_link(self):
         return self.driver.find_element(*self.sf_locator.TERMS_LINK)
@@ -256,10 +219,8 @@ class JoinPage():
         self.get_terms_link().click()
 
     def open_tou_window(self):
-        self.nav_page.click_sign_link()
+        self.nav_page.click_signin_btn()
         self.click_terms_link()
         time.sleep(3)
         self.driver.windows = self.driver.window_handles
         self.driver.switch_to_window(self.driver.windows[1])
-
-

@@ -1,4 +1,5 @@
 import pytest
+import time
 
 from pages.join.join_page import JoinPage
 from pages.wizard.locators import WizardLocators
@@ -13,7 +14,7 @@ from pages.search_page import SearchPage
 class TestWizard:
 
     @pytest.fixture(autouse=True)
-    def classSetup(self):
+    def class_setup(self):
         self.yourip_locator = YourIPLocators
         self.wizard_locator = WizardLocators
         self.nav_page = NavigationOnPage(self.driver)
@@ -34,11 +35,12 @@ class TestWizard:
     def test_wizard_member_create(self):
         self.yourip_page.click_new_enquiry_btn()
         self.wizard_page.select_ip_type('Patent')
-        self.wizard_page.enter_family_name('Test family')
+        family_name = self.join_page.get_random_name(10)
+        self.wizard_page.enter_family_name(family_name)
         self.wizard_page.select_jurisdiction('All countries')
         self.wizard_page.click_skip_task()
         self.yourip_page.get_task_multiplier()
-        assert "Test family" in self.yourip_page.get_families()[0].text
+        assert family_name in self.yourip_page.get_families()[0].text
 
     @pytest.mark.run
     def test_wizard_several_members_create(self):
@@ -50,14 +52,12 @@ class TestWizard:
         self.yourip_page.get_task_multiplier()
         assert self.yourip_page.is_member_in_family('All countries','Algeria','Belarus')
 
-
     @pytest.mark.run
     def test_invalid_family_title_empty(self):
         self.yourip_page.click_new_enquiry_btn()
         self.wizard_page.enter_family_name('123')
         self.wizard_page.get_family_name().clear()
         assert len(self.wizard_page.get_empty_famname_error()) == 1, "Error message is not displayed"
-
 
     @pytest.mark.run
     def test_wizard_family_with_task_create(self):
@@ -89,12 +89,12 @@ class TestWizard:
         self.wizard_page.select_task_title('Foreign Associate')
         self.wizard_page.click_add_experts_btn()
         self.wizard_page.ensure_associates_expanded()
-        self.wizard_page.add_new_associate('Practice','12se3t5hes3t2@test1234.com','First','Last')
+        self.wizard_page.add_new_associate('Practice', self.join_page.generate_random_email(20),'First','Last')
         self.wizard_page.get_add_associate()
         self.wizard_page.click_associate_chbx()
         self.wizard_page.click_add_to_enquiry_btn()
         self.wizard_page.click_send_case()
-        assert self.wizard_page.is_intro_displayed() == True
+        assert self.wizard_page.is_message_displayed('intro')
 
     @pytest.mark.run
     def test_enquiry_create_with_expert(self):
@@ -107,4 +107,4 @@ class TestWizard:
         self.wizard_page.click_expert_chbx()
         self.wizard_page.click_add_to_enquiry_btn()
         self.wizard_page.click_send_case()
-        assert self.wizard_page.is_intro_displayed() == True
+        assert self.wizard_page.is_message_displayed('intro')

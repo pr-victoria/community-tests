@@ -1,7 +1,6 @@
-from selenium import webdriver
 import time
 
-from selenium.common.exceptions import NoSuchElementException
+from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
@@ -11,7 +10,7 @@ from selenium.webdriver.support.ui import WebDriverWait
 class NavigationOnPage():
     def __init__(self, driver):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 15)
+        self.wait = WebDriverWait(driver, 5)
 
     # Locators
     COOKIE = (By.CSS_SELECTOR, ".cc_btn.cc_btn_accept_all")
@@ -20,7 +19,7 @@ class NavigationOnPage():
     PEKAMA_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-logo")
     ABOUT_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-about")
     BLOG_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-blog")
-    SIGN_LINK = (By.CSS_SELECTOR, ".header-nav__item [href]")
+    SIGNIN_BTN = (By.CSS_SELECTOR, ".header-nav__item [href]")
     # Navigation elements for logged in user
     YOURIP_TAB = (By.CSS_SELECTOR, ".icon-light")
     EXPERTS_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-experts")
@@ -31,8 +30,12 @@ class NavigationOnPage():
     # Navigation element if a supplier
     GROW_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-grow")
 
-    def get_sign_link(self):
-        return self.driver.find_elements(*self.SIGN_LINK)
+    def get_signin_btn(self):
+        self.driver.execute_script("window.scrollTo(0, 0);")
+        try:
+            return self.wait.until(EC.visibility_of_all_elements_located(self.SIGNIN_BTN))
+        except TimeoutException:
+            return []
 
     def get_pekama_icon(self):
         return self.driver.find_element(self.PEKAMA_TAB)
@@ -44,22 +47,28 @@ class NavigationOnPage():
         return self.driver.find_element(self.BLOG_TAB)
 
     def get_experts_icon(self):
-        return self.driver.find_element(self.EXPERTS_TAB)
+        return self.wait.until(EC.element_to_be_clickable(self.EXPERTS_TAB))
 
     def get_profile_icon(self):
-        return self.driver.find_element(self.PROFILE_TAB)
+        return self.wait.until(EC.element_to_be_clickable(self.PROFILE_TAB))
 
     def get_me_icon(self):
-        return self.driver.find_elements(*self.ME_TAB)
+        try:
+            return self.wait.until(EC.visibility_of_all_elements_located(self.ME_TAB))
+        except TimeoutException:
+            return []
+
+    def get_me_icon_clickable(self):
+        return self.wait.until(EC.element_to_be_clickable(self.ME_TAB))
 
     def get_signout_btn(self):
-        return self.driver.find_element(*self.SIGN_OUT_BTN)
+        return self.wait.until(EC.element_to_be_clickable(self.SIGN_OUT_BTN))
 
     def get_grow_icon(self):
         return self.driver.find_element(self.GROW_TAB)
 
     def get_yourip_icon(self):
-        return self.driver.find_element(*self.YOURIP_TAB)
+        return self.wait.until(EC.visibility_of_all_elements_located(self.YOURIP_TAB))
 
     def get_cookie_consent(self):
         time.sleep(1)
@@ -69,7 +78,8 @@ class NavigationOnPage():
         return self.driver.find_element(*self.HEADER_BACK_BTN)
 
     def click_header_back_btn(self):
-        return self.get_header_back_btn().click()
+        self.get_header_back_btn().click()
+        time.sleep(2)
 
     def click_got_it_on_cc(self):
         self.get_cookie_consent()[0].click()
@@ -78,9 +88,9 @@ class NavigationOnPage():
         if len(self.get_cookie_consent()) > 0:
             self.click_got_it_on_cc()
 
-    def click_sign_link(self):
+    def click_signin_btn(self):
         self.driver.execute_script("window.scrollTo(0, 0);")
-        self.get_sign_link()[0].click()
+        self.get_signin_btn()[0].click()
 
     def get_hubspot_close_btn(self):
         return self.driver.find_elements(*self.CLOSE_HUBSPOT_BTN)
@@ -110,7 +120,10 @@ class NavigationOnPage():
         self.get_profile_icon().click()
 
     def navigate_to_me(self):
-        self.get_me_icon()[0].click()
+        self.get_me_icon_clickable().click()
+
+    def navigate_to_your_ip(self):
+        self.get_yourip_icon()[0].click()
 
     def click_signout(self):
         self.get_signout_btn().click()

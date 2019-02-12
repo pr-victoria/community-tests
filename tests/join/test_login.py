@@ -1,6 +1,6 @@
 import pytest
 
-# from pages.base_page import BasePage
+
 from pages.join.join_page import JoinPage
 from pages.navigation_on_page import NavigationOnPage
 
@@ -8,8 +8,18 @@ from pages.navigation_on_page import NavigationOnPage
 @pytest.mark.usefixtures('oneTimeSetUp', 'setUp')
 class TestLogin:
 
+    empty_testdata = [
+        ("", "", 2),
+        ("", 1234, 1),
+        ("test03@historyca.info", "", 1),
+    ]
+    invalid_size_testdata = [
+        ("test03@historyca.info", "1"*101, 1),
+        ("t"*91+"@gmail.com", "123", 1),
+    ]
+
     @pytest.fixture(autouse=True)
-    def classSetup(self):
+    def class_setup(self):
         self.nav_page = NavigationOnPage(self.driver)
         self.join_page = JoinPage(self.driver)
         # self.nav_page.hide_hubspot()
@@ -20,40 +30,26 @@ class TestLogin:
 
     @pytest.mark.run
     def test_valid_login(self):
-        self.join_page.submit_login("test03@historyca.info", "login", "1234")
-        assert self.nav_page.get_yourip_icon().is_displayed(), "Element is not found"
+        self.join_page.submit_login_form("test03@historyca.info", "1234")
+        assert len(self.nav_page.get_yourip_icon()) == 1, "Element is not found"
 
-    @pytest.mark.run
-    def test_empty_email(self):
-        self.join_page.submit_login(type="login", password="1234")
-        assert len(self.join_page.get_error_msg("empty")) == 1, "Quantity is not 1"
-
-    @pytest.mark.run
-    def test_empty_password(self):
-        self.join_page.submit_login(email="test03@historyca.info", type="login")
-        assert len(self.join_page.get_error_msg("empty")) == 1, "Quantity is not 1"
-
-    @pytest.mark.run
-    def test_both_empty(self):
-        self.join_page.submit_login(type="login")
-        assert len(self.join_page.get_error_msg("empty")) == 2, "Quantity is not 2"
+    @pytest.mark.parametrize("email,password,expected_num", empty_testdata)
+    def test_empty_fields_validation(self, email, password, expected_num):
+        self.join_page.submit_login_form(email=email, password=password)
+        assert len(self.join_page.get_error_msg("empty")) == expected_num, "Wrong quantity of error messages"
 
     @pytest.mark.run
     def test_invalid_email(self):
-        self.join_page.submit_login(type="login", email="1234")
+        self.join_page.submit_login_form(email="1234")
         assert len(self.join_page.get_error_msg("invalidEmail")) == 1, "Quantity is not 1"
 
     @pytest.mark.run
     def test_invalid_password(self):
-        self.join_page.submit_login(email="test03@historyca.info", type="login", password="1")
-        assert self.join_page.get_error_msg("invalidPas"), "Element is not found"
+        self.join_page.submit_login_form(email="test03@historyca.info", password="1")
+        assert len(self.join_page.get_error_msg("invalidPas")) == 1, "Element is not found"
 
-    @pytest.mark.run
-    def test_invalid_password_size(self):
-        self.join_page.submit_login(email="test03@historyca.info", type="login", password="1" * 101)
-        assert len(self.join_page.get_error_msg("size")) == 1, "Quantity is not 1"
-
-    @pytest.mark.run
-    def test_invalid_email_size(self):
-        self.join_page.submit_login(email="t"*91+"@gmail.com", type="login", password="")
-        assert len(self.join_page.get_error_msg("size")) == 1, "Quantity is not 1"
+    # BUG
+    @pytest.mark.parametrize("email,password,expected_num", invalid_size_testdata)
+    def test_invalid_size_validation(self, email, password, expected_num):
+        self.join_page.submit_login_form(email=email, password=password)
+        assert len(self.join_page.get_error_msg("size")) == expected_num, "Quantity is not 1"

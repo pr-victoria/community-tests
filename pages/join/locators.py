@@ -10,7 +10,7 @@ class SignUpFormLocators(object):
     PASSWORD = 'vm.newPassword'
     TERMS_LINK = (By.PARTIAL_LINK_TEXT, 'Terms of')
     TERMS_CHBOX = (By.CSS_SELECTOR, '.login-checkbox .checkbox__icon')
-    TERMS_URL = 'https://qweeco:qw33coStudi0@communitystaging.pekama.com/about/terms/'
+    TERMS_URL = 'https://communitystaging.pekama.com/about/terms/'
     TERMS_BLOCK = (By.CSS_SELECTOR, '.terms-panel')
     SUBMIT_BTN = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.signUp(signUpForm)"]')
     SUCCESS_MSG = (By.CSS_SELECTOR, '.login__result.ng-scope')
@@ -23,9 +23,10 @@ class LoginFormLocators(object):
     PASSWORD = 'vm.password'
     SUBMIT = (By.CSS_SELECTOR, '[cmnt-spinner-action="vm.logIn(logInForm)"]')
     FIELDS_VALIDATION = (By.CSS_SELECTOR, '.field__error-item')
+    WRONG_PWD_ERR = By.XPATH, "//div[@class='field__error-item'][contains(text(),'Wrong password')]"
     INVALID_PSW_ERR = (By.CSS_SELECTOR, '.form-errors__error.ng-binding')
     EMPTY_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'This field may not be blank.') "
-                           "or contains(text(), 'is required.')]")
+                           "or contains(text(), 'is required') or contains(text(), 'can not be blank')]")
     INVALID_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),'Enter a valid email address.')]")
     EXIST_EMAIL_ERR = (By.XPATH, "//div[@class='field__error-item'][contains(text(),"
                                  "'This email address is already in use.')]")
