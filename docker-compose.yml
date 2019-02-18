@@ -1,0 +1,39 @@
+version: '3.2'
+
+services:
+  tests:
+    build: .
+    volumes:
+      - .:/tests
+    depends_on:
+      - selenium-hub
+      - chrome
+      - firefox
+  selenium-hub:
+    image: selenium/hub
+    container_name: selenium-hub
+    ports:
+      - "4444:4444"
+    #healthcheck:
+    #  test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+    #  interval: 15s
+    #  timeout: 30s
+    #  retries: 5
+  chrome:
+    image: selenium/node-chrome
+    volumes:
+      - /dev/shm:/dev/shm
+    depends_on:
+      - selenium-hub
+    environment:
+      - HUB_HOST=selenium-hub
+      - HUB_PORT=4444
+  firefox:
+    image: selenium/node-firefox
+    volumes:
+      - /dev/shm:/dev/shm
+    depends_on:
+      - selenium-hub
+    environment:
+      - HUB_HOST=selenium-hub
+      - HUB_PORT=4444

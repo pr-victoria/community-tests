@@ -12,8 +12,9 @@ def setUp():
 
 
 @pytest.yield_fixture(scope="class")
-def oneTimeSetUp(request, osType, browser, baseURL):
+def oneTimeSetUp(request, browser, baseURL):
     print("\nRunning one time setUp")
+    print("\nRunning tests on Grid")
 
     if baseURL == 'live':
         _baseURL = "https://community.pekama.com/"
@@ -22,29 +23,14 @@ def oneTimeSetUp(request, osType, browser, baseURL):
         _baseURL = "https://communitystaging.pekama.com/"
         print("\nRunning tests on staging")
 
-    if osType == 'win':
-        chromedriver_path = './/chromedriver.exe'
-        geckodriver_path = './/geckodriver.exe'
-
-    else:
-        chromedriver_path = './/chromedriver'
-        geckodriver_path = './/geckodriver'
-
-    if browser == 'chrome':
-        options = ChromeOptions()
-        # options.set_capability("unexpectedAlertBehaviour", "accept")
-        driver = webdriver.Chrome(executable_path=chromedriver_path)
-        driver.maximize_window()
-        driver.get(_baseURL)
-        print("\nRunning tests on chrome")
-    else:
+    if browser == 'firefox':
         caps = DesiredCapabilities().FIREFOX
         caps["marionette"] = True
-        driver = webdriver.Firefox(capabilities=caps, executable_path=geckodriver_path)
-        driver.maximize_window()
-        driver.implicitly_wait(3)
-        driver.get(_baseURL)
-        print("\nRunning tests on FF")
+    else:
+        caps = DesiredCapabilities().CHROME
+
+    driver = webdriver.Remote('http://selenium-hub:4444/wd/hub', desired_capabilities=caps)
+    driver.get(_baseURL)
 
     if request.cls is not None:
         request.cls.driver = driver
@@ -56,18 +42,12 @@ def oneTimeSetUp(request, osType, browser, baseURL):
 
 def pytest_addoption(parser):
     parser.addoption("--browser")
-    parser.addoption("--osType", help="Type of operating system")
     parser.addoption("--baseURL")
 
 
 @pytest.fixture(scope="session")
 def browser(request):
     return request.config.getoption("--browser")
-
-
-@pytest.fixture(scope="session")
-def osType(request):
-    return request.config.getoption("--osType")
 
 
 @pytest.fixture(scope="session")
