@@ -145,13 +145,6 @@ class EnquiryPage(BasePage):
     def get_all_message_avatars(self):
         return self.wait.until(EC.visibility_of_all_elements_located(self.wizard_locator.MSG_AVATAR))
 
-    def number_of_elements_to_be(self, selector):
-        elements = self.wait.until(EC.visibility_of_all_elements_located(selector))
-        if len(elements) > 0:
-            return len(elements)
-        else:
-            return False
-
     def create_an_enquiry_through_your_ip(self):
         self.yourip_page.click_first_discuss_btn()
         self.wizard_page.click_add_experts_btn()

@@ -22,16 +22,16 @@ class TestSignUp:
         ("A"*101, "Lastname", "Company", "test0123@test.com", 1, 1),
         ("Firstname", "A"*101, "Company", "test0123@test.com", 1, 1),
         ("Firstname", "Lastname", "A"*101, "test0123@test.com", 1, 1),
-        ("Firstname", "Lastname", "Company", "t"*91+"@gmail.com", 1, 1),
+        pytest.mark.xfail(("Firstname", "Lastname", "Company", "t"*91+"@gmail.com", 1, 1)), #BUG
         ("Firstname", "Lastname", "Company", "test0123@test.com", "A"*101, 1),
-        ("A"*101, "A"*101, "A"*101, "t"*91+"@gmail.com", "A"*101, 5),
+        pytest.mark.xfail(("A"*101, "A"*101, "A"*101, "t"*91+"@gmail.com", "A"*101, 5)), #BUG
     ]
 
     @pytest.fixture(autouse=True)
     def class_setup(self):
         self.join_page = JoinPage(self.driver)
         self.nav_page = NavigationOnPage(self.driver)
-        self.base_page = BasePage(self.driver)
+        self.basepage = BasePage(self.driver)
         self.regex_locator = RegexStrings
         self.nav_page.hide_the_cookie()
         yield
@@ -41,7 +41,7 @@ class TestSignUp:
     @pytest.mark.run
     def test_valid_signup(self):
         self.join_page.submit_signup_form(firstname="First", lastname="Last", company="Company",
-                                          email=self.base_page.generate_random_email(20), password="1")
+                                          email=self.basepage.generate_random_email(20), password="1")
         assert len(self.join_page.get_signup_success_msg()) == 1, "Success message is not displayed"
 
     @pytest.mark.parametrize("firstname,lastname,company,email,password,expected_num", empty_testdata)

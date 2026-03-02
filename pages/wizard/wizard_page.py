@@ -97,6 +97,7 @@ class WizardPage(BasePage):
 
     def click_skip_task(self):
         self.get_skip_task().click()
+        self.wait_for_btn_spinner()
 
     def get_skip_quote(self):
         return self.driver.find_element(*self.wizard_locator.SKIP_QUOTES)
@@ -145,7 +146,7 @@ class WizardPage(BasePage):
         if self.associates == True:
             for associate in self.get_all_associates_email():
                 if email in associate.text:
-                    email = self.join_page.generate_random_email(20)
+                    email = self.generate_random_email(20)
         self.get_associate_email().clear()
         self.get_associate_email().send_keys(email)
 
@@ -293,7 +294,7 @@ class WizardPage(BasePage):
         self.fill_in_all_steps('Patent', 'Test family', 'All countries', 'Foreign')
         self.click_add_experts_btn()
         self.ensure_associates_expanded()
-        self.add_new_associate('Practice', self.join_page.generate_random_email(20), 'First', 'Last')
+        self.add_new_associate('Practice', self.generate_random_email(20), 'First', 'Last')
         self.get_add_associate()
         self.click_associate_chbx()
         self.click_add_to_enquiry_btn()
@@ -327,3 +328,13 @@ class WizardPage(BasePage):
             self.select_jurisdiction(country)
         self.enter_family_name(family_title)
         self.select_task_title(service)
+
+    def get_wizard_jurisdictions(self):
+        return self.wait.until(EC.visibility_of_all_elements_located(self.wizard_locator.JURISDICTION))
+
+    def is_jurisdiction_present(self, jurisdiction):
+        for i in self.get_wizard_jurisdictions():
+            if jurisdiction in i.text:
+                return True
+            else:
+                return False

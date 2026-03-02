@@ -20,7 +20,6 @@ class ProfileLocators(object):
     EXPERTISE_INPUT = By.CSS_SELECTOR, '[ng-model="vm.profile.competence"]'
     COMPETENCE_FORM_SAVE_BTN = By.CSS_SELECTOR, "[name='competenceForm'] [type='button']"
     ORG_FORM_SAVE_BTN = By.CSS_SELECTOR, "[name='organizationForm'] [type='button']"
-    BUTTON_SPINNER = By.CSS_SELECTOR, '.icon-spinner'
     INVALID_URL_ERROR = By.XPATH, "//div[@class='field__error-item'][contains(text(),'Enter a valid URL.')]"
     BOOST_YOUR_PROFILE_LINK = By.CSS_SELECTOR, "[ng-click='vm.boostScore()']"
     BOOST_MW_NEW_CASE_BTN = By.CSS_SELECTOR, "[ng-click='vm.startNewCase()']"
@@ -39,7 +38,6 @@ class ProfileLocators(object):
     JURISDICTION = '.field-group-flex__item:nth-of-type(3) '
     HANDLING_MEMBER = '.field-group-flex__item:nth-of-type(4) '
     SERVICE_SELECTS = By.CSS_SELECTOR, '[name=addService] .selectize-input'
-    ITEM = By.CSS_SELECTOR, '.ui-select-choices-row-inner'
     ADD_BTN = By.CSS_SELECTOR, '[name] .button_autoresponder:not(.button_hide-opacity)'
     EDIT_BTN = By.CSS_SELECTOR, "[name=editServiceFrom] .button:not(.button_hide-opacity) .icon-edit"
     REMOVE_BTN = By.CSS_SELECTOR, "[name=editServiceFrom] .button:not(.button_hide-opacity) .icon-delete"

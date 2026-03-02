@@ -1,5 +1,6 @@
 import pytest
 
+from pages.join.join_page import JoinPage
 from pages.navigation_on_page import NavigationOnPage
 from pages.profile.profile_page import ProfilePage
 from pages.basepage import BasePage
@@ -13,6 +14,7 @@ class TestProfile:
     def class_setup(self):
         self.nav_page = NavigationOnPage(self.driver)
         self.profile_page = ProfilePage(self.driver)
+        self.join_page = JoinPage(self.driver)
         self.basepage = BasePage(self.driver)
         self.profile_locator = ProfileLocators
         # self.nav_page.hide_hubspot()

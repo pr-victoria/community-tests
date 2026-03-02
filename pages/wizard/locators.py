@@ -32,6 +32,7 @@ class WizardLocators(object):
     PRACTICES_IN_ITEM = By.CSS_SELECTOR, '.option'
     LOGO = By.CSS_SELECTOR, '.expert-body-userpic__icon'
     ADD_JURISD_ICON = By.XPATH, '[ng-click="vm.addJurisdiction()"]'
+    JURISDICTION = By.CSS_SELECTOR, ".multiselect-header-values__item .ng-binding"
     TRASH_ICON = By.CSS_SELECTOR, 'icon-delete'
     CANCEL_BTN = By.XPATH, '[ng-click="vm.cancel()"]'
     ADD_BTN = By.CSS_SELECTOR, "[cmnt-spinner-action='vm\.add\(vm\.associateForm\)']"
@@ -40,7 +41,6 @@ class WizardLocators(object):
     ADD_TO_ENQUIRY_BTN = By.CSS_SELECTOR, '[cmnt-spinner-action="vm.addProfilesToCase()"]'
     SEND_CASE = By.CSS_SELECTOR, "[cmnt-spinner-action='vm.createEnquiry()']"
     CONVERSATION = By.CSS_SELECTOR, '.message__body'
-    SPINNER = By.CSS_SELECTOR, '[infinite-scroll] [ng-repeat] .icon-spinner'
     # ENQUIRY DETAIL
     # Header
     CANCEL_CROSS_ICN = By.CSS_SELECTOR, '.icons-menu-list_theme_white .ng-scope:nth-of-type(1)'

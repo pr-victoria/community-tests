@@ -40,6 +40,7 @@ class TestCommunityScore:
         current_cs = int(self.profile_page.get_community_score())
         print('cur cs ', current_cs)
         self.profile_page.add_team_member('test14@historyca.info')
+        self.driver.refresh()
         new_cs = int(self.profile_page.get_community_score())
         print('new cs ', new_cs)
         assert new_cs == current_cs + 20, 'Community score is not increased'
@@ -138,6 +139,3 @@ class TestCommunityScore:
             new_experts_score = self.wizard_page.get_expert_cs("PRVICTORIA")
             print(new_experts_score)
             assert new_experts_score == experts_score + 5
-
-
-    

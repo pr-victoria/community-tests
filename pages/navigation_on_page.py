@@ -17,6 +17,7 @@ class NavigationOnPage():
     CLOSE_HUBSPOT_BTN = By.CSS_SELECTOR, ".private-button--non-responsive"
     # Navigation elements for not logged in user
     PEKAMA_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-logo")
+    TODO_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-tasks")
     ABOUT_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-about")
     BLOG_TAB = (By.CSS_SELECTOR, ".header-nav__item-icon.icon-blog")
     SIGNIN_BTN = (By.CSS_SELECTOR, ".header-nav__item [href]")
@@ -39,6 +40,9 @@ class NavigationOnPage():
 
     def get_pekama_icon(self):
         return self.driver.find_element(self.PEKAMA_TAB)
+
+    def get_todo_icon(self):
+        return self.wait.until(EC.element_to_be_clickable(self.TODO_TAB))
 
     def get_about_icon(self):
         return self.driver.find_element(self.ABOUT_TAB)
@@ -75,11 +79,10 @@ class NavigationOnPage():
         return self.driver.find_elements(*self.COOKIE)
 
     def get_header_back_btn(self):
-        return self.driver.find_element(*self.HEADER_BACK_BTN)
+        return self.wait.until(EC.element_to_be_clickable(self.HEADER_BACK_BTN))
 
     def click_header_back_btn(self):
         self.get_header_back_btn().click()
-        time.sleep(2)
 
     def click_got_it_on_cc(self):
         self.get_cookie_consent()[0].click()
@@ -109,6 +112,9 @@ class NavigationOnPage():
 
     def navigate_to_about(self):
         self.get_about_icon().click()
+
+    def navigate_to_todo(self):
+        self.get_todo_icon().click()
 
     def navigate_to_blog(self):
         self.get_blog_icon().click()

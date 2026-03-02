@@ -246,12 +246,6 @@ class ProfilePage(BasePage):
             EC.visibility_of_element_located((By.CSS_SELECTOR,
             self.profile_locator.HANDLING_MEMBER + '.ui-select-toggle'))).get_attribute("placeholder")
 
-    def get_all_droplist_items(self):
-        return self.wait_two_sec.until(EC.visibility_of_all_elements_located(self.profile_locator.ITEM))
-
-    def get_item(self):
-        return self.wait.until(EC.visibility_of_element_located(self.profile_locator.ITEM))
-
     def get_pto_charges_pledge(self):
         return self.wait.until(EC.visibility_of_element_located(self.profile_locator.PTO_CHARGES_PLEDGE))
 

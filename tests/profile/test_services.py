@@ -7,7 +7,6 @@ from pages.navigation_on_page import NavigationOnPage
 from pages.profile.profile_page import ProfilePage
 from pages.wizard.wizard_page import WizardPage
 from pages.basepage import BasePage
-from pages.wizard.enquiry_page import EnquiryPage
 from pages.profile.locators import ProfileLocators
 
 

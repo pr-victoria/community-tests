@@ -37,7 +37,7 @@ class SearchPage(BasePage):
         self.get_search_field().clear()
         self.get_search_field().send_keys(value)
         self.get_search_btn().click()
-        self.get_all_save_btns()
+        self.wait_for_spinner()
 
     def get_all_save_btns(self):
         return self.wait.until(EC.visibility_of_all_elements_located(self.ALL_SAVE_BTNS))

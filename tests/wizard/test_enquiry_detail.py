@@ -27,6 +27,8 @@ class TestEnquiryDetail:
         # self.nav_page.hide_hubspot()
         self.nav_page.hide_the_cookie()
         self.join_page.ensure_logged_in()
+        self.nav_page.navigate_to_your_ip()
+        self.yourip_page.click_show_tasks()
         yield
         print(self.driver.current_url)
         if not '/families' in self.driver.current_url:

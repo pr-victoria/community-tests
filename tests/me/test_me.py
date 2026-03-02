@@ -1,5 +1,4 @@
 import pytest
-import time
 
 from pages.experts.experts_page import ExpertsPage
 from pages.join.join_page import JoinPage

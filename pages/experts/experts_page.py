@@ -1,5 +1,3 @@
-import time
-
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support.wait import WebDriverWait
 
@@ -52,26 +50,11 @@ class ExpertsPage(BasePage):
         self.get_search_field().send_keys(value)
         self.get_search_field().send_keys(Keys.ENTER)
 
-    def choose_iptype(self, iptype):
-        self.get_iptype_select().click()
-        self.get_iptype_select().send_keys(iptype)
-        self.profile_page.get_item().click()
-
-    def choose_practices_in(self, practices):
-        self.get_practices_select().click()
-        self.get_practices_select().send_keys(practices)
-        self.profile_page.get_item().click()
-
-    def choose_sends_cases(self, jurisdiction):
-        self.get_sends_to_select().click()
-        self.get_sends_to_select().send_keys(jurisdiction)
-        self.profile_page.get_item().click()
-
-    def search_for_an_expert(self, iptype, practices, value, jurisdiction=None):
-        self.choose_iptype(iptype)
-        self.choose_practices_in(practices)
-        if jurisdiction is not None:
-            self.choose_sends_cases(jurisdiction)
+    def search_for_an_expert(self, iptype_name, practices_name, value, jurisdiction_name=None):
+        self.choose_item(self.experts_locator.IP_TYPE, iptype_name)
+        self.choose_item(self.experts_locator.PRACTICES_IN, practices_name)
+        if jurisdiction_name is not None:
+            self.choose_item(self.experts_locator.SENDS_TO, jurisdiction_name)
         self.fill_in_free_text(value)
         self.get_search_field().send_keys(Keys.ENTER)
         self.get_experts_tile_invisibility()

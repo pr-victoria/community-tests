@@ -15,7 +15,7 @@ class TestLogin:
     ]
     invalid_size_testdata = [
         ("test03@historyca.info", "1"*101, 1),
-        ("t"*91+"@gmail.com", "123", 1),
+        pytest.mark.xfail(("t"*91+"@gmail.com", "123", 1)), #BUG
     ]
 
     @pytest.fixture(autouse=True)

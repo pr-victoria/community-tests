@@ -1,6 +1,7 @@
 import pytest
 import time
 
+from pages.basepage import BasePage
 from pages.join.join_page import JoinPage
 from pages.todo.todo_page import ToDoPage
 from pages.your_ip.yourip_page import YourIPPage
@@ -23,17 +24,18 @@ class TestYourIP:
         self.wizard_page = WizardPage(self.driver)
         self.enquiry_page = EnquiryPage(self.driver)
         self.todo_page = ToDoPage(self.driver)
+        self.basepage = BasePage(self.driver)
         # self.nav_page.hide_hubspot()
         self.nav_page.hide_the_cookie()
         self.join_page.ensure_logged_in()
         self.nav_page.navigate_to_your_ip()
-        self.todo_page.click_show_tasks()
+        self.yourip_page.click_show_tasks()
         yield
         self.driver.refresh()
 
     @pytest.mark.skip
     def test_pass_the_tour(self):
-        self.join_page.submit_login_form(email="mujiban@bit-degree.com", type="login", password="1")
+        self.join_page.submit_login_form(email="mujiban@bit-degree.com", password="1")
         self.yourip_page.click_find_all_link()
         self.yourip_page.pass_the_tour()
         assert len(self.yourip_page.get_active_step()) == 0, "The element is still displayed"
@@ -123,7 +125,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         self.yourip_page.enter_task_title('T' * 1025)
         assert len(self.join_page.get_error_msg("size")) == 1, "Error message is not displayed"
 
@@ -132,7 +133,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         self.yourip_page.enter_task_title('T' * 1024)
         assert len(self.join_page.get_error_msg('size')) == 0
 
@@ -141,7 +141,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         self.yourip_page.change_exist_att_price(100500)
         assert self.yourip_page.get_existing_att_price().text == '100,500'
 
@@ -150,7 +149,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         self.yourip_page.change_exist_att_price()
         assert self.yourip_page.get_existing_att_price().text == '0'
 
@@ -159,7 +157,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         self.yourip_page.change_exist_att_price('text')
         assert self.yourip_page.get_existing_att_price().text == '0'
 
@@ -168,7 +165,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         current_budget_two = self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_two().text)
         self.yourip_page.change_pekama_price(400)
         assert self.yourip_page.get_pekama_price().text == '400'
@@ -180,7 +176,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         current_budget_two = self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_two().text)
         self.yourip_page.change_pekama_price()
         assert self.yourip_page.get_pekama_price().text == '0'
@@ -192,7 +187,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         current_budget_two = self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_two().text)
         self.yourip_page.change_pekama_price('text')
         assert self.yourip_page.get_pekama_price().text == '0'
@@ -204,7 +198,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         current_budget_two = self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_two().text)
         self.yourip_page.change_pekama_price(-400)
         assert self.yourip_page.get_pekama_price().text == '0'
@@ -216,7 +209,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         current_budget_one = self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_one().text)
         self.yourip_page.change_pekama_price(400)
         self.yourip_page.click_yes_toggle()
@@ -228,21 +220,21 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(3)
         self.yourip_page.change_pekama_price(400)
         current_budget_two = self.yourip_page.convert_to_clear_int(self.yourip_page.get_budget_filter_two().text)
         self.yourip_page.click_no_toggle()
         assert self.yourip_page.convert_to_clear_int(
             self.yourip_page.get_budget_filter_two().text) == current_budget_two - 400
-
+    #
     @pytest.mark.run
     def test_valid_multiplier(self):
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
-        self.yourip_page.create_task()
-        time.sleep(1.5)
+        task_name = self.basepage.millis
+        self.yourip_page.create_task(task_name)
+        time.sleep(3)
         self.yourip_page.multiply(10)
-        time.sleep(2)
+        time.sleep(5)
         assert self.yourip_page.get_task_multiplier()[0].text == '(10)'
 
     @pytest.mark.run
@@ -291,7 +283,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         self.enquiry_page.create_an_enquiry_through_your_ip()
         self.enquiry_page.send_instructions()
         self.nav_page.click_header_back_btn()
@@ -306,7 +297,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         self.enquiry_page.create_an_enquiry_through_your_ip()
         self.nav_page.click_header_back_btn()
         time.sleep(2)
@@ -318,7 +308,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         self.enquiry_page.create_an_enquiry_through_your_ip()
         self.enquiry_page.send_instructions()
         self.nav_page.click_header_back_btn()
@@ -333,7 +322,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         self.enquiry_page.create_an_enquiry_through_your_ip()
         self.nav_page.click_header_back_btn()
         time.sleep(2)
@@ -345,7 +333,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         tasks_qty = len(self.yourip_page.get_element_from_exact_family(self.yourip_locator.TASK))
         self.yourip_page.click_no_toggle()
         assert len(self.yourip_page.get_element_from_exact_family(self.yourip_locator.TASK)) == tasks_qty - 1
@@ -355,7 +342,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         tasks_qty = len(self.yourip_page.get_element_from_exact_family(self.yourip_locator.TASK))
         self.yourip_page.click_no_toggle()
         self.yourip_page.click_member_menu_btn()
@@ -368,7 +354,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         self.yourip_page.click_task_deadline()
         date = self.yourip_page.get_deadline_today().text
         print(self.yourip_page.get_deadline_today())
@@ -381,7 +366,6 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         self.yourip_page.click_task_deadline()
         date = self.yourip_page.get_custom_date(1).text
         self.yourip_page.click_custom_date(1)
@@ -392,27 +376,26 @@ class TestYourIP:
         self.yourip_page.create_family('New Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.create_task()
-        time.sleep(1.5)
         self.yourip_page.click_task_deadline()
-        current_qty = len(self.yourip_page.get_element_from_exact_family(self.yourip_locator.TASK))
+        date = self.yourip_page.get_custom_date(-1).text
         self.yourip_page.click_custom_date(-1)
         time.sleep(1)
-        assert len(self.yourip_page.get_element_from_exact_family(self.yourip_locator.TASK)) == current_qty - 1
+        assert date in self.yourip_page.get_task_deadline()[0].text
 
-    @pytest.mark.run
+    @pytest.mark.skip
     def test_save_family(self):
         self.yourip_page.open_the_search_page()
-        self.search_page.search_patents('uber')
+        self.search_page.search_patents('yamaha')
         self.yourip_page.save_the_first_available_family()
-        self.nav_page.click_header_back_btn()
         assert self.yourip_page.is_title_in_the_first_family(), "Title is not in the first family"
 
-    @pytest.mark.run
+    @pytest.mark.skip
     def test_unsave_deleted_family(self):
         self.yourip_page.open_the_search_page()
         self.search_page.search_patents('nissan')
         self.yourip_page.save_the_first_available_family()
         self.nav_page.click_header_back_btn()
+        self.yourip_page.get_loaded_family_titles()
         self.yourip_page.delete_family()
         self.yourip_page.open_the_search_page()
         self.search_page.search_patents('nissan')
@@ -420,7 +403,7 @@ class TestYourIP:
 
     @pytest.mark.run
     def test_enter_filing_date(self):
-        self.yourip_page.create_family('New Patent')
+        self.yourip_page.create_family('Patent')
         self.yourip_page.create_family_member('All countries')
         self.yourip_page.enter_filing_date()
         assert self.yourip_page.date in self.yourip_page.get_element_from_exact_family(

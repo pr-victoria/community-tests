@@ -1,7 +1,5 @@
 from selenium import webdriver
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
-import selenium.webdriver.support.ui as ui
-from selenium.webdriver import ChromeOptions
 import pytest
 
 @pytest.yield_fixture()
@@ -26,10 +24,14 @@ def oneTimeSetUp(request, browser, baseURL):
     if browser == 'firefox':
         caps = DesiredCapabilities().FIREFOX
         caps["marionette"] = True
+        driver = webdriver.Firefox(desired_capabilities=caps)
+        driver.maximize_window()
     else:
-        caps = DesiredCapabilities().CHROME
+        driver = webdriver.Chrome()
+        driver.maximize_window()
 
-    driver = webdriver.Remote('http://selenium-hub:4444/wd/hub', desired_capabilities=caps)
+    # driver = webdriver.Remote('http://selenium-hub:4444/wd/hub', desired_capabilities=caps)
+
     driver.get(_baseURL)
 
     if request.cls is not None:

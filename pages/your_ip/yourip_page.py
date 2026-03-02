@@ -19,6 +19,7 @@ class YourIPPage(BasePage):
     def __init__(self, driver):
         BasePage.__init__(self, driver)
         self.wait = WebDriverWait(driver, 4)
+        self.wait_for_7_sec = WebDriverWait(driver, 7)
         self.yourip_locator = YourIPLocators
         self.wizard_locator = WizardLocators
         self.search_page = SearchPage(self.driver)
@@ -47,7 +48,7 @@ class YourIPPage(BasePage):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.NEWIP_LIST))
 
     def get_new_ip_item(self):
-        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.NEWIP_ITEM))
+        return self.wait_two_sec.until(EC.visibility_of_all_elements_located(self.yourip_locator.NEWIP_ITEM))
 
     def get_family_menu_item(self):
         return self.driver.find_elements(*self.yourip_locator.FAMILY_MENU_ITEM)
@@ -93,7 +94,7 @@ class YourIPPage(BasePage):
     def change_member_status(self, status_name):
         print('member status before ', self.get_member_status()[0].text)
         self.click_member_status()
-        self.click_menu_item(self.get_items_from_status_list(), status_name)
+        self.click_exact_matching_item(self.get_items_from_status_list(), status_name)
         self.wait_for_spinner()
         print('member status after ', self.get_member_status()[0].text)
 
@@ -182,7 +183,7 @@ class YourIPPage(BasePage):
         return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.BORDERED_STEP))
 
     def get_total_label(self):
-        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.TOTAL_LABEL))
+        return self.wait_for_7_sec.until(EC.visibility_of_element_located(self.yourip_locator.TOTAL_LABEL))
 
     def get_families(self):
         return self.driver.find_elements(*self.yourip_locator.FAMILY_TILE)
@@ -194,7 +195,7 @@ class YourIPPage(BasePage):
         return self.wait.until(EC.visibility_of_element_located)
 
     def get_editable_title(self):
-        return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TITLE))
+        return self.wait_for_7_sec.until(EC.visibility_of_all_elements_located(self.yourip_locator.EDITABLE_TITLE))
 
     def get_edit_title_btns(self):
         return self.driver.find_elements(*self.yourip_locator.EDIT_TITLE_BTNS)
@@ -317,7 +318,7 @@ class YourIPPage(BasePage):
         self.click_new_ip()
         self.click_new_ip_item(iptype)
         time.sleep(1.5)
-        self.enter_family_title(self.join_page.get_random_name(20))
+        self.enter_family_title(self.get_random_name(20))
         self.click_save_title_btn()
         time.sleep(1)
 
@@ -325,10 +326,12 @@ class YourIPPage(BasePage):
         self.add_new_jurisdiction(jurisdiction)
         self.save_jurisdiction()
 
-    def create_task(self):
+    def create_task(self, name=None):
         self.click_member_checkbox()
         self.click_task_btn()
-        # self.get_editable_task_title()[0].send_keys(Keys.ENTER)
+        if name != None:
+            self.enter_task_title(name)
+        time.sleep(2)
 
     def get_all_family_members(self):
         return self.wait.until(EC.visibility_of_all_elements_located(self.yourip_locator.FAMILY_MEMBERS))
@@ -366,7 +369,8 @@ class YourIPPage(BasePage):
     def enter_family_title(self, title):
         if self.is_title_in_loaded_families(title):
             print('yes')
-            title = self.join_page.get_random_name(20)
+            title = self.get_random_name(20)
+        self.get_task_title()[0].click()
         self.get_editable_title()[0].clear()
         self.get_editable_title()[0].send_keys(title)
         global final_title
@@ -410,7 +414,6 @@ class YourIPPage(BasePage):
     def click_member_checkbox(self):
         self.get_member_checkbox()[0].click()
         self.get_task_btn()
-
 
     def get_task_btn(self):
         return self.get_element_from_exact_family(self.yourip_locator.TASK_BTN)
@@ -569,3 +572,9 @@ class YourIPPage(BasePage):
     def click_filing_date_input(self):
         self.get_filing_date_input().click()
 
+    def get_show_tasks_chbx(self):
+        return self.wait.until(EC.visibility_of_element_located(self.yourip_locator.SHOW_TASKS))
+
+    def click_show_tasks(self):
+        self.get_show_tasks_chbx().click()
+        self.get_total_label()
